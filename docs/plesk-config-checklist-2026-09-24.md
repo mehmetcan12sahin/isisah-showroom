@@ -9,7 +9,7 @@ curl -A "GPTBot" -o /dev/null -w "%{http_code}\n" https://isisah.com.tr/   # 502
 ```
 502 (Bad Gateway) tipik olarak Plesk'in kendi WAF'ı değil, **Birhost'un edge/anti-bot katmanı** — bu genelde Plesk panelinde görünmez. Yapılacak: **Birhost destek talebi** aç, şunu iste: "isisah.com.tr için GPTBot, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, CCBot, Applebot-Extended, Amazonbot, anthropic-ai, OAI-SearchBot, ChatGPT-User user-agent'larına uygulanan 502 engelini kaldırın — robots.txt/llms.txt bu botlara açıkça izin veriyor." Panelde "Web Application Firewall" / ModSecurity sekmesi varsa önce orada özel bir kural olup olmadığına bak, yoksa direkt destek talebi.
 
-## 2. HTTP → HTTPS 301 yönlendirmesi (kolay, tek tık)
+## 2. HTTP → HTTPS 301 yönlendirmesi — YAPILDI 2 Eki 2026 (.htaccess, bkz. dns-eposta-duzeltme-2026-10-02.md)
 Doğrulandı: `http://isisah.com.tr/` → 200, redirect yok (301 olmalı).
 Plesk: **Domains → isisah.com.tr → SSL/TLS Certificates** sekmesi → **"Permanent SEO-safe 301 redirect from HTTP to HTTPS"** kutusunu işaretle → Apply/Uygula. (Bu Plesk'in kendi hazır özelliği, nginx yazmana gerek yok.)
 
