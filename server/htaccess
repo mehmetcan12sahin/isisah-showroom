@@ -1,5 +1,12 @@
-# BEGIN ISISAH canonical redirects (2026-10-02)
-# http -> https and www -> apex, one 301 hop. Let's Encrypt renewals stay on http.
+# ISISAH httpdocs/.htaccess — managed in repo: server/htaccess
+# 2026-10-03: legacy WordPress (2018, PHP 5.6) and old sites LOCKED, not deleted.
+# The live site is static HTML; nothing here needs PHP.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# BEGIN canonical redirects (2026-10-02): http -> https, www -> apex, one 301 hop
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
@@ -7,17 +14,19 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://isisah.com.tr%{REQUEST_URI} [R=301,L,NE]
 </IfModule>
-# END ISISAH canonical redirects
+# END canonical redirects
 
-
-# BEGIN WordPress
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteBase /
-RewriteRule ^index\.php$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.php [L]
+# BEGIN lockdown: no server-side code runs anywhere below this directory
+<FilesMatch "(?i)\.(php[0-9]?|phtml|pht|phps|phar|inc|cgi|pl|py|sh|asp|aspx|jsp)$">
+  Require all denied
+</FilesMatch>
+# Archives, logs, backups, configs, dotfiles, WordPress version leaks
+<FilesMatch "(?i)(\.(zip|rar|7z|tar|gz|tgz|bz2|sql|db|log|bak|old|orig|save|swp|ini|conf|env|dist|yml|yaml)$|^error_log$|^readme\.html$|^license\.txt$|^\.)">
+  Require all denied
+</FilesMatch>
+# Legacy WordPress and old site folders: gone
+<IfModule mod_alias.c>
+RedirectMatch 404 (?i)^/(wp-admin|wp-includes|wp-content|wp-json|yedek|wordpress-backups|cgi-bin)(/|$)
+RedirectMatch 301 (?i)^/english(/.*)?$ https://isisah.com.tr/
 </IfModule>
-
-# END WordPress
+# END lockdown

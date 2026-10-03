@@ -1,0 +1,130 @@
+[
+ {
+  "path": "/httpdocs/wp-admin",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/wp-includes",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/wp-content",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/english",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/yedek",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/tr",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/market",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/ebulten",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/endustriyel",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/turkish",
+  "old": "755"
+ },
+ {
+  "path": "/httpdocs/isisah.com.tr",
+  "old": "750"
+ },
+ {
+  "path": "/httpdocs/boru.zip",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/error_log",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/index.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/isisah.zip",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/license.txt",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/readme.html",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-activate.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-blog-header.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-comments-post.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-config-sample.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-config.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-cron.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-links-opml.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-load.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-login.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-mail.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-settings.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-signup.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/wp-trackback.php",
+  "old": "644"
+ },
+ {
+  "path": "/httpdocs/xmlrpc.php",
+  "old": "644"
+ },
+ {
+  "path": "/system_.php",
+  "old": "644"
+ }
+]

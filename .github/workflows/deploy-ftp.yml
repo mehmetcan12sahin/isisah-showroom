@@ -1,6 +1,7 @@
 # isisah.com.tr yayını — GitHub Actions üzerinden FTP (ofis IP'si sunucuda engelliyken tek yol)
 # Tetik: elle (Actions sekmesi "Run workflow" ya da `gh workflow run deploy-ftp.yml`).
 # Push'ta OTOMATİK ÇALIŞMAZ: tasarım değişiklikleri kullanıcı onayı olmadan canlıya çıkmasın.
+# Bağlantı FTPS (TLS) ile clpl2.birhost.net'e gider; şifre düz metin gitmez.
 # Kimlik: repo secrets FTP_USER / FTP_PASS (değerler ~/.isisah-ftp.netrc ile aynı; git'e girmez).
 name: Deploy isisah.com.tr (FTP)
 
@@ -30,7 +31,7 @@ jobs:
         run: |
           if [ -z "$FTP_USER" ] || [ -z "$FTP_PASS" ]; then echo "FTP_USER / FTP_PASS secret eksik"; exit 1; fi
           umask 077
-          printf 'machine ftp.isisah.com.tr\nlogin %s\npassword %s\n' "$FTP_USER" "$FTP_PASS" > "$RUNNER_TEMP/netrc"
+          printf 'machine clpl2.birhost.net\nlogin %s\npassword %s\n' "$FTP_USER" "$FTP_PASS" > "$RUNNER_TEMP/netrc"
 
       - name: Yayın (tools/deploy-ftp.sh)
         env:

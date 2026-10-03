@@ -8,6 +8,10 @@
 set -e
 cd "$(dirname "$0")/.."
 NETRC="${NETRC:-$HOME/.isisah-ftp.netrc}"   # CI: secrets'tan yazılan geçici dosya (bkz. .github/workflows/deploy-ftp.yml)
+# FTPS (TLS zorunlu): şifre artık düz metin gitmez. Sertifika ftp.isisah.com.tr için değil sunucu adı için geçerli,
+# o yüzden host clpl2.birhost.net; netrc'de bu adla bir "machine" satırı olmalı.
+FTP_HOST="${FTP_HOST:-clpl2.birhost.net}"
+CURL_FTP=(--netrc-file "$NETRC" --ssl-reqd)
 LIST=$(python3 - <<'PY'
 import re,os
 import glob
@@ -129,21 +133,21 @@ if [ "${DRY_RUN:-0}" = "1" ]; then
 fi
 
 # bağlantı ön testi — sunucu bu IP'yi engelliyorsa sessiz düşme yerine anlaşılır dur
-curl -s -m 20 --netrc-file $NETRC -l "ftp://ftp.isisah.com.tr/httpdocs/" > /dev/null || { echo "!! FTP'ye bağlanılamadı (timeout/engel). Deploy yapılmadı. Bkz. HANDOFF: IP engeli / Birhost whitelist."; exit 1; }
+curl -s -m 20 "${CURL_FTP[@]}" -l "ftp://$FTP_HOST/httpdocs/" > /dev/null || { echo "!! FTP'ye bağlanılamadı (timeout/engel). Deploy yapılmadı. Bkz. HANDOFF: IP engeli / Birhost whitelist."; exit 1; }
 # .html hariç: kök sayfalar sadece httpdocs/ köküne gider (aşağıda), showroom'a ham kopyaları gereksiz.
-echo "$LIST" | grep -v '\.html$' | xargs -P 4 -I{} curl -sS --netrc-file $NETRC --ftp-create-dirs -T "{}" "ftp://ftp.isisah.com.tr/httpdocs/showroom/{}"
+echo "$LIST" | grep -v '\.html$' | xargs -P 4 -I{} curl -sS "${CURL_FTP[@]}" --ftp-create-dirs -T "{}" "ftp://$FTP_HOST/httpdocs/showroom/{}"
 # showroom sayfaları (yukarıda /tmp/sr_* olarak zaten hazırlandı; göreli kök-sayfa linkleri köke çevrilmiş durumda)
-for f in urunler.html fabrika.html; do curl -sS --netrc-file $NETRC -T /tmp/sr_$f "ftp://ftp.isisah.com.tr/httpdocs/showroom/$f" && rm /tmp/sr_$f; done
+for f in urunler.html fabrika.html; do curl -sS "${CURL_FTP[@]}" -T /tmp/sr_$f "ftp://$FTP_HOST/httpdocs/showroom/$f" && rm /tmp/sr_$f; done
 echo "deploy tamam: https://isisah.com.tr/showroom/"
 
 # kök sayfalar (yukarıda /tmp/root_* olarak zaten hazırlandı; assets/href/srcset/poster /showroom/'a çevrilmiş durumda)
 for f in $(cat /tmp/root_pages.txt); do
-  curl -sS --netrc-file $NETRC -T /tmp/root_$f "ftp://ftp.isisah.com.tr/httpdocs/$f" && rm /tmp/root_$f
+  curl -sS "${CURL_FTP[@]}" -T /tmp/root_$f "ftp://$FTP_HOST/httpdocs/$f" && rm /tmp/root_$f
 done
 rm -f /tmp/root_pages.txt
-curl -sS --netrc-file $NETRC -T sitemap.xml "ftp://ftp.isisah.com.tr/httpdocs/sitemap.xml"
-curl -sS --netrc-file $NETRC -T robots.txt "ftp://ftp.isisah.com.tr/httpdocs/robots.txt"
-for f in llms.txt favicon.ico 404.html; do curl -sS --netrc-file $NETRC -T $f "ftp://ftp.isisah.com.tr/httpdocs/$f"; done
+curl -sS "${CURL_FTP[@]}" -T sitemap.xml "ftp://$FTP_HOST/httpdocs/sitemap.xml"
+curl -sS "${CURL_FTP[@]}" -T robots.txt "ftp://$FTP_HOST/httpdocs/robots.txt"
+for f in llms.txt favicon.ico 404.html; do curl -sS "${CURL_FTP[@]}" -T $f "ftp://$FTP_HOST/httpdocs/$f"; done
 echo "kok sayfalar guncellendi: https://isisah.com.tr/ + /hakkimizda.html + /vizyon-misyon.html"
 
 # yayın sonrası otomatik duman testi (SMOKE=0 → atla; CI ayrı adımda koşar ve sonucu iş durumuna yansıtır)
