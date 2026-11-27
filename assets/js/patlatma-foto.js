@@ -78,7 +78,7 @@ for (const [i, [pid, src, cls]] of LAYERS.entries()) {
     world.appendChild(el);
     heatEls.glow.push(el);
   } else {
-    el = layer(`assets/img/xpl/${src}.webp`, p.x, p.y, p.w, p.h, z, cls);
+    el = layer(new URL(`../img/xpl/${src}.webp`, import.meta.url).href, p.x, p.y, p.w, p.h, z, cls);
     if (!cls) loads.push(el.decode().catch(() => {}));
     else heatEls[cls === 'xpl-hot' ? 'hot' : 'warm'].push(el);
   }

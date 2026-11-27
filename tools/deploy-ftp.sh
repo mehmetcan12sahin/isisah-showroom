@@ -35,6 +35,9 @@ for fn in os.listdir('assets/products'): used.add('assets/products/'+fn)
 for fn in os.listdir('assets/catalog'):
     if fn.startswith('logo-'): used.add('assets/catalog/'+fn)
 for fn in os.listdir('assets/fonts'): used.add('assets/fonts/'+fn)
+# JS modülünün import.meta.url'e göre yüklediği katmanlar (patlatma-foto.js → img/xpl/*) — HTML regex'i bunları göremez
+for root,_,fns in os.walk('assets/img/xpl'):
+    for fn in fns: used.add(os.path.join(root,fn))
 for root,_,fns in os.walk('vendor'):
     for fn in fns: used.add(os.path.join(root,fn))
 print('\n'.join(sorted(u for u in used if os.path.isfile(u))))
