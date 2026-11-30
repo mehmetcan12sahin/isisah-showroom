@@ -115,7 +115,7 @@ CORE_JS = '''<script>
   document.getElementById('yr').textContent=new Date().getFullYear();
 </script>'''
 
-def page(fn, title, desc, kick, h1, lead, body, ld, vis, og_image=None, og_w=1200, og_h=630):
+def page(fn, title, desc, kick, h1, lead, body, ld, vis, og_image=None, og_w=1200, og_h=630, head_extra=''):
     # og_image: assets/... köküne göreli yol (gerçek görsel, showroom altında barındırılır — deploy topolojisi).
     # Verilmezse (veya boyutu okunamadıysa) jenerik og-cover.jpg 1200x630'a düşer; ASLA sahte 1200x630 iddia etme
     # (çağıran taraf gerçek piksel boyutunu sips/python ile ölçüp og_w/og_h ile geçirmeli).
@@ -129,7 +129,7 @@ def page(fn, title, desc, kick, h1, lead, body, ld, vis, og_image=None, og_w=120
 <title>{title}</title>
 <meta name="description" content="{desc}" />
 <meta name="theme-color" content="#000000" />
-<link rel="canonical" href="{url}" />
+<link rel="canonical" href="{url}" />{head_extra}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ISIŞAH GROUP" />
 <meta property="og:title" content="{title}" />
