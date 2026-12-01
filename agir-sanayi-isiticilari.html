@@ -213,14 +213,27 @@
   .film video{display:block;width:100%;height:auto}
 
   /* HERO */
-  .hero{min-height:100vh;display:flex;align-items:center;padding-top:0;overflow:hidden}
+  .hero{min-height:100vh;display:flex;align-items:center;padding:104px 0 40px;overflow:hidden}
   .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;width:100%}
   .hero .kick{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:40px;padding:7px 16px;font-family:var(--tech);font-size:.76rem;letter-spacing:.04em;color:var(--steel);
     background:#05050acc;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
   .hero .kick b{color:var(--vio-text)}
   .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:22px 0 0}
   .hero h1 .l2{display:block}
-  .hero .lead{color:var(--muted);font-size:1.12rem;max-width:520px;margin:22px 0 32px}
+  .hero h1.gizli{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .hero .hlogos{list-style:none;margin:26px 0 0;padding:0;max-width:560px;border-top:1px solid var(--line)}
+  .hero .hlogos li{border-bottom:1px solid var(--line)}
+  .hero .hlogos button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;width:100%;padding:clamp(8px,1.4vh,14px) 6px;cursor:pointer;position:relative}
+  .hero .hlogos button:focus-visible{outline:2px solid var(--vio-text);outline-offset:2px;border-radius:6px}
+  .hero .hlogos img{display:block;height:clamp(46px,7.2vh,62px);width:auto;opacity:.92;transition:opacity 180ms var(--ease-out),transform 220ms var(--ease-out)}
+  .hero .hlogos .hl-is{font-family:var(--tech);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right;transition:color 180ms var(--ease-out)}
+  .hero .hlogos .hl-ok{color:var(--muted);font-size:1.1rem;transition:transform 220ms var(--ease-out),color 180ms var(--ease-out)}
+  .hero .hlogos button::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;transition:width 280ms var(--ease-out)}
+  .hero .hlogos button[data-b=isisah]::before{background:var(--emb1)}.hero .hlogos button[data-b=borsah]::before{background:var(--mnt1)}.hero .hlogos button[data-b=salmex]::before{background:var(--ele1)}
+  @media(hover:hover){.hero .hlogos button:hover img{opacity:1;transform:translateX(4px)}
+    .hero .hlogos button:hover .hl-is{color:#fff}.hero .hlogos button:hover .hl-ok{color:#fff;transform:translateX(4px)}
+    .hero .hlogos button:hover::before{width:100%}}
+  .hero .lead{color:var(--muted);font-size:1.12rem;max-width:520px;margin:22px 0 28px}
   .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
   .hero-visual{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);
     background:#000;
@@ -440,6 +453,7 @@
   }
   @media(max-width:560px){.grid{grid-template-columns:1fr}.pad{padding:70px 0}.feature .txt{padding:34px}.cbox{padding:28px}
     .hero .wrap{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(2.1rem,11vw,2.6rem)}
+    .hero .hlogos img{height:48px}.hero .hlogos button{gap:12px;padding:10px 2px}.hero .hlogos .hl-is{font-size:.64rem;letter-spacing:.08em}
     .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:28px 14px}.stat .n{font-size:clamp(2rem,10vw,2.6rem)}
     .hero .kick{display:inline-block;max-width:100%;font-size:.75rem;letter-spacing:.02em;padding:6px 12px;line-height:1.5;border-radius:16px}}
 
@@ -596,6 +610,7 @@
     <p class="pgcta-mail">veya e-posta ile yazın: <a href="mailto:info@isisah.com.tr?subject=Teklif%20Talebi%20%E2%80%94%20A%C4%9F%C4%B1r%20Sanayi%20Is%C4%B1t%C4%B1c%C4%B1%20%C3%9Cniteleri">info@isisah.com.tr</a></p>
   </div>
 </section>
+
 <section class="pad" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal"><h2>Ürün gamı.</h2><p>4 ürün — tam teknik detay ve 3B görünüm için showroom'a geçin.</p></div>

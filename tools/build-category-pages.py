@@ -81,7 +81,8 @@ KATGRID_CSS = '''
 '''
 
 def cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
-             secim_kriterleri=None, teklif_bilgileri=None, extra_body=''):
+             secim_kriterleri=None, teklif_bilgileri=None, extra_body='', after_intro=''):
+    # after_intro: giriş/CTA bölümünden hemen sonra gelen özel blok (ör. SALMEX patlatma).
     # secim_kriterleri / teklif_bilgileri: veri yok (CC-3) — hiçbir çağrı bunları şu an geçmiyor.
     # Şirketten gerçek "nasıl seçilir" kriterleri / teklif için istenen bilgi listesi gelmeden
     # buraya fabrikasyon madde EKLENMEMELİ; parametreler sadece veri gelince render edilsin diye var.
@@ -119,6 +120,7 @@ def cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
     <p class="pgcta-mail">veya e-posta ile yazın: <a href="mailto:info@isisah.com.tr?subject={mail_subject}">info@isisah.com.tr</a></p>
   </div>
 </section>
+{after_intro}
 <section class="pad" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal"><h2>Ürün gamı.</h2><p>{len(keys)} ürün — tam teknik detay ve 3B görünüm için showroom'a geçin.</p></div>
@@ -138,20 +140,23 @@ def cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
 '''
 
 def build_cat(slug, holkey, title, desc, kick, h1, lead, intro_p, src, keys, brandhub, brandhubname, vis_img, vis_alt,
-              secim_kriterleri=None, teklif_bilgileri=None, extra_body='', head_extra=''):
+              secim_kriterleri=None, teklif_bilgileri=None, extra_body='', head_extra='',
+              after_intro='', og_image=None):
     url = f'https://isisah.com.tr/{slug}'
     slug_noext = slug[:-5] if slug.endswith('.html') else slug
     items = [src[k] for k in keys]
     h1_plain = h1.replace('<br>',' ')
     ld = '[' + collection_ld(h1_plain, url, desc, items, brandhubname) + ',' + breadcrumb_ld(h1_plain, url) + ']'
     body = cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
-                     secim_kriterleri, teklif_bilgileri, extra_body)
+                     secim_kriterleri, teklif_bilgileri, extra_body, after_intro)
     w, h = img_size(vis_img)  # gerçek piksel boyutu (sips) — okunamazsa eski 1200x800 varsayılanına düş
     dims = f'width="{w}" height="{h}"' if w and h else 'width="1200" height="800"'
     vis = f'<img src="{vis_img}" alt="{vis_alt}" loading="eager" {dims}><span class="tag">{brandhubname}</span>'
-    og_w, og_h = (w, h) if w and h else (1200, 630)
+    og_src = og_image or vis_img
+    ow, oh = img_size(og_src)
+    og_w, og_h = (ow, oh) if ow and oh else (1200, 630)
     (ROOT/slug).write_text(page(slug, title, desc, kick, h1, lead, body, ld, vis,
-                                 og_image=vis_img, og_w=og_w, og_h=og_h, head_extra=head_extra), encoding='utf-8')
+                                 og_image=og_src, og_w=og_w, og_h=og_h, head_extra=head_extra), encoding='utf-8')
     return len(title), len(desc)
 
 def build_hub(slug, title, desc, kick, h1, lead, intro_p, spokes, doorkey, logo, vis_img, vis_alt):
@@ -351,7 +356,9 @@ sizes.append(build_cat('salmex-isi-esanjoru.html', 'salmex',
     'SALMEX, kombi ve kazan üreticileri için paslanmaz çelik ısı eşanjörleri üretir: yoğuşmalı kombi eşanjörü, elektrikli kombi eşanjörü, kanatlı ana eşanjör, kazan tipi yoğuşmalı eşanjör, helisel boru eşanjörü ve premix yoğuşmalı eşanjör hücresi. Alüminyum döküm ve paslanmaz gövde seçenekleriyle komple ünite olarak da tedarik edilir.',
     SALMEX, ['salmex','condhex','ehex','bitermik','kazan','boyler','helis','serpantin','hucre','emodul'],
     'index.html#markalar','SALMEX',
-    'assets/img/salmex-hat.webp','SALMEX robotlu eşanjör üretim hattı'))
+    'assets/img/salmex-hat.webp','SALMEX robotlu eşanjör üretim hattı',
+    after_intro=(ROOT/'tools/partials/salmex-patlatma.html').read_text(encoding='utf-8'),
+    og_image='assets/img/salmex-hucre-patlatma.webp'))
 
 # ---------------- BORŞAH (marka = kategori, tek gam) ----------------
 sizes.append(build_cat('paslanmaz-celik-boru-ureticisi.html', 'borsah',
