@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "ISIŞAH GROUP 3B showroom + kategori sayfaları + teklif.html ürün verisi — TEK KAYNAK. Bu dosyayı düzenleyip tools/build-products.py, ardından tools/build-category-pages.py ve tools/build-teklif.py çalıştırın (bkz. .claude/skills/isisah-urun-ekle/SKILL.md). urunler.html içindeki JS dizileri/JSON-LD/katalog listesi ve kategori/teklif sayfaları bu dosyadan üretilir; oradaki kopyaları elle düzenlemeyin.",
+    "note": "ISIŞAH GROUP 3B showroom + kategori sayfaları + teklif.html ürün verisi · TEK KAYNAK. Bu dosyayı düzenleyip tools/build-products.py, ardından tools/build-category-pages.py ve tools/build-teklif.py çalıştırın (bkz. .claude/skills/isisah-urun-ekle/SKILL.md). urunler.html içindeki JS dizileri/JSON-LD/katalog listesi ve kategori/teklif sayfaları bu dosyadan üretilir; oradaki kopyaları elle düzenlemeyin.",
     "image_pattern": "assets/products/{img}.webp",
     "logo_pattern": "logo-{brand}",
     "brands": {
@@ -122,9 +122,9 @@
       "tag": "ISIŞAH ENDÜSTRİYEL",
       "h": "Defrost Rezistansları",
       "en": "Defrost Heating Elements",
-      "p": "Soğutma sistemleri için defrost elemanları; Ø6,5–11,2 mm, yüksek sıcaklığa dayanıklı.",
+      "p": "Soğutma sistemleri için defrost elemanları; Ø6,5-11,2 mm, yüksek sıcaklığa dayanıklı.",
       "chips": [
-        "Ø6,5–11,2 mm",
+        "Ø6,5-11,2 mm",
         "Yüksek Sıcaklık",
         "Paslanmaz"
       ]
@@ -589,10 +589,10 @@
       "tag": "BORŞAH BORU",
       "h": "Paslanmaz Borular",
       "en": "Stainless Steel Tubes",
-      "p": "Dikişli paslanmaz boru; Ø6–42 mm çap, 0,35–2 mm et kalınlığı, 70–300 bar test, 9 kalite kontrolü.",
+      "p": "Dikişli paslanmaz boru; Ø6-42 mm çap, 0,35-2 mm et kalınlığı, 70-300 bar test, 9 kalite kontrolü.",
       "chips": [
-        "Ø6–42 mm",
-        "0,35–2 mm",
+        "Ø6-42 mm",
+        "0,35-2 mm",
         "TIG Kaynak"
       ]
     },
@@ -621,10 +621,10 @@
       "tag": "BORŞAH BORU",
       "h": "Tavlı & Kangal Borular",
       "en": "Annealed & Coiled Tubes",
-      "p": "Ø6–42 mm aralığında tavlı ve kangal boru; 100–400 m kangal, 100 bar test.",
+      "p": "Ø6-42 mm aralığında tavlı ve kangal boru; 100-400 m kangal, 100 bar test.",
       "chips": [
-        "Ø6–42 mm",
-        "100–400 m",
+        "Ø6-42 mm",
+        "100-400 m",
         "Tavlı & Kangal"
       ]
     }

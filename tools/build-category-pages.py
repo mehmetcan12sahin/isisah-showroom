@@ -11,7 +11,7 @@ from pagegen import ROOT, page, ORG
 
 def img_size(rel_path):
     """Görselin GERÇEK piksel boyutu (macOS 'sips' ile, yeni bağımlılık eklemeden).
-    Okunamazsa (None, None) döner — çağıran taraf bu durumda eski 1200x800/1200x630
+    Okunamazsa (None, None) döner · çağıran taraf bu durumda eski 1200x800/1200x630
     varsayılanına düşer; ASLA sahte/tahmini boyut iddia ETME (G2 kuralı)."""
     try:
         out = subprocess.run(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', str(ROOT / rel_path)],
@@ -87,7 +87,7 @@ def cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
     # Şirketten gerçek "nasıl seçilir" kriterleri / teklif için istenen bilgi listesi gelmeden
     # buraya fabrikasyon madde EKLENMEMELİ; parametreler sadece veri gelince render edilsin diye var.
     h1_plain = h1.replace('<br>', ' ')
-    mail_subject = quote(f'Teklif Talebi — {h1_plain}')
+    mail_subject = quote(f'Teklif Talebi · {h1_plain}')
     extra = ''
     if secim_kriterleri:
         lis = ''.join(f'<li>{x}</li>' for x in secim_kriterleri)
@@ -123,7 +123,7 @@ def cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
 {after_intro}
 <section class="pad" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Ürün gamı.</h2><p>{len(keys)} ürün — tam teknik detay ve 3B görünüm için showroom'a geçin.</p></div>
+    <div class="sec-head reveal"><h2>Ürün gamı.</h2><p>{len(keys)} ürün · tam teknik detay ve 3B görünüm için showroom'a geçin.</p></div>
     {cards(src, keys)}
   </div>
 </section>
@@ -162,7 +162,7 @@ def build_cat(slug, holkey, title, desc, kick, h1, lead, intro_p, src, keys, bra
 def build_hub(slug, title, desc, kick, h1, lead, intro_p, spokes, doorkey, logo, vis_img, vis_alt):
     url = f'https://isisah.com.tr/{slug}'
     slug_noext = slug[:-5] if slug.endswith('.html') else slug
-    mail_subject = quote(f'Teklif Talebi — {h1}')
+    mail_subject = quote(f'Teklif Talebi · {h1}')
     cardsHtml = ''.join(f'<a class="hubcard reveal" href="{s[0]}"><b>{s[1]}</b><span>{s[2]}</span></a>' for s in spokes)
     body = f'''
 <style>{KATGRID_CSS}</style>
@@ -216,20 +216,20 @@ DEMIRYOLU_EXTRA = '''
       <div class="row"><span class="yr">1995</span><span class="tx"><b>TÜVASAŞ TVS 2000:</b> vagon altı (şasi) ısıtıcılar.</span></div>
       <div class="row"><span class="yr">2009-10</span><span class="tx"><b>TÜLOMSAŞ Projesi:</b> lokomotif rezistans üniteleri.</span></div>
       <div class="row"><span class="yr">2011-26</span><span class="tx"><b>Makas & Ray Isıtıcıları + Personel Isıtıcıları:</b> tamamı paslanmaz personel ısıtma üniteleri; termostatik aşırı ısınma emniyeti.</span></div>
-      <div class="row"><span class="yr">2014</span><span class="tx"><b>Ankara Metro:</b> koltuk ısıtıcıları (750 W / 1300 W – 380 V), HVAC ısıtma elemanları ve fren borusu projesi (Borşah paslanmaz borularıyla).</span></div>
+      <div class="row"><span class="yr">2014</span><span class="tx"><b>Ankara Metro:</b> koltuk ısıtıcıları (750 W / 1300 W · 380 V), HVAC ısıtma elemanları ve fren borusu projesi (Borşah paslanmaz borularıyla).</span></div>
       <div class="row"><span class="yr">2015-16</span><span class="tx"><b>Tramvay Klima Isıtıcısı · TÜVASAŞ DMU · İstanbul Ulaşım Modernizasyon · YZK 850 İBB:</b> yüksek hızlı tren yolcu ısıtıcıları, yüksek gerilim dayanımı.</span></div>
       <div class="row"><span class="yr">2016-17</span><span class="tx"><b>E-14000 / İstanbul Ulaşım:</b> tren klima ısıtıcıları (M1 hattı).</span></div>
       <div class="row"><span class="yr">2018</span><span class="tx"><b>Samsun Projesi:</b> ray ve makas ısıtıcıları.</span></div>
-      <div class="row"><span class="yr">2018-19</span><span class="tx"><b>Durmazlar Alibeyköy:</b> koltuk altı ısıtıcılar (Eminönü–Alibeyköy hattı) ve <b>Yazkar</b> klima batarya ısıtıcısı.</span></div>
+      <div class="row"><span class="yr">2018-19</span><span class="tx"><b>Durmazlar Alibeyköy:</b> koltuk altı ısıtıcılar (Eminönü-Alibeyköy hattı) ve <b>Yazkar</b> klima batarya ısıtıcısı.</span></div>
       <div class="row"><span class="yr">2018-21</span><span class="tx"><b>İzmir Tramvay Projesi:</b> klima rezistans üniteleri.</span></div>
       <div class="row"><span class="yr">2019-23</span><span class="tx"><b>MERAK Brüksel Projesi:</b> ihracat: fanlı ısıtma üniteleri.</span></div>
       <div class="row"><span class="yr">2020</span><span class="tx"><b>TÜLOMSAŞ & TÜVASAŞ:</b> vagon mutfağı ısıtma plakaları (AC-DC), kOhm dirençler, çubuk rezistanslar.</span></div>
       <div class="row"><span class="yr">2021-26</span><span class="tx"><b>Romanya Projesi:</b> Bükreş tramvayları için koltuk düzenine özel elektrikli ısıtıcılar.</span></div>
-      <div class="row"><span class="yr">2022-26</span><span class="tx"><b>Kayseri 5 UT:</b> Bozankaya üretimi; Prag–Belgrad–Kayseri hatları için ısıtıcılar.</span></div>
+      <div class="row"><span class="yr">2022-26</span><span class="tx"><b>Kayseri 5 UT:</b> Bozankaya üretimi; Prag-Belgrad-Kayseri hatları için ısıtıcılar.</span></div>
       <div class="row"><span class="yr">2023-26</span><span class="tx"><b>TÜRASAŞ EMU 225:</b> yolcu, vestibül ve makinist ısıtıcıları.</span></div>
       <div class="row"><span class="yr">2025-26</span><span class="tx"><b>İstanbul Metro:</b> klima ve koltuk altı ısıtıcıları.</span></div>
       <div class="row"><span class="yr">2026</span><span class="tx"><b>Samsun Projesi:</b> tramvay koltuk düzenine özel elektrikli ısıtıcılar.</span></div>
-      <div class="row"><span class="yr">—</span><span class="tx"><b>Havalimanı Treni Projesi:</b> raylı araç ısıtıcı üniteleri.</span></div>
+      <div class="row"><span class="yr">·</span><span class="tx"><b>Havalimanı Treni Projesi:</b> raylı araç ısıtıcı üniteleri.</span></div>
     </div>
 
     <div class="railcols">
@@ -270,11 +270,11 @@ sizes.append(build_cat('sanayi-tipi-rezistans.html', 'isisah_rezistans',
     'Sanayi Tipi Rezistans Üreticisi · Flanşlı, Daldırma | ISIŞAH',
     '1982\'den beri Bursa DOSAB\'da sanayi tipi rezistans: flanşlı, daldırma, boru tipi, özel tip flanş ve proses rezistansları. ISO 9001:2015, yerli üretim.',
     'ISIŞAH ENDÜSTRİYEL · Ürün Gamı', 'Sanayi Tipi Rezistans',
-    'Endüstriyel mutfaktan proses hatlarına: flanşlı, daldırma ve boru tipi rezistanslar — DOSAB Bursa\'da tasarım ve üretim.',
+    'Endüstriyel mutfaktan proses hatlarına: flanşlı, daldırma ve boru tipi rezistanslar · DOSAB Bursa\'da tasarım ve üretim.',
     'ISIŞAH, 1982\'den beri Bursa DOSAB\'da sanayi tipi rezistans üretir. Flanşlı, daldırma ve boru tipi ısıtıcı elemanlar; endüstriyel mutfak, fırın ve proses hatları için tasarlanır. Tüm gam ISO 9001:2015 kalite yönetim sistemi altında, yerli üretimle çıkar.',
     ISISAH, ['rezistans','izgara','fritoz','bulasik','makarna','defrost','firinrez','ocak','proses'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/rezistans.webp','Sanayi tipi flanş rezistansı — ISIŞAH'))
+    'assets/products/rezistans.webp','Sanayi tipi flanş rezistansı · ISIŞAH'))
 
 sizes.append(build_cat('endustriyel-mutfak-isiticilari.html', 'isisah_mutfak',
     'Endüstriyel Mutfak Rezistansı · Fritöz, Bulaşık | ISIŞAH',
@@ -284,7 +284,7 @@ sizes.append(build_cat('endustriyel-mutfak-isiticilari.html', 'isisah_mutfak',
     'Endüstriyel mutfak ekipmanı üreticileri için konveksiyon fırın, fritöz, bulaşık makinesi ve makarna haşlama üniteleri ısıtıcı elemanları. Hızlı ısınma ve homojen dağılım için tasarlanmış daldırma ve boyler tipi rezistanslar.',
     ISISAH, ['izgara','fritoz','bulasik','makarna'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/izgara.webp','Konveksiyonel fırın rezistansı — ISIŞAH'))
+    'assets/products/izgara.webp','Konveksiyonel fırın rezistansı · ISIŞAH'))
 
 sizes.append(build_cat('beyaz-esya-isiticilari.html', 'isisah_beyaz',
     'Beyaz Eşya Rezistansı · Kurutma, Ocak, Defrost | ISIŞAH',
@@ -294,7 +294,7 @@ sizes.append(build_cat('beyaz-esya-isiticilari.html', 'isisah_beyaz',
     'Kurutma makinesi, elektrikli ocak, ev tipi fırın ve küçük ev aletleri için ısıtıcı elemanlar. Arçelik ve Vestel kurutma makineleri dahil, spiral, disk ve turbo rezistans formlarında üretim.',
     ISISAH, ['beyaz','defrost','ocak','disk','firinrez'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/beyaz.webp','Kurutma makinesi ısıtıcısı — ISIŞAH'))
+    'assets/products/beyaz.webp','Kurutma makinesi ısıtıcısı · ISIŞAH'))
 
 sizes.append(build_cat('agir-sanayi-isiticilari.html', 'isisah_agir',
     'Fabrika ve Ağır Sanayi Isıtıcıları · Fırın, Proses | ISIŞAH',
@@ -304,7 +304,7 @@ sizes.append(build_cat('agir-sanayi-isiticilari.html', 'isisah_agir',
     'Kontrol panelli sanayi tipi ısıl işlem fırınları, taşınabilir fanlı ısıtıcılar (Uğur Böceği serisi) ve flanşlı proses ısıtıcı üniteleri. Projeye özel kapasite ve gövde seçenekleriyle üretilir.',
     ISISAH, ['rezistans','firin','mobil','proses'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/firin.webp','Endüstriyel fırın — ISIŞAH'))
+    'assets/products/firin.webp','Endüstriyel fırın · ISIŞAH'))
 
 sizes.append(build_cat('endustriyel-isitma-klima-santrali.html', 'isisah_hvac',
     'Kanal Tipi Hava Isıtıcı · Klima Santrali, Fan-Coil | ISIŞAH',
@@ -314,7 +314,7 @@ sizes.append(build_cat('endustriyel-isitma-klima-santrali.html', 'isisah_hvac',
     'Havalandırma ve iklimlendirme sistemleri için kanatlı rezistanslı kanal ısıtıcıları, fan-coil ünitesi ısıtıcıları ve yüksek kapasiteli klima santrali (AHU) ısıtıcı grupları. Dikdörtgen, yuvarlak ve silindirik gövde seçenekleri.',
     ISISAH, ['kanal','fincoil','panel','duct'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/kanal.webp','Kanal tipi ısıtıcı — ISIŞAH'))
+    'assets/products/kanal.webp','Kanal tipi ısıtıcı · ISIŞAH'))
 
 sizes.append(build_cat('demiryolu-isiticilari.html', 'isisah_rayli',
     'Demiryolu Isıtıcıları · Tren, Tramvay, Ray Makas | ISIŞAH',
@@ -324,7 +324,7 @@ sizes.append(build_cat('demiryolu-isiticilari.html', 'isisah_rayli',
     "1980'lerin sonundan beri demiryolu sanayine tedarik: TÜVASAŞ ve TÜLOMSAŞ (bugün TÜRASAŞ) için raylı araç ısıtıcıları, metro/tramvay klima ısıtıcıları, ray & makas donma önleyici ısıtıcılar ve personel kabini ısıtıcıları. Şok/vibrasyon testli, yüksek gerilim izolasyonlu üretim.",
     ISISAH, ['tren','railcar','makas','personel'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/tren.webp','Demiryolu iklimlendirme çözümü — ISIŞAH',
+    'assets/products/tren.webp','Demiryolu iklimlendirme çözümü · ISIŞAH',
     extra_body=DEMIRYOLU_EXTRA, head_extra=HREFLANG_RAYLI))
 
 sizes.append(build_cat('savunma-sanayi-isitma-sistemleri.html', 'isisah_savunma',
@@ -335,23 +335,23 @@ sizes.append(build_cat('savunma-sanayi-isitma-sistemleri.html', 'isisah_savunma'
     'Askeri gemi ve savunma platformları için ısıtma ve iklimlendirme çözümleri: TCG Anadolu (L400) dahil amfibi hücum gemileri, MİLGEM sınıfı fanlı blast heater ve NBC uyumlu klima santrali entegrasyonu, gemi tipi baseboard konvektör ısıtıcılar.',
     ISISAH, ['gemi','blast','baseboard'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/gemi.webp','Askeri gemi iklimlendirme çözümü — ISIŞAH'))
+    'assets/products/gemi.webp','Askeri gemi iklimlendirme çözümü · ISIŞAH'))
 
 sizes.append(build_cat('boya-kurutma-firini.html', 'isisah_otomotiv',
     'Boya Kurutma Makinesi · İnfrared BOYKUR | ISIŞAH',
     'BOYKUR: Tofaş Ar-Ge işbirliğiyle geliştirilen, bilgisayar kontrollü, mobil infrared oto boya kurutma makinesi. Oto servis ve karoser atölyeleri için.',
-    'ISIŞAH · OTOMOTİV', 'Boya Kurutma Fırını — BOYKUR',
+    'ISIŞAH · OTOMOTİV', 'Boya Kurutma Fırını · BOYKUR',
     'Tofaş Ar-Ge işbirliğiyle geliştirilen infrared oto boya kurutma.',
-    'BOYKUR, Türkiye\'de ilk yerli imalat patentli infrared teknolojili oto boya kurutma ünitesidir — Tofaş Ar-Ge işbirliğiyle geliştirilmiştir. Bilgisayar kontrollü, mobil gövdeli sistem oto servis ve karoser atölyeleri için tasarlanmıştır.',
+    'BOYKUR, Türkiye\'de ilk yerli imalat patentli infrared teknolojili oto boya kurutma ünitesidir · Tofaş Ar-Ge işbirliğiyle geliştirilmiştir. Bilgisayar kontrollü, mobil gövdeli sistem oto servis ve karoser atölyeleri için tasarlanmıştır.',
     ISISAH, ['boykur'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/boykur.webp','BOYKUR infrared boya kurutma — ISIŞAH'))
+    'assets/products/boykur.webp','BOYKUR infrared boya kurutma · ISIŞAH'))
 
 # ---------------- SALMEX (marka = kategori, tek gam) ----------------
 sizes.append(build_cat('salmex-isi-esanjoru.html', 'salmex',
     'Isı Eşanjörü Üreticisi · Kombi ve Kazan Eşanjörü | SALMEX',
     'Yoğuşmalı kombi eşanjörü, kazan tipi eşanjör, premix hücre, helisel boru ve spiral serpantin. Kombi ve kazan üreticilerine paslanmaz çelik, Bursa.',
-    'SALMEX · Isı Eşanjörleri', 'Isı Eşanjörü Üreticisi — SALMEX',
+    'SALMEX · Isı Eşanjörleri', 'Isı Eşanjörü Üreticisi · SALMEX',
     'Yoğuşmalı kombi eşanjöründen kazan tipi eşanjöre: paslanmaz çelik ısı transferi.',
     'SALMEX, kombi ve kazan üreticileri için paslanmaz çelik ısı eşanjörleri üretir: yoğuşmalı kombi eşanjörü, elektrikli kombi eşanjörü, kanatlı ana eşanjör, kazan tipi yoğuşmalı eşanjör, helisel boru eşanjörü ve premix yoğuşmalı eşanjör hücresi. Alüminyum döküm ve paslanmaz gövde seçenekleriyle komple ünite olarak da tedarik edilir.',
     SALMEX, ['salmex','condhex','ehex','bitermik','kazan','boyler','helis','serpantin','hucre','emodul'],
@@ -364,12 +364,12 @@ sizes.append(build_cat('salmex-isi-esanjoru.html', 'salmex',
 sizes.append(build_cat('paslanmaz-celik-boru-ureticisi.html', 'borsah',
     'Paslanmaz Çelik Boru Üreticisi · Ø6-42 mm, Kangal | BORŞAH',
     'Ø6-42 mm dikişli paslanmaz boru, oval profil, tavlı ve kangal boru. 70-300 bar test basıncı, 9 kalite kontrol adımı. Rezistans ve sanayi için, Bursa.',
-    'BORŞAH BORU · Paslanmaz Çelik Boru', 'Paslanmaz Çelik Boru Üreticisi — BORŞAH',
-    'Ø6–42 mm dikişli, oval ve kangal paslanmaz boru — rezistans imalatından sanayiye.',
-    'BORŞAH BORU, Ø6–42 mm çap aralığında dikişli paslanmaz çelik boru üretir: standart borular 70–300 bar test basıncında 9 kalite kontrol adımından geçer; tavlı ve kangal borular 100–400 m kangal halinde, 100 bar test ile tedarik edilir. Oval kesitli profiller rezistans imalatı ve mobilya sektörü için üretilir.',
+    'BORŞAH BORU · Paslanmaz Çelik Boru', 'Paslanmaz Çelik Boru Üreticisi · BORŞAH',
+    'Ø6-42 mm dikişli, oval ve kangal paslanmaz boru · rezistans imalatından sanayiye.',
+    'BORŞAH BORU, Ø6-42 mm çap aralığında dikişli paslanmaz çelik boru üretir: standart borular 70-300 bar test basıncında 9 kalite kontrol adımından geçer; tavlı ve kangal borular 100-400 m kangal halinde, 100 bar test ile tedarik edilir. Oval kesitli profiller rezistans imalatı ve mobilya sektörü için üretilir.',
     BORSAH, ['boru','oval','kangal'],
     'index.html#markalar','BORŞAH BORU',
-    'assets/products/boru.webp','Paslanmaz çelik boru — BORŞAH'))
+    'assets/products/boru.webp','Paslanmaz çelik boru · BORŞAH'))
 
 # ---------------- ISIŞAH ENDÜSTRİYEL marka hub'ı (8 alt-kategoriyi bağlar) ----------------
 sizes.append(build_hub('isisah-endustriyel.html',
@@ -377,7 +377,7 @@ sizes.append(build_hub('isisah-endustriyel.html',
     '1982\'den beri Bursa DOSAB\'da endüstriyel rezistans: mutfak, beyaz eşya, HVAC, ağır sanayi, demiryolu, savunma ve otomotiv için 8 ürün gamı.',
     'ISIŞAH GROUP · Marka', 'ISIŞAH ENDÜSTRİYEL',
     '8 ürün gamı, tek marka: mutfaktan savunma sanayine ısıtma elemanları.',
-    'ISIŞAH ENDÜSTRİYEL, 1982\'den beri Bursa DOSAB\'da sanayi tipi rezistans ve ısıtma sistemleri üretir. Ürün gamı endüstriyel mutfak, beyaz eşya, ağır sanayi, iklimlendirme (HVAC), demiryolu, savunma sanayi ve otomotiv sektörlerine uzanır — sekiz farklı uygulama alanında, tek marka altında.',
+    'ISIŞAH ENDÜSTRİYEL, 1982\'den beri Bursa DOSAB\'da sanayi tipi rezistans ve ısıtma sistemleri üretir. Ürün gamı endüstriyel mutfak, beyaz eşya, ağır sanayi, iklimlendirme (HVAC), demiryolu, savunma sanayi ve otomotiv sektörlerine uzanır · sekiz farklı uygulama alanında, tek marka altında.',
     [('sanayi-tipi-rezistans.html','Sanayi Tipi Rezistans','Flanşlı, daldırma, boru tipi ve proses rezistansları'),
      ('endustriyel-mutfak-isiticilari.html','Endüstriyel Mutfak','Izgara, fritöz, bulaşık ve haşlama rezistansları'),
      ('beyaz-esya-isiticilari.html','Beyaz Eşya & Ev Aletleri','Kurutma, defrost, ocak, fırın ve disk ısıtıcıları'),
@@ -385,9 +385,9 @@ sizes.append(build_hub('isisah-endustriyel.html',
      ('endustriyel-isitma-klima-santrali.html','İklimlendirme (HVAC)','Kanal tipi, fan-coil ve klima santrali ısıtıcıları'),
      ('demiryolu-isiticilari.html','Raylı Sistemler','Araç, makas ve personel ısıtıcıları'),
      ('savunma-sanayi-isitma-sistemleri.html','Savunma Sanayi','Askeri gemi ısıtma ve iklimlendirme'),
-     ('boya-kurutma-firini.html','Otomotiv — BOYKUR','İnfrared oto boya kurutma, Tofaş Ar-Ge')],
+     ('boya-kurutma-firini.html','Otomotiv · BOYKUR','İnfrared oto boya kurutma, Tofaş Ar-Ge')],
     'isisah','assets/catalog/logo-isisah.webp',
-    'assets/img/bina-gece-3marka.webp','ISIŞAH GROUP merkez binası — DOSAB Bursa'))
+    'assets/img/bina-gece-3marka.webp','ISIŞAH GROUP merkez binası · DOSAB Bursa'))
 
 for t, d in sizes:
     print(f'title={t}kr desc={d}kr' + ('  !! title uzun' if t>62 else '') + ('  !! desc uzun' if d>158 else ''))

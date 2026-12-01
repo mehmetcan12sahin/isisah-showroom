@@ -37,7 +37,7 @@ _cb = _dict_block('ISISAH_CATS', SRC)
 for _m in re.finditer(r"(\w+):\{cat:'[^']*',icon:'.*?',desc:'[^']*',\s*name:'([^']*)'", _cb, re.S):
     KONU_MAP[_m.group(1)] = _m.group(2)
 if len(KONU_MAP) < 11:  # 3 marka + 8 ISIŞAH gamı
-    raise SystemExit(f'build-teklif.py: sadece {len(KONU_MAP)} hol/marka ayrıştırıldı — regex urunler.html ile senkron değil')
+    raise SystemExit(f'build-teklif.py: sadece {len(KONU_MAP)} hol/marka ayrıştırıldı · regex urunler.html ile senkron değil')
 
 # ---------------- ?konu=<key> → 11 kategori sayfası adı (tools/build-category-pages.py h1'leri, elle mirror) ----------------
 # Kaynak: build_cat(...)/build_hub(...) çağrılarındaki h1 argümanı. build-category-pages.py import edilemediği
@@ -50,9 +50,9 @@ KATEGORI_SAYFA_ADI = {
     'endustriyel-isitma-klima-santrali': 'Endüstriyel Isıtma & Klima Santrali',
     'demiryolu-isiticilari': 'Demiryolu Isıtıcıları',
     'savunma-sanayi-isitma-sistemleri': 'Savunma Sanayi Isıtma Sistemleri',
-    'boya-kurutma-firini': 'Boya Kurutma Fırını — BOYKUR',
-    'salmex-isi-esanjoru': 'Isı Eşanjörü Üreticisi — SALMEX',
-    'paslanmaz-celik-boru-ureticisi': 'Paslanmaz Çelik Boru Üreticisi — BORŞAH',
+    'boya-kurutma-firini': 'Boya Kurutma Fırını · BOYKUR',
+    'salmex-isi-esanjoru': 'Isı Eşanjörü Üreticisi · SALMEX',
+    'paslanmaz-celik-boru-ureticisi': 'Paslanmaz Çelik Boru Üreticisi · BORŞAH',
     'isisah-endustriyel': 'ISIŞAH ENDÜSTRİYEL',
 }
 KONU_MAP.update(KATEGORI_SAYFA_ADI)
@@ -200,7 +200,7 @@ FORM_HTML = '''
           <a class="btn ghost" href="tel:+902242610527">Ara: 0224 261 05 27</a>
         </div>
         <p id="formStatus" role="status" aria-live="polite"></p>
-        <a id="mailtoOpenLink" class="btn ghost sc" href="#" hidden>E-posta hazır — burada da açabilirsiniz</a>
+        <a id="mailtoOpenLink" class="btn ghost sc" href="#" hidden>E-posta hazır · burada da açabilirsiniz</a>
 
         <div class="tfallback">
           <span>Formu kullanmadan doğrudan ulaşın:</span>
@@ -217,7 +217,7 @@ FORM_HTML = '''
         <li>Ürün / uygulama tanımı</li>
         <li>Ölçüler veya çizim numarası</li>
         <li>Adet</li>
-        <li>Çalışma koşulları — gerilim/güç veya basınç/sıcaklık</li>
+        <li>Çalışma koşulları · gerilim/güç veya basınç/sıcaklık</li>
         <li>Teslim yeri ve hedef tarih</li>
       </ul>
       <p class="note">Bu liste genel bir kontrol listesidir; yukarıdaki bilgilerden elinizde olanları paylaşmanız yeterlidir, hepsi zorunlu değildir.</p>
@@ -375,9 +375,9 @@ FORM_HTML = '''
   var MAILTO_MAX_LEN = 1800;
 
   function composeMailto() {
-    var subject = 'Teklif Talebi — ' + (fUrun.value.trim() || 'Genel');
+    var subject = 'Teklif Talebi · ' + (fUrun.value.trim() || 'Genel');
     var acFull = fAciklama.value.trim();
-    var marker = ' … (devamı kısaltıldı — tam metni telefon veya e-posta ile iletin)';
+    var marker = ' … (devamı kısaltıldı · tam metni telefon veya e-posta ile iletin)';
 
     function buildUrl(ac) {
       return 'mailto:info@isisah.com.tr'
@@ -442,12 +442,12 @@ FORM_HTML = '''
         form.reset();
         try { fStart.value = String(Date.now()); } catch (e) {}
       } else {
-        setStatus('Talebiniz gönderilemedi. Bilgileriniz korunuyor — lütfen tekrar deneyin veya doğrudan 0224 261 05 27\\'yi arayın / info@isisah.com.tr\\'ye yazın.', true);
+        setStatus('Talebiniz gönderilemedi. Bilgileriniz korunuyor · lütfen tekrar deneyin veya doğrudan 0224 261 05 27\\'yi arayın / info@isisah.com.tr\\'ye yazın.', true);
       }
     }).catch(function() {
       clearTimeout(timer);
       sending = false; submitBtn.disabled = false;
-      setStatus('Talebiniz gönderilemedi (bağlantı/zaman aşımı). Bilgileriniz korunuyor — lütfen tekrar deneyin veya doğrudan 0224 261 05 27\\'yi arayın / info@isisah.com.tr\\'ye yazın.', true);
+      setStatus('Talebiniz gönderilemedi (bağlantı/zaman aşımı). Bilgileriniz korunuyor · lütfen tekrar deneyin veya doğrudan 0224 261 05 27\\'yi arayın / info@isisah.com.tr\\'ye yazın.', true);
     });
   }
 
@@ -475,15 +475,15 @@ LD = ('[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListEleme
       '{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://isisah.com.tr/"},'
       '{"@type":"ListItem","position":2,"name":"Teklif Al","item":"https://isisah.com.tr/teklif.html"}]}]')
 
-VIS = ('<img src="assets/img/uretim-k1.webp" alt="Robotlu üretim hücresi — ISIŞAH GROUP" '
+VIS = ('<img src="assets/img/uretim-k1.webp" alt="Robotlu üretim hücresi · ISIŞAH GROUP" '
        'width="1200" height="675" loading="eager"><span class="tag">ISIŞAH GROUP · DOSAB Bursa</span>')
 
 (ROOT/'teklif.html').write_text(page(
     'teklif.html',
-    'Teklif Al — Rezistans, Eşanjör, Paslanmaz Boru | ISIŞAH GROUP',
+    'Teklif Al · Rezistans, Eşanjör, Paslanmaz Boru | ISIŞAH GROUP',
     'ISIŞAH GROUP\'tan ürün veya proje teklifi isteyin: firma, iletişim ve ihtiyaç bilgilerinizi kısaca iletin, ekibimiz size dönüş yapsın.',
     'ISIŞAH GROUP · Teklif', 'Teklif Al.',
-    'Ürününüzü veya projenizi kısaca anlatın — firma, iletişim ve ihtiyaç bilgileriniz ekibimize gitsin, size dönüş yapalım.',
+    'Ürününüzü veya projenizi kısaca anlatın · firma, iletişim ve ihtiyaç bilgileriniz ekibimize gitsin, size dönüş yapalım.',
     BODY, LD, VIS,
 ), encoding='utf-8')
 

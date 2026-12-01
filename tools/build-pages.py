@@ -31,12 +31,12 @@ hak_body = '''
       <div class="about" style="display:block"><div class="time">
         <div class="row"><span class="yr">1982</span><span class="tx">Sanayi tipi rezistans üretimi için kuruluş.</span></div>
         <div class="row"><span class="yr">1986</span><span class="tx">İlk demiryolu projesi: TÜVASAŞ yolcu vagonu ısıtma üniteleri.</span></div>
-        <div class="row"><span class="yr">1988</span><span class="tx">TSE — Türk Standartlarına Uygunluk Belgesi.</span></div>
+        <div class="row"><span class="yr">1988</span><span class="tx">TSE · Türk Standartlarına Uygunluk Belgesi.</span></div>
         <div class="row"><span class="yr">1995</span><span class="tx">Entegre tesis; elektrikli ev aletleri için seri üretime geçiş.</span></div>
-        <div class="row"><span class="yr">1997</span><span class="tx">VDE — DIN EN normlarına uygunluk sertifikaları (Almanya).</span></div>
+        <div class="row"><span class="yr">1997</span><span class="tx">VDE · DIN EN normlarına uygunluk sertifikaları (Almanya).</span></div>
         <div class="row"><span class="yr">2003</span><span class="tx">Sanayi tipi özel üretim için ayrı tesis.</span></div>
         <div class="row"><span class="yr">2004</span><span class="tx">TS EN ISO 9001 kalite sistem belgesi.</span></div>
-        <div class="row"><span class="yr">2010</span><span class="tx">UL — ABD standartlarına uygunluk sertifikası.</span></div>
+        <div class="row"><span class="yr">2010</span><span class="tx">UL · ABD standartlarına uygunluk sertifikası.</span></div>
         <div class="row"><span class="yr">2011</span><span class="tx">ISIŞAH GROUP çatısı altında yeniden yapılanma.</span></div>
       </div></div>
     </div>
@@ -45,7 +45,7 @@ hak_body = '''
 
 <section class="pad" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Üretimden kareler.</h2><p>DOSAB Bursa tesislerimizden — robotlu eşanjör hattı, profil hattı ve test istasyonu.</p></div>
+    <div class="sec-head reveal"><h2>Üretimden kareler.</h2><p>DOSAB Bursa tesislerimizden · robotlu eşanjör hattı, profil hattı ve test istasyonu.</p></div>
     <div class="kareler reveal">
       <figure><img src="assets/img/uretim-k1.webp" alt="Robotlu üretim hücresi" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Robotlu Hat</figcaption></figure>
       <figure><img src="assets/img/uretim-k2.webp" alt="Profil şekillendirme hattı" loading="lazy" decoding="async" width="1200" height="675"><figcaption>Şekillendirme</figcaption></figure>
@@ -62,7 +62,7 @@ hak_body = '''
         <h2>Yönetimden</h2>
         <p>ISIŞAH A.Ş., 1982 yılında çeşitli endüstri kolları için sanayi tipi rezistansların üretimini ve pazarlamasını yapmak için kurulmuştur. Üretim ve pazarlama faaliyetleri alanında yapılan değişiklikler şirketin aktivite alanını genişletmiş, sektördeki iddiasını ve gücünü artırmıştır.</p>
         <div class="quote">Şirketimiz bugün sahip olduğu gücünü kalite sisteminin varlığına, sektördeki tecrübe ve birikimine, yerel sermaye ile kurulmuş köklü bir üretici olmasına, müşterilerimizde oluşmuş marka güvenine, insan ve sisteme dayalı düşünce yapımıza, köklü geçmişimize, piyasadaki itibarımıza, yüksek kaliteli makine parkımıza, gelişmiş altyapı ve donanımımıza borçludur.
-          <footer>Mehmet Şahin — Yönetim Kurulu Başkanı</footer></div>
+          <footer>Mehmet Şahin · Yönetim Kurulu Başkanı</footer></div>
       </div>
       <div class="prose reveal" data-d="2">
         <h2>İnovasyon ve Ar-Ge</h2>
@@ -91,10 +91,10 @@ hak_body = '''
         <li>Entegre Kalite, Çevre ve İş Sağlığı-Güvenliği yönetim sistemi politikası</li>
       </ul></div>
       <div class="railbox"><h3>Ürün standardı</h3><ul>
-        <li>TSE — Türk Standartlarına Uygunluk Belgesi (1988'den beri)</li>
-        <li>CE — Avrupa Birliği uygunluğu; EN 60204-1 uygunluk</li>
-        <li>VDE — DIN EN normlarına uygunluk sertifikaları, Almanya (1997'den beri)</li>
-        <li>UL — ABD UL standartlarına uygunluk sertifikası (2010'dan beri)</li>
+        <li>TSE · Türk Standartlarına Uygunluk Belgesi (1988'den beri)</li>
+        <li>CE · Avrupa Birliği uygunluğu; EN 60204-1 uygunluk</li>
+        <li>VDE · DIN EN normlarına uygunluk sertifikaları, Almanya (1997'den beri)</li>
+        <li>UL · ABD UL standartlarına uygunluk sertifikası (2010'dan beri)</li>
         <li>RoHS uyumlu malzeme kullanımı</li>
       </ul></div>
     </div>
@@ -107,14 +107,14 @@ hak_body = '''
   </div>
 </section>
 '''
-hak_ld = '{"@context":"https://schema.org","@type":"AboutPage","name":"Hakkımızda — ISIŞAH GROUP","url":"https://isisah.com.tr/hakkimizda.html","mainEntity":'+ORG+'}'
+hak_ld = '{"@context":"https://schema.org","@type":"AboutPage","name":"Hakkımızda · ISIŞAH GROUP","url":"https://isisah.com.tr/hakkimizda.html","mainEntity":'+ORG+'}'
 (ROOT/'hakkimizda.html').write_text(page('hakkimizda.html',
     'Hakkımızda: 1982\'den Bugüne Bursa\'da Isıtma Üretimi | ISIŞAH',
     'ISIŞAH GROUP: 1982 kuruluş, 1995 entegre tesis, 2011 grup yapısı. Rezistans, paslanmaz boru ve eşanjör markaları; TSE, VDE, UL ve ISO 9001:2015 belgeleri.',
     'ISIŞAH GROUP · 1982\'den bugüne', 'Hakkımızda.',
     'Bursa DOSAB\'da sanayi tipi rezistanstan paslanmaz çelik boruya ve ısı eşanjörlerine uzanan üç marka, tek çatı: 44 yıllık mühendislik birikimi.',
     hak_body, hak_ld,
-    '<img src="assets/img/bina-gece-3marka.webp" alt="ISIŞAH GROUP merkez binası — üç marka, DOSAB Bursa" width="1600" height="905" fetchpriority="high"><span class="tag">ISIŞAH GROUP · DOSAB Bursa</span>'), encoding='utf-8')
+    '<img src="assets/img/bina-gece-3marka.webp" alt="ISIŞAH GROUP merkez binası · üç marka, DOSAB Bursa" width="1600" height="905" fetchpriority="high"><span class="tag">ISIŞAH GROUP · DOSAB Bursa</span>'), encoding='utf-8')
 
 # ---------------- VİZYON & MİSYON ----------------
 viz_body = '''
@@ -161,7 +161,7 @@ viz_body = '''
         <li>Sürdürülebilir, yalın ve proaktif bir şekilde Entegre Kalite, Çevre ve İş Sağlığı-Güvenliği yönetim sistemine tüm personelin katılımını sağlar; etkinliğini izler ve sürekli iyileştiririz.</li>
       </ul>
       <div class="quote">ISIŞAH GROUP bu politikanın tüm çalışanlarına iletileceğini ve anlaşılmasını sağlayacağını taahhüt eder.
-        <footer>Mehmet Şahin — Genel Müdür</footer></div>
+        <footer>Mehmet Şahin · Genel Müdür</footer></div>
       <div class="pgcta">
         <a class="btn" href="hakkimizda.html">Hakkımızda <span>→</span></a>
         <a class="btn ghost" href="urunler.html">3B Showroom</a>
@@ -171,7 +171,7 @@ viz_body = '''
   </div>
 </section>
 '''
-viz_ld = '{"@context":"https://schema.org","@type":"WebPage","name":"Vizyonumuz ve Misyonumuz — ISIŞAH GROUP","url":"https://isisah.com.tr/vizyon-misyon.html","about":'+ORG+'}'
+viz_ld = '{"@context":"https://schema.org","@type":"WebPage","name":"Vizyonumuz ve Misyonumuz · ISIŞAH GROUP","url":"https://isisah.com.tr/vizyon-misyon.html","about":'+ORG+'}'
 (ROOT/'vizyon-misyon.html').write_text(page('vizyon-misyon.html',
     'Vizyon, Misyon ve Kalite Politikası | ISIŞAH GROUP Bursa',
     'ISIŞAH GROUP vizyonu, misyonu ve Kalite-İSG-Çevre politikası: rezistans, paslanmaz boru ve ısı eşanjörü üretiminde ISO 9001 disiplini, güvenilir şirket.',

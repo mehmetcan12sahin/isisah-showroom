@@ -174,7 +174,7 @@ def build_katalog_block(products):
         'ile üretilir (tek kaynak, bkz. .claude/skills/isisah-urun-ekle/SKILL.md). '
         'Elle değiştirmeyin. -->'
     )
-    lines.append(f'<summary>Tüm ürünler — {brand_count} marka, {total} ürün (metin listesi)</summary>')
+    lines.append(f'<summary>Tüm ürünler · {brand_count} marka, {total} ürün (metin listesi)</summary>')
     lines.append('<h2>Tüm ürünler</h2>')
     lines.append(KATALOG_CAT_LINKS)
     for brand in brands_present:
@@ -182,7 +182,7 @@ def build_katalog_block(products):
         h3name = BRAND_DISPLAY_NAME[brand]
         lines.append(f'<h3>{h3name}</h3><ul>')
         for p in brand_products:
-            lines.append(f"<li><b>{p['h']}</b> — {p['p']}</li>")
+            lines.append(f"<li><b>{p['h']}</b> · {p['p']}</li>")
         lines.append('</ul>')
     lines.append(KATALOG_FOOTER)
     return '\n'.join('  ' + l for l in lines)
