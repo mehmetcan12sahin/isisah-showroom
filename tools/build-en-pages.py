@@ -220,7 +220,7 @@ M_SLUG = 'electric-heater-manufacturer-turkey.html'
 M_URL = f'https://isisah.com.tr/{M_SLUG}'
 M_TITLE = 'Electric Heater Manufacturer in Turkey since 1982 | ISIŞAH'
 M_DESC = ('ISIŞAH GROUP makes industrial electric heaters, heat exchangers and stainless tubes in '
-          'Bursa, Turkey since 1982. ISO 9001:2015, CE, VDE and UL.')
+          'Bursa, Turkey since 1982. ISO 9001:2015 and CE.')
 
 M_BRANDS = [
     ('ISIŞAH ENDÜSTRİYEL', 'Industrial heating elements and heating systems: flanged, immersion and tubular heaters, process heater units, industrial ovens, duct and mobile heaters, and engineering projects.',
@@ -258,9 +258,6 @@ M_MILESTONES = [
 
 M_CERTS = ['TS EN ISO 9001:2015 quality management system (ISO 9001 certified since 2004)',
            'CE: European Union conformity; EN 60204-1 conformity',
-           'VDE: conformity certificates to DIN EN norms, Germany (since 1997)',
-           'UL: conformity certificate to US UL standards (since 2010)',
-           'TSE: Turkish Standards conformity certificate (since 1988)',
            'RoHS compliant materials']
 
 def manufacturer():
@@ -310,7 +307,7 @@ def manufacturer():
   <div class="wrap prose en-prose">
     <h2>Export.</h2>
     <p>ISIŞAH supplies the railway industry abroad as well as in Turkey. Export projects include fan heater units for the MERAK Brussels project (2019-23), electric heaters built for the seat layout of Bucharest trams in Romania (2021-26), and heaters for the Kayseri 5 UT vehicles built by Bozankaya for the Prague, Belgrade and Kayseri lines (2022-26).</p>
-    <p>Products carry CE conformity, VDE conformity certificates to DIN EN norms (Germany, since 1997) and UL conformity (USA, since 2010).</p>
+    <p>Products carry CE conformity (EN 60204-1).</p>
   </div>
 </section>
 <section class="pad en-flat">
