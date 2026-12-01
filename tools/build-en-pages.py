@@ -152,7 +152,7 @@ def railway():
 {CSS}
 <section class="pad en-top">
   <div class="wrap prose en-prose">
-    <p>Supplying the railway industry since the late 1980s: rail vehicle heaters for TÜVASAŞ and TÜRASAŞ, metro/tram air-conditioning heaters, anti-freeze rail &amp; switch heaters and staff cabin heaters. Shock/vibration tested production with high-voltage insulation.</p>
+    <p>Supplying the railway industry since the late 1980s: rail vehicle heaters for TÜVASAŞ and TÜLOMSAŞ (today TÜRASAŞ), metro/tram air-conditioning heaters, anti-freeze rail &amp; switch heaters and staff cabin heaters. Shock/vibration tested production with high-voltage insulation.</p>
     <div class="pgcta">
       <a class="btn" href="mailto:info@isisah.com.tr?subject={subj}">Request a Quote <span>→</span></a>
       <a class="btn ghost" href="urunler.html#hol=isisah_rayli">View in the 3D Showroom</a>
@@ -297,7 +297,7 @@ def manufacturer():
 <section class="pad en-flat">
   <div class="wrap prose en-prose">
     <h2>Rail and defence references.</h2>
-    <p>Since the late 1980s ISIŞAH ENDÜSTRİYEL has made air-conditioning heaters, staff and passenger seat heaters, under-window (TIJ) units, chassis heaters and rail &amp; switch heaters for the railway industry in Turkey and abroad. Since 1986, heaters made for companies such as TÜVASAŞ, TÜLOMSAŞ, TÜRASAŞ and Bozankaya have passed shock and vibration tests to high-speed train standards.</p>
+    <p>Since the late 1980s ISIŞAH ENDÜSTRİYEL has made air-conditioning heaters, staff and passenger seat heaters, under-window (TIJ) units, chassis heaters and rail &amp; switch heaters for the railway industry in Turkey and abroad. Since 1986, heaters made for companies such as TÜVASAŞ, TÜLOMSAŞ (today TÜRASAŞ) and Bozankaya have passed shock and vibration tests to high-speed train standards.</p>
     <p>For defence, ISIŞAH supplies heating and climate solutions for naval platforms, including TCG Anadolu (L400) amphibious assault ships and MİLGEM class vessels: fan blast heaters, NBC-compatible air handling unit integration and naval baseboard convector heaters.</p>
     <p>Selected references: {M_REFS}.</p>
     <div class="pgcta"><a class="btn ghost sc" href="railway-heaters.html">Railway project history <span>→</span></a></div>
