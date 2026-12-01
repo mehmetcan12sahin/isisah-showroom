@@ -220,7 +220,7 @@ FORM_HTML = '''
         <li>Çalışma koşulları · gerilim/güç veya basınç/sıcaklık</li>
         <li>Teslim yeri ve hedef tarih</li>
       </ul>
-      <p class="note">Bu liste genel bir kontrol listesidir; yukarıdaki bilgilerden elinizde olanları paylaşmanız yeterlidir, hepsi zorunlu değildir.</p>
+      <p class="note">Elinizdekileri paylaşmanız yeterli; hepsi zorunlu değil.</p>
     </div>
   </div>
 </section>
@@ -481,9 +481,9 @@ VIS = ('<img src="assets/img/uretim-k1.webp" alt="Robotlu üretim hücresi · IS
 (ROOT/'teklif.html').write_text(page(
     'teklif.html',
     'Teklif Al · Rezistans, Eşanjör, Paslanmaz Boru | ISIŞAH GROUP',
-    'ISIŞAH GROUP\'tan ürün veya proje teklifi isteyin: firma, iletişim ve ihtiyaç bilgilerinizi kısaca iletin, ekibimiz size dönüş yapsın.',
+    'ISIŞAH GROUP\'tan rezistans, ısı eşanjörü ve paslanmaz boru için teklif isteyin: ürün ve ihtiyacınızı yazın, size dönüş yapalım.',
     'ISIŞAH GROUP · Teklif', 'Teklif Al.',
-    'Ürününüzü veya projenizi kısaca anlatın · firma, iletişim ve ihtiyaç bilgileriniz ekibimize gitsin, size dönüş yapalım.',
+    'Ürün ve ihtiyacınızı yazın, size dönüş yapalım.',
     BODY, LD, VIS,
 ), encoding='utf-8')
 

@@ -248,7 +248,7 @@ DEMIRYOLU_EXTRA = '''
         <ul>
           <li>Korozyona dayanıklı AISI 304 / AISI 316 sac parçalar</li>
           <li>Isıya dayanıklı cam elyaf izoleli, alev geciktirici 3GKW / 4GKW kablolar</li>
-          <li>Yüksek kaliteli EBM fanlar</li>
+          <li>EBM fanlar</li>
           <li>Titreşime dayanıklı, çözülmez bağlantı ekipmanları</li>
           <li>Her ünitede çift kademeli termostat koruması</li>
         </ul>
@@ -280,8 +280,8 @@ sizes.append(build_cat('endustriyel-mutfak-isiticilari.html', 'isisah_mutfak',
     'Endüstriyel Mutfak Rezistansı · Fritöz, Bulaşık | ISIŞAH',
     'Konveksiyonel fırın, fritöz, bulaşık makinesi ve makarna haşlama rezistansları. Mutfak ekipmanı üreticileri için ISIŞAH, Bursa DOSAB üretimi.',
     'ISIŞAH ENDÜSTRİYEL · Ürün Gamı', 'Endüstriyel Mutfak Isıtıcıları',
-    'Konveksiyonel fırından fritöze: profesyonel mutfak ekipmanlarının ısıtıcı kalbi.',
-    'Endüstriyel mutfak ekipmanı üreticileri için konveksiyon fırın, fritöz, bulaşık makinesi ve makarna haşlama üniteleri ısıtıcı elemanları. Hızlı ısınma ve homojen dağılım için tasarlanmış daldırma ve boyler tipi rezistanslar.',
+    'Fritöz, konveksiyonel fırın, bulaşık makinesi ve makarna haşlama ünitesi rezistansları.',
+    'Endüstriyel mutfak ekipmanı üreticileri için konveksiyon fırın, fritöz, bulaşık makinesi ve makarna haşlama üniteleri ısıtıcı elemanları. Daldırma ve boyler tipi rezistanslar.',
     ISISAH, ['izgara','fritoz','bulasik','makarna'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
     'assets/products/izgara.webp','Konveksiyonel fırın rezistansı · ISIŞAH'))
@@ -298,10 +298,10 @@ sizes.append(build_cat('beyaz-esya-isiticilari.html', 'isisah_beyaz',
 
 sizes.append(build_cat('agir-sanayi-isiticilari.html', 'isisah_agir',
     'Fabrika ve Ağır Sanayi Isıtıcıları · Fırın, Proses | ISIŞAH',
-    'Fabrika ısıtma için mobil fanlı ısıtıcı, kontrol panelli ısıl işlem fırını ve flanşlı proses ısıtıcı ünitesi. Projeye özel kapasite, Bursa DOSAB üretimi.',
+    'Fabrika ısıtma için mobil fanlı ısıtıcı, kontrol panelli ısıl işlem fırını ve flanşlı proses ısıtıcı ünitesi. Bursa DOSAB üretimi.',
     'ISIŞAH ENDÜSTRİYEL · Ürün Gamı', 'Ağır Sanayi Isıtıcı Üniteleri',
-    'Projeye özel endüstriyel fırından mobil ısıtıcıya: ağır sanayinin ısı ihtiyacı.',
-    'Kontrol panelli sanayi tipi ısıl işlem fırınları, taşınabilir fanlı ısıtıcılar (Uğur Böceği serisi) ve flanşlı proses ısıtıcı üniteleri. Projeye özel kapasite ve gövde seçenekleriyle üretilir.',
+    'Isıl işlem fırını, Uğur Böceği mobil ısıtıcı ve flanşlı proses ısıtıcı ünitesi.',
+    'Kontrol panelli sanayi tipi ısıl işlem fırınları, taşınabilir fanlı ısıtıcılar (Uğur Böceği serisi) ve flanşlı proses ısıtıcı üniteleri.',
     ISISAH, ['rezistans','firin','mobil','proses'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
     'assets/products/firin.webp','Endüstriyel fırın · ISIŞAH'))
@@ -310,8 +310,8 @@ sizes.append(build_cat('endustriyel-isitma-klima-santrali.html', 'isisah_hvac',
     'Kanal Tipi Hava Isıtıcı · Klima Santrali, Fan-Coil | ISIŞAH',
     'Havalandırma ve klima santrali (AHU) için kanatlı rezistanslı kanal tipi ısıtıcı, fan-coil ve silindirik kanal fan ısıtıcısı. ISIŞAH, Bursa DOSAB.',
     'ISIŞAH ENDÜSTRİYEL · Ürün Gamı', 'Endüstriyel Isıtma & Klima Santrali',
-    'Santral, fan-coil ve kanal ısıtıcıları: HVAC sistemlerinin ısıtma katmanı.',
-    'Havalandırma ve iklimlendirme sistemleri için kanatlı rezistanslı kanal ısıtıcıları, fan-coil ünitesi ısıtıcıları ve yüksek kapasiteli klima santrali (AHU) ısıtıcı grupları. Dikdörtgen, yuvarlak ve silindirik gövde seçenekleri.',
+    'Kanal, fan-coil ve klima santrali (AHU) için ısıtıcı elemanlar.',
+    'Havalandırma ve iklimlendirme sistemleri için kanatlı rezistanslı kanal ısıtıcıları, fan-coil ünitesi ısıtıcıları ve klima santrali (AHU) ısıtıcı grupları. Dikdörtgen, yuvarlak ve silindirik gövde seçenekleri.',
     ISISAH, ['kanal','fincoil','panel','duct'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
     'assets/products/kanal.webp','Kanal tipi ısıtıcı · ISIŞAH'))
@@ -332,7 +332,7 @@ sizes.append(build_cat('savunma-sanayi-isitma-sistemleri.html', 'isisah_savunma'
     'TCG Anadolu ve MİLGEM sınıfı gemiler için blast heater, baseboard konvektör ısıtıcı ve NBC uyumlu klima santrali entegrasyonu. ISIŞAH, Bursa DOSAB.',
     'ISIŞAH · SAVUNMA', 'Savunma Sanayi Isıtma Sistemleri',
     'TCG Anadolu ve MİLGEM sınıfı platformlar için gemi ısıtma ve iklimlendirme.',
-    'Askeri gemi ve savunma platformları için ısıtma ve iklimlendirme çözümleri: TCG Anadolu (L400) dahil amfibi hücum gemileri, MİLGEM sınıfı fanlı blast heater ve NBC uyumlu klima santrali entegrasyonu, gemi tipi baseboard konvektör ısıtıcılar.',
+    'Askeri gemi ve savunma platformları için ısıtıcılar: TCG Anadolu (L400) dahil amfibi hücum gemileri, MİLGEM sınıfı fanlı blast heater ve NBC uyumlu klima santrali entegrasyonu, gemi tipi baseboard konvektör ısıtıcılar.',
     ISISAH, ['gemi','blast','baseboard'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
     'assets/products/gemi.webp','Askeri gemi iklimlendirme çözümü · ISIŞAH'))

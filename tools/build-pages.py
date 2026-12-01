@@ -21,7 +21,7 @@ hak_body = '''
       <h2>Kuruluş ve gelişim</h2>
       <p>ISIŞAH markası, 1982 yılında çeşitli endüstri kolları için sanayi tipi rezistansların üretimini ve satışını yapmak amacıyla kurulmuştur. 1995 yılında kurduğu entegre tesis ile elektrikli ev aletleri için seri üretime başlamıştır. 2003 yılında sanayi tipi endüstriyel üretim için ayrı bir tesis oluşturulmuş; seri üretimden tamamen bağımsız, özel üretime yönelik çalışmalar yürütülmüştür.</p>
       <p>Pazarlama alanında yaptığı yeniliklerle şirketin hizmet alanı her geçen gün genişlemiş; müşterilerine daha profesyonel hizmet verebilmek için kurumsal bir yapıya dönüşme ihtiyacı doğmuştur. 2011 yılı itibariyle ISIŞAH GROUP çatısı altında yeniden yapılanan grup, bugün <b>ISIŞAH ENDÜSTRİYEL</b> (sanayi tipi rezistans ve ısıtma sistemleri), <b>BORŞAH BORU</b> (paslanmaz çelik boru) ve <b>SALMEX</b> (ısı eşanjörleri) markalarıyla üretim yapmaktadır.</p>
-      <p>Türkiye'nin köklü ısıtma üreticilerinden biri olarak ISIŞAH, 44 yılın verdiği güç ve tecrübeyle elektrikli ev aletlerine yönelik ve çeşitli endüstri grupları için ısıtma sistemlerini ISO 9001:2015 kalite yönetim sistemi altında üretmeyi kendine prensip edinmiştir.</p>
+      <p>Türkiye'nin köklü ısıtma üreticilerinden biri olarak ISIŞAH, elektrikli ev aletlerine yönelik ve çeşitli endüstri grupları için ısıtma sistemlerini ISO 9001:2015 kalite yönetim sistemi altında üretmeyi kendine prensip edinmiştir.</p>
       <div class="badges">
         <span>Kuruluş<b>1982</b></span><span>Merkez<b>DOSAB · Bursa</b></span><span>Kalite<b>ISO 9001:2015</b></span><span>Marka<b>3</b></span>
       </div>
@@ -66,15 +66,13 @@ hak_body = '''
       </div>
       <div class="prose reveal" data-d="2">
         <h2>İnovasyon ve Ar-Ge</h2>
-        <p><b>Tasarım politikamız:</b> İnovasyon (sürekli değişim) felsefesi benimsenmiş olup, genç ve dinamik tasarım ekibiyle gerek mevcut trendleri takip ederek gerekse kendi trendini oluşturarak müşterilerin ihtiyaç ve beklentilerini karşılayacak özgün, fonksiyonel modeller tasarlamak; tasarımlarıyla takip edilen ve gelecek trendleri belirleyen marka olmak.</p>
+        <p><b>Tasarım politikamız:</b> Müşterilerin ihtiyaç ve beklentilerine göre özgün, fonksiyonel modelleri kendi tasarım ekibimizle tasarlamak.</p>
         <p><b>Ar-Ge politikamız:</b></p>
         <ul>
-          <li>Hedef müşteri kitlesine uygun modelleri CAD sistemiyle optimum şekilde üretime hazırlamak.</li>
+          <li>Modelleri CAD sistemiyle üretime hazırlamak.</li>
           <li>Müşterilerden gelen istek ve talepleri, teknik ekibimizle sahada sistem analizi yaparak çözüme dönüştürmek.</li>
           <li>Üretim ve tedarikçi zincirleriyle güçlü bir bağ kurarak dinamik bir yapıya sahip olmak.</li>
-          <li>İnovatif yaklaşımlar ve öneri sistemiyle üretilmekte olan ürünleri sürekli geliştirmek.</li>
           <li>ERP sistemiyle üretimin teknik altyapıyla ilişkisini güçlendirmek.</li>
-          <li>Kalite, Çevre, İş Sağlığı ve Güvenliği politikalarıyla eşgüdümlü çalışmak.</li>
         </ul>
         <p><b>Ar-Ge çalışmaları:</b> Türkiye'de ilk defa mobil elektrikli ısıtma ünitelerinde patentli ürünler üretilmiştir. Türkiye'de ilk defa yerli imalat olarak patentli infrared teknolojili oto boya kurutma ünitesi (BOYKUR) üretilmiştir.</p>
       </div>
@@ -112,7 +110,7 @@ hak_ld = '{"@context":"https://schema.org","@type":"AboutPage","name":"Hakkımı
     'Hakkımızda: 1982\'den Bugüne Bursa\'da Isıtma Üretimi | ISIŞAH',
     'ISIŞAH GROUP: 1982 kuruluş, 1995 entegre tesis, 2011 grup yapısı. Rezistans, paslanmaz boru ve eşanjör markaları; TSE, VDE, UL ve ISO 9001:2015 belgeleri.',
     'ISIŞAH GROUP · 1982\'den bugüne', 'Hakkımızda.',
-    'Bursa DOSAB\'da sanayi tipi rezistanstan paslanmaz çelik boruya ve ısı eşanjörlerine uzanan üç marka, tek çatı: 44 yıllık mühendislik birikimi.',
+    '1982\'den beri Bursa DOSAB\'da: ISIŞAH (rezistans), BORŞAH (paslanmaz boru) ve SALMEX (ısı eşanjörü).',
     hak_body, hak_ld,
     '<img src="assets/img/bina-gece-3marka.webp" alt="ISIŞAH GROUP merkez binası · üç marka, DOSAB Bursa" width="1600" height="905" fetchpriority="high"><span class="tag">ISIŞAH GROUP · DOSAB Bursa</span>'), encoding='utf-8')
 
@@ -123,12 +121,12 @@ viz_body = '''
     <div class="vmbox reveal" style="--bc:var(--emb1)">
       <span class="k">Vizyonumuz</span>
       <h2>Zirvede, güvenilir, global.</h2>
-      <p>Müşterilerimizi, çalışanlarımızı ve bayilerimizi her daim memnun ve mutluluğa ulaştıran; kaliteden ödün vermeden zirvede, güvenilir ve lider global şirket olmak.</p>
+      <p>Müşterilerimizi, çalışanlarımızı ve bayilerimizi memnun eden global bir şirket olmak.</p>
     </div>
     <div class="vmbox reveal" data-d="2" style="--bc:var(--ele1)">
       <span class="k">Misyonumuz</span>
       <h2>Müşterimize ortağımız gibi.</h2>
-      <p>Türkiye'nin köklü ısıtma üreticilerinden biri olarak ISIŞAH, 44 yılın verdiği güç ve tecrübeyle elektrikli ev aletlerine yönelik ve çeşitli endüstri grupları için ısıtma sistemlerinin ISO 9001 kalite standardında üretimini kendine prensip edinmiştir. Müşterilerimize şirket ortağımız gibi davranmak ve kıymetli müşterilerimiz için değer yaratmak misyonumuzdur.</p>
+      <p>Elektrikli ev aletleri ve çeşitli endüstri grupları için ısıtma sistemlerini ISO 9001:2015 kalite yönetim sistemi altında üretmek; müşterimize şirket ortağımız gibi davranmak.</p>
     </div>
   </div>
 </section>
@@ -148,20 +146,10 @@ viz_body = '''
   <div class="wrap">
     <div class="prose reveal" style="max-width:900px;margin:0 auto">
       <h2>Kalite, İSG ve Çevre Politikamız</h2>
-      <p>Müşteri kalite beklentilerini algılayan, değer zincirindeki tüm ürün ve süreçlerini bu doğrultuda sürekli geliştiren lider bir şirket olmayı hedefleriz. Bu amaçla;</p>
       <ul>
-        <li>İnsan odaklı bir yaklaşımla çalışanlarımızı geliştirir; yapılan her faaliyette kalite bilincini ve sorgulayıcı bakış açısını dikkate alan şirket kültürünü benimseriz.</li>
-        <li>Tüm değer zincirindeki standartların dünya klasında olması için rekabetçilik hedefiyle sürekli gelişim sağlarız.</li>
-        <li>Yeniliklere açık oluruz; her noktada sürekli iyileşmeyi ve mükemmel olanı üretmeyi hedefleriz.</li>
-        <li>Tüm üretim ve hizmet aşamalarımızda çevre kirliliğinin önlenmesini izler; sürdürülebilir doğal kaynak kullanımını ve çevresel performansımızı geliştiririz.</li>
-        <li>Firmamızda müşteri, ziyaretçi ve tüm çalışanların iş sağlığı ve güvenliğini sağlarız.</li>
-        <li>Sürekli müşteri memnuniyetini tam zamanında hizmet ve teknolojik üretimle artırırız.</li>
-        <li>Sürekli iyileştirme kapsamında çalışanların gelişimi, çevre bilincinin artırılması ve iş sağlığı-güvenliğinin sağlanması için eğitimler düzenleriz.</li>
-        <li>Süreçlerimizde ISO 9001 kalite yönetim sistemine ve sektörümüze uygun tüm yasal standartlara, iş sağlığı-güvenliği ve çevre mevzuatına uyarız.</li>
-        <li>Sürdürülebilir, yalın ve proaktif bir şekilde Entegre Kalite, Çevre ve İş Sağlığı-Güvenliği yönetim sistemine tüm personelin katılımını sağlar; etkinliğini izler ve sürekli iyileştiririz.</li>
+        <li>Süreçlerimizde TS EN ISO 9001:2015 kalite yönetim sistemine, iş sağlığı-güvenliği ve çevre mevzuatına uyarız.</li>
+        <li>Çalışanlarımıza kalite, çevre ve iş sağlığı-güvenliği eğitimleri düzenleriz.</li>
       </ul>
-      <div class="quote">ISIŞAH GROUP bu politikanın tüm çalışanlarına iletileceğini ve anlaşılmasını sağlayacağını taahhüt eder.
-        <footer>Mehmet Şahin · Genel Müdür</footer></div>
       <div class="pgcta">
         <a class="btn" href="hakkimizda.html">Hakkımızda <span>→</span></a>
         <a class="btn ghost" href="urunler.html">3B Showroom</a>
@@ -174,9 +162,9 @@ viz_body = '''
 viz_ld = '{"@context":"https://schema.org","@type":"WebPage","name":"Vizyonumuz ve Misyonumuz · ISIŞAH GROUP","url":"https://isisah.com.tr/vizyon-misyon.html","about":'+ORG+'}'
 (ROOT/'vizyon-misyon.html').write_text(page('vizyon-misyon.html',
     'Vizyon, Misyon ve Kalite Politikası | ISIŞAH GROUP Bursa',
-    'ISIŞAH GROUP vizyonu, misyonu ve Kalite-İSG-Çevre politikası: rezistans, paslanmaz boru ve ısı eşanjörü üretiminde ISO 9001 disiplini, güvenilir şirket.',
+    'ISIŞAH GROUP vizyon, misyon ve kalite-İSG-çevre politikası: rezistans, paslanmaz boru ve ısı eşanjörü üretimi, ISO 9001:2015 belgeli, Bursa DOSAB.',
     'ISIŞAH GROUP · Kurumsal', 'Vizyonumuz &amp;<br>Misyonumuz.',
-    'Kaliteden ödün vermeden, müşterimize şirket ortağımız gibi davranarak.',
+    '1982\'den beri Bursa DOSAB\'da, ISO 9001:2015 belgeli üretim.',
     viz_body, viz_ld,
     '<img src="assets/img/salmex-hat.webp" alt="SALMEX robotlu eşanjör üretim hattı" loading="eager" width="1800" height="1013"><span class="tag">DOSAB Bursa · Robotlu Hat</span>'), encoding='utf-8')
 print('hakkimizda.html', (ROOT/'hakkimizda.html').stat().st_size//1024, 'KB |', 'vizyon-misyon.html', (ROOT/'vizyon-misyon.html').stat().st_size//1024, 'KB')

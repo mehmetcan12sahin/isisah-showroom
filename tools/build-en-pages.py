@@ -140,7 +140,7 @@ R_TESTS = ['Power test and insulation resistance test',
            'Surface/heater temperature and IP rating tests; fan noise level (decibel) measurement']
 R_MATS = ['Corrosion-resistant AISI 304 / AISI 316 sheet parts',
           'Heat-resistant, glass-fibre insulated, flame-retardant 3GKW / 4GKW cables',
-          'High-quality EBM fans',
+          'EBM fans',
           'Vibration-resistant, non-loosening fasteners',
           'Two-stage thermostat protection on every unit']
 

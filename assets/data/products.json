@@ -55,11 +55,10 @@
       "tag": "ISIŞAH ENDÜSTRİYEL",
       "h": "Fritöz Rezistansları (Yassı Rezistans)",
       "en": "Fryer Heating Elements",
-      "p": "Endüstriyel fritözler için daldırma tip ısıtıcı raflar; hızlı ve homojen ısıtma.",
+      "p": "Endüstriyel fritözler için daldırma tip ısıtıcı raflar.",
       "chips": [
         "Fritöz",
-        "Daldırma Tip",
-        "Hızlı Isıtma"
+        "Daldırma Tip"
       ]
     },
     {
@@ -122,7 +121,7 @@
       "tag": "ISIŞAH ENDÜSTRİYEL",
       "h": "Defrost Rezistansları",
       "en": "Defrost Heating Elements",
-      "p": "Soğutma sistemleri için defrost elemanları; Ø6,5-11,2 mm, yüksek sıcaklığa dayanıklı.",
+      "p": "Soğutma sistemleri için defrost elemanları; Ø6,5-11,2 mm.",
       "chips": [
         "Ø6,5-11,2 mm",
         "Yüksek Sıcaklık",
@@ -202,10 +201,9 @@
       "tag": "ISIŞAH ENDÜSTRİYEL",
       "h": "Klima Santrali (AHU) Isıtıcısı",
       "en": "AHU Heater Unit",
-      "p": "Klima santralleri için yüksek kapasiteli paslanmaz ısıtıcı üniteler.",
+      "p": "Klima santralleri için paslanmaz ısıtıcı üniteler.",
       "chips": [
         "AHU",
-        "Yüksek Kapasite",
         "Paslanmaz"
       ]
     },
@@ -364,7 +362,7 @@
       "tag": "ISIŞAH · BEYAZ EŞYA",
       "h": "Fırın Rezistansları",
       "en": "Oven Heating Elements",
-      "p": "Ev tipi fırınlar için alt-üst ve turbo rezistanslar; farklı form ve güçlerde.",
+      "p": "Ev tipi fırınlar için alt-üst ve turbo rezistanslar.",
       "chips": [
         "Fırın",
         "Alt-Üst",
@@ -380,7 +378,7 @@
       "tag": "ISIŞAH · DEMİRYOLU",
       "h": "Ray & Makas Isıtıcıları",
       "en": "Rail & Switch Point Heaters",
-      "p": "Karlı ve düşük sıcaklıkta makasların donmasını önler; olası kazaların önüne geçer. 1000 W / 230 V.",
+      "p": "Karlı ve düşük sıcaklıkta makasların donmasını önler. 1000 W / 230 V.",
       "chips": [
         "1000W / 230V",
         "Makas",
@@ -416,8 +414,7 @@
       "p": "Endüstriyel proses hatları için flanşlı, kanal gövdeli ısıtıcı üniteler.",
       "chips": [
         "Proses",
-        "Flanşlı",
-        "Yüksek Kapasite"
+        "Flanşlı"
       ]
     },
     {
@@ -429,10 +426,9 @@
       "tag": "SALMEX",
       "h": "Yoğuşmalı Isı Eşanjörü",
       "en": "Condensing Heat Exchanger",
-      "p": "Paslanmaz çelik sarmal eşanjör borusu; yüksek verimli, farklı kapasitelerde yoğuşmalı tasarım.",
+      "p": "Paslanmaz çelik sarmal eşanjör borusu; farklı kapasitelerde yoğuşmalı tasarım.",
       "chips": [
         "Paslanmaz Çelik",
-        "Yüksek Verim",
         "Değiştirilebilir"
       ]
     },
@@ -461,7 +457,7 @@
       "tag": "SALMEX",
       "h": "Elektrikli Kombi Eşanjörü",
       "en": "Electric Combi Heat Exchanger",
-      "p": "Elektrikli kombiler için eşanjör ünitesi; sirkülasyon pompası ve kontrol donanımıyla komple çözüm.",
+      "p": "Elektrikli kombiler için eşanjör ünitesi; sirkülasyon pompası ve kontrol donanımıyla komple ünite.",
       "chips": [
         "Elektrikli",
         "E-Hex",
@@ -477,7 +473,7 @@
       "tag": "SALMEX",
       "h": "Kanatlı Kombi Ana Eşanjörü",
       "en": "Finned Main Heat Exchanger",
-      "p": "Konvansiyonel kombiler için kanatlı borulu ana eşanjör blokları; kompakt ve yüksek ısı transferi.",
+      "p": "Konvansiyonel kombiler için kanatlı borulu ana eşanjör blokları.",
       "chips": [
         "Kanatlı Boru",
         "Konvansiyonel",
@@ -493,10 +489,9 @@
       "tag": "SALMEX",
       "h": "Kazan Tipi Yoğuşmalı Eşanjör",
       "en": "Condensing Boiler Heat Exchanger",
-      "p": "Yüksek kapasiteli kazanlar için paslanmaz gövdeli, alüminyum döküm flanşlı yoğuşmalı eşanjör.",
+      "p": "Kazanlar için paslanmaz gövdeli, alüminyum döküm flanşlı yoğuşmalı eşanjör.",
       "chips": [
         "Kazan Tipi",
-        "Yüksek Kapasite",
         "Paslanmaz"
       ]
     },
@@ -525,7 +520,7 @@
       "tag": "SALMEX",
       "h": "Helisel Boru Eşanjörü",
       "en": "Helical Coil Heat Exchanger",
-      "p": "Paslanmaz borudan helisel sarım eşanjör; kompakt hacimde yüksek ısı transfer yüzeyi.",
+      "p": "Paslanmaz borudan helisel sarım eşanjör.",
       "chips": [
         "Helisel Sarım",
         "Paslanmaz Boru",
