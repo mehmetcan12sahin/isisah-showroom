@@ -272,7 +272,7 @@ def manufacturer():
 {CSS}
 <section class="pad en-top">
   <div class="wrap prose en-prose">
-    <p>ISIŞAH GROUP is a heating technology manufacturer founded in Bursa, Turkey in 1982. It produces under three brands at its plants in Bursa DOSAB (Demirtaş Organised Industrial Zone): ISIŞAH ENDÜSTRİYEL (industrial heating elements and heating systems), SALMEX (heat exchangers for combi boilers and boilers) and BORŞAH BORU (welded stainless steel tube). Production runs under the ISO 9001:2015 quality management system, with 100% domestic manufacturing.</p>
+    <p>ISIŞAH GROUP is a heating technology manufacturer founded in Bursa, Turkey in 1982. It produces under three brands at its plants in Bursa DOSAB (Demirtaş Organised Industrial Zone): ISIŞAH ENDÜSTRİYEL (industrial heating elements and heating systems), SALMEX (heat exchangers for combi boilers and boilers) and BORŞAH BORU (welded stainless steel tube). Production runs under the ISO 9001:2015 quality management system, with manufacturing in Turkey.</p>
     <p>From stainless steel tube to industrial heating elements, from condensing heat exchangers to car paint drying systems, the group covers the chain from raw tube to finished heating system under one roof.</p>
     <div class="pgcta">
       <a class="btn" href="mailto:info@isisah.com.tr?subject={subj}">Request a Quote <span>→</span></a>
