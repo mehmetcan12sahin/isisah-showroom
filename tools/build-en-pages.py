@@ -284,7 +284,7 @@ def manufacturer():
 </section>
 <section class="pad en-flat">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Three brands, one group.</h2><p>Three complementary production capabilities in Bursa DOSAB.</p></div>
+    <div class="sec-head reveal"><h2>Brands.</h2></div>
     <div class="katgrid reveal">{brands}</div>
   </div>
 </section>

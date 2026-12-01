@@ -121,6 +121,8 @@ def page(fn, title, desc, kick, h1, lead, body, ld, vis, og_image=None, og_w=120
     # (çağıran taraf gerçek piksel boyutunu sips/python ile ölçüp og_w/og_h ile geçirmeli).
     url = f'https://isisah.com.tr/{fn}'
     og_url = f'https://isisah.com.tr/showroom/{og_image}' if og_image else 'https://isisah.com.tr/showroom/assets/img/og-cover.jpg'
+    kick_html = f'<span class="kick">{kick}</span>' if kick else ''
+    lead_html = f'<p class="lead">{lead}</p>' if lead else ''
     return f'''<!doctype html>
 <html lang="tr">
 <head>
@@ -164,9 +166,9 @@ def page(fn, title, desc, kick, h1, lead, body, ld, vis, og_image=None, og_w=120
 <section class="pg">
   <div class="wrap">
     <div class="reveal in">
-      <span class="kick">{kick}</span>
+      {kick_html}
       <h1>{h1}</h1>
-      <p class="lead">{lead}</p>
+      {lead_html}
     </div>
     <div class="hero-visual reveal in" data-d="2">{vis}</div>
   </div>

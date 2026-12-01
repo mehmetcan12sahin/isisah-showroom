@@ -20,7 +20,7 @@ hak_body = '''
     <div class="prose reveal">
       <h2>Kuruluş ve gelişim</h2>
       <p>ISIŞAH markası, 1982 yılında çeşitli endüstri kolları için sanayi tipi rezistansların üretimini ve satışını yapmak amacıyla kurulmuştur. 1995 yılında kurduğu entegre tesis ile elektrikli ev aletleri için seri üretime başlamıştır. 2003 yılında sanayi tipi endüstriyel üretim için ayrı bir tesis oluşturulmuş; seri üretimden tamamen bağımsız, özel üretime yönelik çalışmalar yürütülmüştür.</p>
-      <p>Pazarlama alanında yaptığı yeniliklerle şirketin hizmet alanı her geçen gün genişlemiş; müşterilerine daha profesyonel hizmet verebilmek için kurumsal bir yapıya dönüşme ihtiyacı doğmuştur. 2011 yılı itibariyle ISIŞAH GROUP çatısı altında yeniden yapılanan grup, bugün <b>ISIŞAH ENDÜSTRİYEL</b> (sanayi tipi rezistans ve ısıtma sistemleri), <b>BORŞAH BORU</b> (paslanmaz çelik boru) ve <b>SALMEX</b> (ısı eşanjörleri) markalarıyla üretim yapmaktadır.</p>
+      <p>2011 yılı itibariyle ISIŞAH GROUP çatısı altında yeniden yapılanan grup, bugün <b>ISIŞAH ENDÜSTRİYEL</b> (sanayi tipi rezistans ve ısıtma sistemleri), <b>BORŞAH BORU</b> (paslanmaz çelik boru) ve <b>SALMEX</b> (ısı eşanjörleri) markalarıyla üretim yapmaktadır.</p>
       <p>Türkiye'nin köklü ısıtma üreticilerinden biri olarak ISIŞAH, elektrikli ev aletlerine yönelik ve çeşitli endüstri grupları için ısıtma sistemlerini ISO 9001:2015 kalite yönetim sistemi altında üretmeyi kendine prensip edinmiştir.</p>
       <div class="badges">
         <span>Kuruluş<b>1982</b></span><span>Merkez<b>DOSAB · Bursa</b></span><span>Kalite<b>ISO 9001:2015</b></span><span>Marka<b>3</b></span>
@@ -60,7 +60,7 @@ hak_body = '''
     <div class="two">
       <div class="prose reveal">
         <h2>Yönetimden</h2>
-        <p>ISIŞAH A.Ş., 1982 yılında çeşitli endüstri kolları için sanayi tipi rezistansların üretimini ve pazarlamasını yapmak için kurulmuştur. Üretim ve pazarlama faaliyetleri alanında yapılan değişiklikler şirketin aktivite alanını genişletmiş, sektördeki iddiasını ve gücünü artırmıştır.</p>
+        <p>ISIŞAH A.Ş., 1982 yılında çeşitli endüstri kolları için sanayi tipi rezistansların üretimini ve pazarlamasını yapmak için kurulmuştur.</p>
         <div class="quote">Şirketimiz bugün sahip olduğu gücünü kalite sisteminin varlığına, sektördeki tecrübe ve birikimine, yerel sermaye ile kurulmuş köklü bir üretici olmasına, müşterilerimizde oluşmuş marka güvenine, insan ve sisteme dayalı düşünce yapımıza, köklü geçmişimize, piyasadaki itibarımıza, yüksek kaliteli makine parkımıza, gelişmiş altyapı ve donanımımıza borçludur.
           <footer>Mehmet Şahin · Yönetim Kurulu Başkanı</footer></div>
       </div>
@@ -71,7 +71,6 @@ hak_body = '''
         <ul>
           <li>Modelleri CAD sistemiyle üretime hazırlamak.</li>
           <li>Müşterilerden gelen istek ve talepleri, teknik ekibimizle sahada sistem analizi yaparak çözüme dönüştürmek.</li>
-          <li>Üretim ve tedarikçi zincirleriyle güçlü bir bağ kurarak dinamik bir yapıya sahip olmak.</li>
           <li>ERP sistemiyle üretimin teknik altyapıyla ilişkisini güçlendirmek.</li>
         </ul>
         <p><b>Ar-Ge çalışmaları:</b> Türkiye'de ilk defa mobil elektrikli ısıtma ünitelerinde patentli ürünler üretilmiştir. Türkiye'de ilk defa yerli imalat olarak patentli infrared teknolojili oto boya kurutma ünitesi (BOYKUR) üretilmiştir.</p>
@@ -120,12 +119,10 @@ viz_body = '''
   <div class="wrap two">
     <div class="vmbox reveal" style="--bc:var(--emb1)">
       <span class="k">Vizyonumuz</span>
-      <h2>Zirvede, güvenilir, global.</h2>
       <p>Müşterilerimizi, çalışanlarımızı ve bayilerimizi memnun eden global bir şirket olmak.</p>
     </div>
     <div class="vmbox reveal" data-d="2" style="--bc:var(--ele1)">
       <span class="k">Misyonumuz</span>
-      <h2>Müşterimize ortağımız gibi.</h2>
       <p>Elektrikli ev aletleri ve çeşitli endüstri grupları için ısıtma sistemlerini ISO 9001:2015 kalite yönetim sistemi altında üretmek; müşterimize şirket ortağımız gibi davranmak.</p>
     </div>
   </div>
@@ -133,7 +130,7 @@ viz_body = '''
 
 <section class="pad" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Üç marka, tek vizyon.</h2><p>Aynı çatı, aynı kalite disiplini.</p></div>
+    <div class="sec-head reveal"><h2>Markalarımız.</h2></div>
     <div class="logorow reveal">
       <a data-b="isisah" href="index.html#marka=isisah"><img src="assets/catalog/logo-isisah.webp" alt="ISIŞAH ENDÜSTRİYEL"><span>Rezistans &amp; Isıtma Sistemleri</span></a>
       <a data-b="borsah" href="index.html#marka=borsah"><img src="assets/catalog/logo-borsah.webp" alt="BORŞAH BORU"><span>Paslanmaz Çelik Boru</span></a>

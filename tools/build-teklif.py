@@ -482,7 +482,7 @@ VIS = ('<img src="assets/img/uretim-k1.webp" alt="Robotlu üretim hücresi · IS
     'teklif.html',
     'Teklif Al · Rezistans, Eşanjör, Paslanmaz Boru | ISIŞAH GROUP',
     'ISIŞAH GROUP\'tan rezistans, ısı eşanjörü ve paslanmaz boru için teklif isteyin: ürün ve ihtiyacınızı yazın, size dönüş yapalım.',
-    'ISIŞAH GROUP · Teklif', 'Teklif Al.',
+    '', 'Teklif Al.',
     'Ürün ve ihtiyacınızı yazın, size dönüş yapalım.',
     BODY, LD, VIS,
 ), encoding='utf-8')
