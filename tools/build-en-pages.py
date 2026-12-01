@@ -94,7 +94,7 @@ R_SLUG = 'railway-heaters.html'
 R_URL = f'https://isisah.com.tr/{R_SLUG}'
 R_TITLE = 'Railway Heaters · Train, Tram and Switch Heaters | ISIŞAH'
 R_DESC = ('Railway heaters made in Bursa, Turkey since 1986: rail vehicle, metro and tram, '
-          'rail switch and staff cabin heaters. Shock, vibration and HV tested.')
+          'switch and staff cabin heaters. Shock, vibration and high-voltage tested.')
 
 R_CARDS = [
     ('Railway Climate Solutions',
@@ -123,7 +123,7 @@ R_TIMELINE = [
     ('2018', 'Samsun Project:', 'rail and switch heaters.'),
     ('2018-19', 'Durmazlar Alibeyköy:', 'under-seat heaters (Eminönü-Alibeyköy line) and <b>Yazkar</b> air-conditioning coil heater.'),
     ('2018-21', 'Izmir Tram Project:', 'air-conditioning resistor units.'),
-    ('2019-23', 'MERAK Brussels Project:', 'export: fan heater units.'),
+    ('2019-23', 'MERAK Brussels project (export):', 'fan heater units.'),
     ('2020', 'TÜLOMSAŞ &amp; TÜVASAŞ:', 'coach kitchen heating plates (AC-DC), kOhm resistors, rod heaters.'),
     ('2021-26', 'Romania Project:', 'electric heaters built for the seat layout of Bucharest trams.'),
     ('2022-26', 'Kayseri 5 UT:', 'built by Bozankaya; heaters for the Prague, Belgrade and Kayseri lines.'),
@@ -152,7 +152,7 @@ def railway():
 {CSS}
 <section class="pad en-top">
   <div class="wrap prose en-prose">
-    <p>Supplying the railway industry since the late 1980s: rail vehicle heaters for TÜVASAŞ and TÜLOMSAŞ (today TÜRASAŞ), metro/tram air-conditioning heaters, anti-freeze rail &amp; switch heaters and staff cabin heaters. Shock/vibration tested production with high-voltage insulation.</p>
+    <p>Supplying the railway industry since the late 1980s: rail vehicle heaters for TÜVASAŞ and TÜLOMSAŞ (today TÜRASAŞ), metro/tram air-conditioning heaters, anti-freeze rail &amp; switch heaters and staff cabin heaters. Products are shock/vibration tested and have high-voltage insulation.</p>
     <div class="pgcta">
       <a class="btn" href="mailto:info@isisah.com.tr?subject={subj}">Request a Quote <span>→</span></a>
       <a class="btn ghost" href="urunler.html#hol=isisah_rayli">View in the 3D Showroom</a>
@@ -227,15 +227,15 @@ M_BRANDS = [
      ['Heating Elements', 'Heating Systems', 'Engineering']),
     ('SALMEX', 'Condensing, electric and conventional heat exchangers for combi boilers and boilers. Stainless coil, helical and finned exchanger families, made on a robotic production line in DOSAB.',
      ['Heat Exchangers', 'Combi &amp; Boiler', 'Robotic Line']),
-    ('BORŞAH BORU', 'Welded stainless steel tube, Ø6-42 mm diameter, 0.35-2 mm wall, roll formed and TIG welded under argon/hydrogen shielding gas. Also annealed and coiled (100-400 m coils), and oval profiles.',
+    ('BORŞAH BORU', 'Welded stainless steel tube, Ø6-42 mm, 0.35-2 mm wall thickness, roll formed and TIG welded under argon/hydrogen shielding gas. Also annealed and coiled (100-400 m coils), and oval profiles.',
      ['Stainless Tube', 'Ø6-42 mm', 'TIG Welded']),
 ]
 
 M_FAMILIES = [
-    ('Industrial heating elements', 'Flanged, immersion, tubular and process heaters, incl. custom flange heaters.', 'sanayi-tipi-rezistans.html'),
+    ('Industrial heating elements', 'Flanged, immersion, tubular and process heaters, including custom flange heaters.', 'sanayi-tipi-rezistans.html'),
     ('Commercial kitchen', 'Heaters for convection ovens, fryers, dishwashers and pasta cookers.', 'endustriyel-mutfak-isiticilari.html'),
     ('Home appliances', 'Dryer, defrost, spiral hob, disc and oven heaters; dryer heaters for Arçelik and Vestel.', 'beyaz-esya-isiticilari.html'),
-    ('Heavy industry', 'Control-panel heat treatment ovens, portable fan heaters (Uğur Böceği series), flanged process heater units.', 'agir-sanayi-isiticilari.html'),
+    ('Heavy industry', 'Heat treatment ovens with control panels, portable fan heaters (Uğur Böceği series), flanged process heater units.', 'agir-sanayi-isiticilari.html'),
     ('HVAC', 'Finned duct heaters, fan-coil heaters, air handling unit (AHU) heaters and cylindrical duct fan heaters.', 'endustriyel-isitma-klima-santrali.html'),
     ('Railway', 'Rail vehicle, metro and tram air-conditioning, rail switch and staff cabin heaters, since 1986.', 'railway-heaters.html'),
     ('Defence', 'Blast heaters, baseboard convector heaters and NBC-compatible AHU integration for naval platforms.', 'savunma-sanayi-isitma-sistemleri.html'),
