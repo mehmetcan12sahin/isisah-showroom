@@ -1,0 +1,59 @@
+# httpdocs/.htaccess yayını (server/htaccess) — deploy-ftp.sh bu dosyayı GÖNDERMEZ.
+# apply=false: yalnız canlı dosyayı indirip repo ile farkını yazar (hiçbir şey değişmez).
+# apply=true : canlıyı httpdocs/.htaccess.bak-<tarih> olarak yedekler, sonra server/htaccess'i yükler.
+# Geri alma: yedeği .htaccess adıyla geri yükle (aynı iş akışını yedek içeriğiyle çalıştır).
+name: htaccess (FTP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Yükle (false = yalnız fark)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: false
+
+jobs:
+  htaccess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HOST: clpl2.birhost.net
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: FTP kimliği
+        env:
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          umask 077
+          printf 'machine %s\nlogin %s\npassword %s\n' "$HOST" "$FTP_USER" "$FTP_PASS" > "$RUNNER_TEMP/netrc"
+
+      - name: Canlı .htaccess indir + fark
+        run: |
+          curl -sS -m 30 --netrc-file "$RUNNER_TEMP/netrc" --ssl-reqd "ftp://$HOST/httpdocs/.htaccess" -o "$RUNNER_TEMP/live.htaccess"
+          echo "canlı: $(wc -c < "$RUNNER_TEMP/live.htaccess") bayt, sha256 $(sha256sum < "$RUNNER_TEMP/live.htaccess" | cut -c1-16)"
+          diff -u "$RUNNER_TEMP/live.htaccess" server/htaccess && echo "FARK YOK" || true
+
+      - name: Yedekle + yükle
+        if: ${{ inputs.apply }}
+        run: |
+          N="$RUNNER_TEMP/netrc"
+          curl -sS -m 30 --netrc-file "$N" --ssl-reqd -T "$RUNNER_TEMP/live.htaccess" "ftp://$HOST/httpdocs/.htaccess.bak-$(date +%F)"
+          curl -sS -m 30 --netrc-file "$N" --ssl-reqd -T server/htaccess "ftp://$HOST/httpdocs/.htaccess"
+          curl -sS -m 30 --netrc-file "$N" --ssl-reqd "ftp://$HOST/httpdocs/.htaccess" | cmp - server/htaccess && echo "YÜKLENDİ, birebir aynı"
+
+      - name: Canlı kontrol (yavaş)
+        if: ${{ inputs.apply }}
+        run: |
+          for p in / /hakkimizda.html /sanayi-tipi-rezistans.html /insan-kaynaklari-politikasi/ /tup-rezistanslar/ /tr/urunler.html /isisah/sofben.php /en/ /english/ /wp-admin/; do
+            curl -s -o /dev/null -w "%{http_code} %{redirect_url}  $p\n" -m 15 "https://isisah.com.tr$p"; sleep 1
+          done
+
+      - name: Kimliği sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/netrc"
