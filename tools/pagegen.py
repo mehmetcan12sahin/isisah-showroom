@@ -16,47 +16,46 @@ def sub(html, cur):
     return html
 
 EXTRA_CSS = '''
-  .pg{padding:150px 0 40px;position:relative;z-index:1}
-  .pg .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .pg{padding:calc(74px + clamp(40px,6vw,84px)) 0 clamp(36px,5vw,64px);position:relative;z-index:1}
+  .pg .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:center}
   .pg .hero-visual{aspect-ratio:16/11}
-  .pg .hero-visual .tag{position:absolute;left:16px;bottom:16px;z-index:2}
-  .kareler{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
-  .kareler figure{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.07);aspect-ratio:16/10;background:#0a0a12}
+  .pg .hero-visual img{object-position:76% center}
+  .kareler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+  .kareler figure{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--bg2)}
   .kareler img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
-  .kareler figcaption{position:absolute;left:14px;bottom:12px;z-index:2;font-family:var(--tech);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:#000b;backdrop-filter:blur(4px);padding:6px 10px;border-radius:8px}
+  .kareler figcaption{position:absolute;left:0;bottom:0;z-index:2;font-weight:600;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#26262A;background:#F5F3EE;padding:7px 12px}
   @media(hover:hover){.kareler figure:hover img{transform:scale(1.04)}}
-  .logorow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
-  .logorow a{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 22px;border:1px solid rgba(255,255,255,.07);border-radius:16px;background:linear-gradient(165deg,rgba(16,16,24,.9),rgba(4,4,8,.95));transition:transform 200ms var(--ease-out),border-color 200ms var(--ease-out)}
+  .logorow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+  .logorow a{display:flex;flex-direction:column;align-items:center;gap:14px;padding:34px 22px;background:var(--dark);border-bottom:3px solid var(--dark);transition:border-color 200ms var(--ease-out)}
   .logorow a img{height:54px;width:auto}
-  .logorow a span{font-family:var(--tech);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .logorow a[data-b=isisah]:hover{border-color:var(--emb1)}.logorow a[data-b=borsah]:hover{border-color:var(--mnt1)}.logorow a[data-b=salmex]:hover{border-color:var(--ele1)}
-  @media(hover:hover){.logorow a:hover{transform:translateY(-4px)}}
-  @media(max-width:960px){.pg{padding:120px 0 30px}.pg .wrap{grid-template-columns:minmax(0,1fr)}.pg .hero-visual{aspect-ratio:16/9}.kareler{grid-template-columns:1fr}.logorow{grid-template-columns:1fr}}
-  .pg .kick{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:40px;padding:7px 16px;font-family:var(--tech);font-size:.76rem;letter-spacing:.04em;color:var(--steel);background:#05050acc}
-  .pg h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:22px 0 0;line-height:1.02}
-  @media(max-width:560px){.pg h1{font-size:clamp(2.1rem,11vw,2.6rem)}}
+  .logorow a span{font-weight:600;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-m);text-align:center}
+  @media(hover:hover){.logorow a:hover{border-bottom-color:var(--amber)}}
+  @media(max-width:960px){.pg{padding-top:calc(74px + 34px)}.pg .wrap{grid-template-columns:minmax(0,1fr)}.pg .hero-visual{aspect-ratio:16/9}.kareler{grid-template-columns:minmax(0,1fr)}.logorow{grid-template-columns:minmax(0,1fr)}}
+  .pg .kick{display:block;color:var(--muted)}
+  .pg .kick b{color:var(--acc);font-weight:600}
+  .pg h1{font-size:clamp(2.5rem,5.6vw,4.4rem);margin:18px 0 0;line-height:1.04}
+  @media(max-width:560px){.pg h1{font-size:clamp(2.1rem,10vw,2.6rem)}}
   .pg .lead{color:var(--muted);font-size:1.12rem;max-width:760px;margin-top:22px}
   .prose{max-width:820px}
-  .prose p{color:var(--steel);margin-top:18px;font-size:1.02rem}
+  .prose p{color:var(--steel);margin-top:18px;font-size:1.04rem}
   .prose h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-top:70px}
   .prose h2:first-child{margin-top:0}
   .prose ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px}
   .prose li{display:flex;gap:12px;color:var(--steel)}
-  .prose li::before{content:"";flex:none;width:7px;height:7px;margin-top:10px;border-radius:2px;background:var(--grad);box-shadow:0 0 8px var(--vio2)}
-  .quote{border-left:2px solid var(--vio1);padding:6px 0 6px 24px;margin-top:26px;color:var(--steel);font-size:1.05rem}
-  .quote footer{border:0;padding:12px 0 0;background:none;color:var(--muted);font-size:.86rem;font-family:var(--tech);letter-spacing:.02em}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .prose li::before{content:"";flex:none;width:6px;height:6px;margin-top:.68em;background:var(--acc)}
+  .quote{border-left:3px solid var(--acc);padding:4px 0 4px 24px;margin-top:26px;color:var(--ink);font-family:var(--disp);font-size:1.28rem;line-height:1.42}
+  .quote footer{padding:14px 0 0;color:var(--muted);font-family:var(--body);font-size:.86rem;line-height:1.5}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
   .two .time{margin-top:0}
-  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .badges span{font-family:var(--tech);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border:1px solid var(--line);border-radius:40px;padding:8px 14px}
-  .badges span b{color:var(--vio1);font-weight:600;margin-left:6px}
-  .vmbox{border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:38px;background:linear-gradient(165deg,rgba(16,16,24,.9),rgba(4,4,8,.95));position:relative;overflow:hidden}
-  .vmbox::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--bc,var(--vio2)),transparent)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+  .badges span{font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .badges span b{color:var(--ink);font-weight:600;margin-left:8px}
+  .vmbox{border-top:1px solid var(--ink);padding:26px 0 0}
   .vmbox h2{font-size:2rem;margin:0 0 14px}
-  .vmbox p{color:var(--steel);font-size:1.08rem;line-height:1.7}
-  .vmbox .k{font-family:var(--tech);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bc,var(--vio1));margin-bottom:12px;display:block}
+  .vmbox p{color:var(--steel);font-size:1.12rem;line-height:1.7}
+  .vmbox .k{font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:block}
   .pgcta{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
-  @media(max-width:900px){.two{grid-template-columns:1fr}}
+  @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 '''
 
 CORE_JS = '''<script>
@@ -100,6 +99,8 @@ CORE_JS = '''<script>
   const iv=setInterval(()=>{if(!showReveals())clearInterval(iv);},250);
   setTimeout(()=>{reveals.forEach(el=>el.classList.add('in'));clearInterval(iv);},3000);
   showReveals();
+  // kuruluş yılından bugüne geçen yıl elle yazılmaz (JS yoksa HTML'deki değer kalır)
+  document.querySelectorAll('[data-kurulus]').forEach(el=>{const y=new Date().getFullYear()-(+el.dataset.kurulus);if('count' in el.dataset)el.dataset.count=y;else el.textContent=y;});
   const counters=[...document.querySelectorAll('[data-count]')];
   const redM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt=(el,v)=>{el.textContent=(el.dataset.prefix||'')+v.toLocaleString('tr-TR')+(el.dataset.suffix||'');};
@@ -130,7 +131,7 @@ def page(fn, title, desc, kick, h1, lead, body, ld, vis, og_image=None, og_w=120
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content="{desc}" />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#F5F3EE" />
 <link rel="canonical" href="{url}" />{head_extra}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ISIŞAH GROUP" />
@@ -157,8 +158,6 @@ def page(fn, title, desc, kick, h1, lead, body, ld, vis, og_image=None, og_w=120
 </head>
 <body>
 <a class="skip-link" href="#main">İçeriğe atla</a>
-<div class="wm" aria-hidden="true">ISIŞAH GROUP</div>
-<div class="glow a"></div><div class="glow b"></div>
 {sub(header, fn)}
 
 <main id="main">

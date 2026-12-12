@@ -77,42 +77,42 @@ FORM_ENDPOINT = ''
 TEKLIF_CSS = '''
   .tgrid{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:start}
   @media(max-width:900px){.tgrid{grid-template-columns:1fr}}
-  .tcard{border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:32px;background:linear-gradient(165deg,rgba(16,16,24,.9),rgba(4,4,8,.95))}
+  .tcard{border:1px solid var(--line);padding:clamp(22px,3vw,34px);background:var(--panel)}
   .tform fieldset{border:0;padding:0;margin:0 0 28px}
-  .tform legend{font-family:var(--tech);font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vio-text);margin-bottom:16px;padding:0}
+  .tform legend{font-family:var(--tech);font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:16px;padding:0}
   .tfield{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
   .tfield label{font-family:var(--tech);font-size:.82rem;letter-spacing:.02em;color:var(--steel);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
   .tfield .req{font-size:.72rem;color:var(--muted);text-transform:none;letter-spacing:0}
-  .tfield input,.tfield textarea{width:100%;min-height:44px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  .tfield input,.tfield textarea{width:100%;min-height:44px;background:var(--panel2);border:1px solid rgba(38,38,42,.38);border-radius:2px;
     padding:11px 14px;color:var(--ink);font:inherit;font-size:.95rem;line-height:1.5;transition:border-color 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
   .tfield textarea{min-height:132px;resize:vertical}
   .tfield input::placeholder,.tfield textarea::placeholder{color:var(--muted)}
-  .tfield input:focus-visible,.tfield textarea:focus-visible{outline:2px solid var(--vio-text);outline-offset:1px;border-color:var(--vio-text)}
+  .tfield input:focus-visible,.tfield textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
   .trow2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:560px){.trow2{grid-template-columns:1fr}}
-  .tferr{display:none;gap:7px;align-items:flex-start;color:var(--mag2);font-size:.84rem;line-height:1.4}
-  .tferr::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--mag2) 20%,transparent);
-    color:var(--mag2);font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .tferr{display:none;gap:7px;align-items:flex-start;color:var(--err);font-size:.84rem;line-height:1.4}
+  .tferr::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--err) 20%,transparent);
+    color:var(--err);font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
   .tfield.has-error .tferr{display:flex}
   /* errContact (E-posta/Telefon paylaşımlı hata) .tfield içinde DEĞİL — .trow2'nin dışında, iki alanın
      ortak hatası olduğu için tek bir .tfield'a ait değil; yukarıdaki ata-seçici onu asla açamaz.
      JS validate() bunu doğrudan .show sınıfıyla açar/kapatır (A2: aria-describedby görünür olmalı). */
   #errContact.show{display:flex}
-  .tfield.has-error input,.tfield.has-error textarea{border-color:var(--mag2);box-shadow:0 0 0 1px color-mix(in srgb,var(--mag2) 40%,transparent)}
+  .tfield.has-error input,.tfield.has-error textarea{border-color:var(--err);box-shadow:0 0 0 1px color-mix(in srgb,var(--err) 40%,transparent)}
   .hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  #errSummary{display:none;border:1px solid color-mix(in srgb,var(--mag2) 55%,transparent);border-radius:12px;padding:18px 20px;margin-bottom:26px;
-    background:color-mix(in srgb,var(--mag2) 10%,var(--panel2))}
-  #errSummary:focus-visible{outline:2px solid var(--vio-text);outline-offset:2px}
-  #errSummary h2{font-size:.95rem;text-transform:none;letter-spacing:0;color:#fff;margin:0 0 10px}
+  #errSummary{display:none;border:1px solid color-mix(in srgb,var(--err) 55%,transparent);border-radius:2px;padding:18px 20px;margin-bottom:26px;
+    background:color-mix(in srgb,var(--err) 10%,var(--panel2))}
+  #errSummary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  #errSummary h2{font-family:var(--body);font-weight:600;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink);margin:0 0 10px}
   #errSummary ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-  #errSummary a{color:var(--mag2);font-size:.88rem;text-decoration:underline;text-underline-offset:2px}
-  #errSummary a:focus-visible{outline:2px solid var(--vio-text);outline-offset:2px}
-  .ctxline{font-size:.86rem;color:var(--vio-text);margin:-4px 0 4px}
+  #errSummary a{color:var(--err);font-size:.88rem;text-decoration:underline;text-underline-offset:2px}
+  #errSummary a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .ctxline{font-size:.86rem;color:var(--acc);margin:-4px 0 4px}
   .tactions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
   .tactions button{border:0;cursor:pointer;min-height:44px}
-  #formStatus{display:none;margin-top:18px;padding:14px 16px;border-radius:10px;font-size:.88rem;line-height:1.55;color:var(--steel);
+  #formStatus{display:none;margin-top:18px;padding:14px 16px;border-radius:2px;font-size:.88rem;line-height:1.55;color:var(--steel);
     background:var(--panel2);border:1px solid var(--line)}
-  #formStatus.is-error{color:#fff;border-color:color-mix(in srgb,var(--mag2) 55%,transparent);background:color-mix(in srgb,var(--mag2) 12%,var(--panel2))}
+  #formStatus.is-error{color:var(--ink);border-color:color-mix(in srgb,var(--err) 55%,transparent);background:color-mix(in srgb,var(--err) 12%,var(--panel2))}
   #formStatus[data-show="1"]{display:block}
   #mailtoOpenLink{margin-top:14px}
   /* .btn{display:inline-flex} (index.html stili) [hidden]'ın display:none'ını author-stili olarak ezer
@@ -121,11 +121,11 @@ TEKLIF_CSS = '''
   #mailtoOpenLink[hidden]{display:none}
   .tfallback{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:18px;font-size:.9rem;color:var(--muted)}
   .tfallback a{color:var(--steel);text-decoration:underline;text-underline-offset:2px;min-height:44px;display:inline-flex;align-items:center}
-  .tfallback a:focus-visible{outline:2px solid var(--vio-text);outline-offset:2px}
-  .tguide h2{font-size:1.15rem;margin:0 0 14px}
+  .tfallback a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .tguide h2{font-size:1.5rem;margin:0 0 14px}
   .tguide ul{list-style:none;display:flex;flex-direction:column;gap:12px}
   .tguide li{display:flex;gap:10px;color:var(--steel);font-size:.92rem;line-height:1.5}
-  .tguide li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;border-radius:2px;background:var(--grad);box-shadow:0 0 8px var(--vio2)}
+  .tguide li::before{content:"";flex:none;width:6px;height:6px;margin-top:.6em;background:var(--acc)}
   .tguide .note{margin-top:18px;color:var(--muted);font-size:.84rem;line-height:1.5}
   /* KVKK yuvası — onaylı metin gelene dek BİLEREK boş; bkz. data_needed. Metin gelince <p> içine koy, checkbox EKLEME
      (onay kutusu, atıfta bulunduğu metin yoksa erişilebilirlik/hukuk açısından yanlış — F2/§10). */

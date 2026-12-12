@@ -6,12 +6,14 @@ from pagegen import ROOT, page, ORG
 
 # ---------------- HAKKIMIZDA ----------------
 hak_body = '''
-<section class="stats" style="margin-top:30px">
+<section class="stats" style="padding:0">
   <div class="wrap">
-    <div class="stat reveal"><div class="n grad-text" data-count="44" data-suffix=" yıl">44 yıl</div><div class="k">Kesintisiz Üretim</div></div>
-    <div class="stat reveal" data-d="1"><div class="n grad-text" data-count="3" data-suffix=" marka">3 marka</div><div class="k">Tek Çatı Altında</div></div>
-    <div class="stat reveal" data-d="2"><div class="n grad-text" data-count="8">8</div><div class="k">Ürün Gamı · Mutfaktan Savunmaya</div></div>
-    <div class="stat reveal" data-d="3"><div class="n grad-text">DOSAB</div><div class="k">Türkiye'de Üretim</div></div>
+    <div class="stat-row" style="margin-top:0">
+      <div class="stat reveal"><div class="n" data-count="44" data-suffix=" yıl" data-kurulus="1982">44 yıl</div><div class="k">Kesintisiz Üretim</div></div>
+      <div class="stat reveal" data-d="1"><div class="n">3 marka</div><div class="k">Tek Çatı Altında</div></div>
+      <div class="stat reveal" data-d="2"><div class="n">8</div><div class="k">Ürün Gamı · Mutfaktan Savunmaya</div></div>
+      <div class="stat reveal" data-d="3"><div class="n">DOSAB</div><div class="k">Türkiye'de Üretim</div></div>
+    </div>
   </div>
 </section>
 
@@ -116,11 +118,11 @@ hak_ld = '{"@context":"https://schema.org","@type":"AboutPage","name":"Hakkımı
 viz_body = '''
 <section class="pad" style="padding-top:40px">
   <div class="wrap two">
-    <div class="vmbox reveal" style="--bc:var(--emb1)">
+    <div class="vmbox reveal">
       <h2>Vizyonumuz</h2>
       <p>Müşterilerimizi, çalışanlarımızı ve bayilerimizi memnun eden global bir şirket olmak.</p>
     </div>
-    <div class="vmbox reveal" data-d="2" style="--bc:var(--ele1)">
+    <div class="vmbox reveal" data-d="2">
       <h2>Misyonumuz</h2>
       <p>Elektrikli ev aletleri ve çeşitli endüstri grupları için ısıtma sistemlerini ISO 9001:2015 kalite yönetim sistemi altında üretmek; müşterimize şirket ortağımız gibi davranmak.</p>
     </div>

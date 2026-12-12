@@ -31,7 +31,7 @@ NAV_EN = [
     ('Sanayi Tipi Rezistans', 'Industrial Heating Elements'),
     ('Endüstriyel Isıtma &amp; Klima Santrali', 'Duct &amp; AHU Heaters'),
     ('Boya Kurutma Fırını', 'Paint Drying Unit'), ('SALMEX Isı Eşanjörü', 'SALMEX Heat Exchangers'),
-    ('Paslanmaz Çelik Boru', 'Stainless Steel Tube'),
+    ('Paslanmaz Çelik Boru', 'Stainless Steel Tube'), ('Ürün grupları', 'Product groups'),
 ]
 
 def to_en(html):
@@ -41,6 +41,7 @@ def to_en(html):
     html = html.replace('>İçeriğe atla<', '>Skip to content<', 1)
     html = html.replace('aria-label="Menü"', 'aria-label="Menu"')
     html = html.replace('aria-label="Ürün kategorileri"', 'aria-label="Product categories"')
+    html = html.replace('aria-label="Kurumsal"', 'aria-label="Company"')
     html = html.replace('Tüm hakları saklıdır.', 'All rights reserved.')
     for tr, en in NAV_EN:
         html = html.replace(f'>{tr}<', f'>{en}<')
@@ -52,17 +53,18 @@ def to_en(html):
     return html.replace('<!doctype html>\n', '<!doctype html>\n' + V1_NOTE, 1)
 
 CSS = '''<style>
-  .katgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
-  .katcard{border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:24px;background:linear-gradient(165deg,rgba(16,16,24,.9),rgba(4,4,8,.95))}
-  .katcard h3{font-size:1.08rem;margin:0}
-  .katcard p{color:var(--steel);font-size:.92rem;margin-top:10px;line-height:1.55}
-  .katcard .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .katcard .chips span{font-family:var(--tech);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:40px;padding:5px 10px}
+  .katgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(22px,3vw,40px);margin-top:10px;counter-reset:kat}
+  .katcard{border-top:1px solid var(--ink);padding:16px 0 0}
+  .katcard h3{font-size:1.4rem;margin:0}
+  .katcard h3::before{counter-increment:kat;content:counter(kat,decimal-leading-zero);display:block;font-family:var(--body);font-weight:600;font-size:.72rem;letter-spacing:.16em;line-height:1.5;color:var(--acc);margin-bottom:10px}
+  .katcard p{color:var(--muted);font-size:.95rem;margin-top:10px;line-height:1.6}
+  .katcard .chips{display:flex;flex-wrap:wrap;margin-top:14px;font-size:.82rem;line-height:1.7;color:var(--steel)}
+  .katcard .chips span+span::before{content:"·";margin:0 .5em;color:var(--muted)}
   .katcard a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-  @media(max-width:900px){.katgrid{grid-template-columns:1fr 1fr}}
-  @media(max-width:640px){.katgrid{grid-template-columns:1fr}}
+  @media(max-width:900px){.katgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.katgrid{grid-template-columns:minmax(0,1fr)}}
   .pgcta-mail{margin-top:14px;color:var(--steel);font-size:.92rem}
-  .pgcta-mail a,.prose a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .pgcta-mail a,.prose a:not(.btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
   .en-top{padding-top:30px}.en-flat{padding-top:0}.en-prose{max-width:900px}
 </style>'''
 
