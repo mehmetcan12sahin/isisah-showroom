@@ -155,3 +155,16 @@ El yazısı 2 sayfa (IMG_9890/9891.HEIC, Downloads) → 17 madde uygulandı: her
 - **Önce–sonra görselleri:** `docs/kurumsal-onizleme/` (git'e eklenmedi, 6,5 MB).
 - **Açık:** kullanıcı incelemesi. Yayın yalnız kullanıcı "yayınla" derse (`isisah-deploy`); main'e birleştirme GitHub Pages aynasını da yayınlar.
 
+## 14 Ara 2026 — Kurumsal tasarım, ikinci tur: kaydırma sahneleri (dal `revizyon/kurumsal`, YAYINDA DEĞİL)
+- **Neden:** ilk tur (945e34d) kullanıcıya "çok basit" geldi. Örnek sitenin etkisi renk/yazıdan değil üç kaydırma sahnesinden geliyordu; ilk turda bunlar alınmamıştı ("scroll-jacking yok" kuralını ben koymuştum). Bu turda sahneler eklendi; kaydırma YERELdir (`position:sticky`), tekerlek olayına dokunulmaz.
+- **Açılış sahnesi** (`.hero#acilis` > `.hero-pin`): betik `.sahne` sınıfını koyar (≥760 px genişlik, ≥540 px yükseklik, hareket azaltma kapalı). Bölüm 230vh, içi ekrana sabit; `--p` (0–1) ve `--b` değişkenleri dış cephe fotoğrafını üretim hattına geçirir. İkinci fotoğraf `data-src` ile sonradan yüklenir. Telefonda sahne yok: fotoğraf üstte (56svh), metin altta.
+- **Antet** ana sayfada açılışın üstünde saydam: `html.js header:not(.gec):not(.open):has(~ main > .hero)`. `<header id="hdr">` açılış etiketi DEĞİŞMEZ (pagegen onu arıyor). İki logo var: `.lg-d` (koyu yazılı) ve `.lg-l` (beyaz yazılı, `logo-isisah-s.webp`); aynı anda biri görünür.
+- **Markalar** (`#markalar`): tam genişlik üç fotoğraflı panel; üstüne gelinen genişler (≥1101 px). Metin kutusu `.bin` sabit genişlikte ki genişlerken satırlar kaymasın. ≤1100 px'te alt alta.
+- **Ürün şeridi** (`#urunler` > `.ur-pin` > `#urSerit.grid`): ≥760 px + fare + hareket serbestse bölüm sabitlenir, yükseklik = ekran + şerit taşması, dikey kaydırma `scrollLeft`'i sürer. Dokunmatikte elle yatay kaydırılır. Kartlar alt-ızgara (subgrid): numara / fotoğraf / metin satırları hizalı. Süzgeç değişince `markasecildi` olayı şeridi yeniden ölçer. Tuzak: temel `.grid{grid-template-columns:repeat(3,…)}` kuralı `none` ile sıfırlanmazsa ilk üç sütun 0 px olur.
+- **Diğer:** açık bölümlerde kafes deseni, künyede yıl sayısı sayarak gelir (`data-count`), showroom bandı tam genişlik, başlıklar büyüdü.
+- **Yayın betiği tuzağı:** betik içinde `'assets/...'` dizgisi YAZMA; `deploy-ftp.sh` yalnız HTML özniteliklerini çevirir ve koruması yayını durdurur. Yolu DOM'dan oku (`data-src`, `img.src`).
+- **Doğrulama (14 Ara, yalnız yerel):** check-site 4 HATA / 16 UYARI (aynı); duman 4/4; 18 sayfa × 7 genişlikte taşma yok; davranış testleri (süzgeç, menüler, sabit çubuk, teklif, hareket azaltma, JS kapalı) geçti; yayın DRY_RUN geçti. Kontrast aracı ana sayfada saydam antetin 6 bağlantısını yanlış alarm verir (zemin fotoğraf, araç göremiyor).
+- **Mobil LCP (yerel benzetim):** eski 668 ms, yeni 1.000 ms. Telefonda fotoğraf büyüdü (1080 px kopya). İlk turdaki "eskisinden kötü olmasın" ölçütü bu turda TUTMUYOR; kullanıcıya söylendi.
+- **Yeni dosyalar (mevcut fotoğrafların küçültülmüş kopyaları):** `salmex-hat-1440`, `salmex-robot-1000`, `paslanmaz-boru-1200`, `fabrika-genel-1000` (assets/img), `logo-isisah-s` (assets/catalog).
+- **Kalan:** alt sayfalar (16) ortak stili aldı ama kendi sahneleri yok; `urunler.html` ve `fabrika.html` hâlâ eski koyu/neon.
+
