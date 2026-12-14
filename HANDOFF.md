@@ -168,3 +168,8 @@ El yazısı 2 sayfa (IMG_9890/9891.HEIC, Downloads) → 17 madde uygulandı: her
 - **Yeni dosyalar (mevcut fotoğrafların küçültülmüş kopyaları):** `salmex-hat-1440`, `salmex-robot-1000`, `paslanmaz-boru-1200`, `fabrika-genel-1000` (assets/img), `logo-isisah-s` (assets/catalog).
 - **Kalan:** alt sayfalar (16) ortak stili aldı ama kendi sahneleri yok; `urunler.html` ve `fabrika.html` hâlâ eski koyu/neon.
 
+## 14 Ara 2026 03:30 — İkinci tur da reddedildi ("hâlâ basit"); üç yön taslağı seçim bekliyor
+- Kullanıcı kaydırma sahneli sürümü (3b16f43) de "hâlâ basit" buldu. Örnek sitenin kendisi de sade; yani ölçüt örnek site değil, eski neon sitenin canlılığı olabilir (benim yorumum, kullanıcı söylemedi).
+- Tek yön kurup denemek yerine üç kaba taslak üretildi: `docs/yon-taslaklari/a.html` (eski v7 sayfası, renk değişkenleri logo kırmızısı/kehribarına çevrildi), `b.html` (şimdiki yapı + koyu zemin, kırmızı–kehribar ışık, video açılış), `c.html` (şimdiki yapı + açık zemin, tam kırmızı bloklar, kalın sans başlık). Üretici: oturum geçici klasöründeydi, kalıcı değil; taslaklar tek dosya, elle düzenlenebilir.
+- Taslaklar git'e EKLENMEDİ ve yayın listesinde değil. Kullanıcı birini seçince o yön `index.html`'e işlenecek, sonra 16 sayfa yeniden üretilecek.
+
