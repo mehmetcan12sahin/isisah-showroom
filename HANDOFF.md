@@ -173,3 +173,24 @@ El yazısı 2 sayfa (IMG_9890/9891.HEIC, Downloads) → 17 madde uygulandı: her
 - Tek yön kurup denemek yerine üç kaba taslak üretildi: `docs/yon-taslaklari/a.html` (eski v7 sayfası, renk değişkenleri logo kırmızısı/kehribarına çevrildi), `b.html` (şimdiki yapı + koyu zemin, kırmızı–kehribar ışık, video açılış), `c.html` (şimdiki yapı + açık zemin, tam kırmızı bloklar, kalın sans başlık). Üretici: oturum geçici klasöründeydi, kalıcı değil; taslaklar tek dosya, elle düzenlenebilir.
 - Taslaklar git'e EKLENMEDİ ve yayın listesinde değil. Kullanıcı birini seçince o yön `index.html`'e işlenecek, sonra 16 sayfa yeniden üretilecek.
 
+
+## 24 Ara 2026 — "Çelik ve ısı" yeni görünüm (24 Ara'da yayına gönderildi, canlı denetim sonucu yerel `PROGRESS.md` dosyasında)
+- **İstek:** daha etkileyici ama ciddi, kurumsal bir görünüm.
+- **Fikir:** sayfa çelik gibi soğuk ve düzgün; ısı (kırmızı, turuncu, kehribar) yalnız bir şeyin olduğu yerde. Ana sayfanın açılışı, yan yana çelik boruların içinde ISIŞAH yazısının ısındığı canlı sahne (`assets/js/celik.js`, WebGL2, bağımlılık yok; WebGL yoksa `assets/img/duvar-*.webp` ve `boru-*.webp` duruyor).
+- **Yazı tipi:** Roboto Flex (OFL, `assets/fonts/celik-*.woff2`, lisans `ROBOTO-FLEX-OFL.txt`). Fontta – — → ↗ yok, metinde kullanma.
+- **Renkler:** `index.html` içindeki `:root` (`--acc:#C1163F` logo kırmızısı, `--amber:#F09E06` yalnız ısı için, `--bg2:#E9ECEF`, `--dark:#1F1F23`).
+- **İç sayfalar:** stil, üst menü ve alt bilgiyi `index.html`'den alıyor. index.html'de bunlar değişince sırayla `tools/build-category-pages.py`, `build-pages.py`, `build-en-pages.py`, `build-teklif.py` çalıştır. `build-teklif.py` ürün listesini `urunler.html`'den okuyor.
+- **Korundu:** adresler, başlıklar, H1'ler, canonical, hreflang çifti, JSON-LD, site haritası, 301 haritası, bölüm kimlikleri. `check-site.py`: 4 HATA (yalnız doğrulama dosyası, eskiden de vardı), 7 UYARI (önce 16).
+- **Fabrika turu (`fabrika.html`):** aynı film. iPhone Safari'de film kaydırınca kararıyordu: iOS hiç oynatılmamış videoyu indirmiyor. Video önce sessizce uyandırılıyor (play sonra pause), arama önceki bitince yapılıyor, altta `assets/img/tur-1..7.webp` durak kareleri var.
+- **Paylaşım görseli:** `assets/img/og-cover.jpg` yenilendi (eskisi `git show HEAD:assets/img/og-cover.jpg`).
+- **Menüden çıkan üç bağlantı:** ana sayfada `#demiryolu`, `#kurumsal` ve `urunler.html#hol=isisah_savunma` artık menüde yok, bölümler duruyor.
+- **3B showroom (`urunler.html`):** 38 ürünün verisi, adresleri (`#urun=`, `#hol=`) ve metinleri aynı; salon yenilendi. Duvarlar ve kaideler çelik boru, baktığın ürünün arkasındaki borular ısınıyor. "Yakından bak" kamerayı ürünün boyuna göre yaklaştırıyor. Ağ 3B kitaplığını düşürürse sayfa bir kez kendini yeniliyor (`sessionStorage: salon-yeniden`), yine olmazsa ürün listesi açılıyor. three.js WebGL2 ister, yoksa liste görünür.
+- **Ölçüm (24 Ara 04:23, bu Mac, yerel sunucu):** LCP ortancası ana sayfa 64 ms (telefon boyu 60), showroom 48, fabrika turu 44; düzen kayması en çok 0,001; ana sayfada kaydırırken ortalama 16,7 ms kare. Yerel sunucu olduğu için canlı süre daha uzun olur, eski notlardaki 660–1.000 ms ile aynı yöntemle ölçülmedi.
+- **Denendi:** Chrome (320–1440), iPhone simülatöründe Safari (ana sayfa, teklif formu, fabrika turu, showroom), azaltılmış hareket, WebGL kapalı, WebGL bağlamı kesilince, klavye, bağlantı kopması. `DRY_RUN=1 bash tools/deploy-ftp.sh` temiz.
+- **Denenmedi:** gerçek iPhone ve Android, Firefox, ekran okuyucu, Windows.
+- **Yedek:** `~/isisah-ajanlar/yedekler/isisah-site-celik-isi-20261224.tgz` (depodaki 97 dosya) ve `…-kaynak-20261224-2.tgz` (ana sayfa, showroom ve fabrika turunun kurulum betikleri). Bundan sonra doğrudan `index.html`, `urunler.html`, `fabrika.html` düzenlenebilir, betikler şart değil.
+- **Logolu zemin:** `assets/img/desen-isisah.svg` (420×370 px karo, eşkenar dörtgen çizgi ve ISIŞAH GROUP logosu, vektör). Beyaz zeminde `--desen` ölçüsüyle döşenir, telefonda küçülür. 404 sayfası `/showroom/` ile başlayan tam yolu kullanır.
+- **Showroom kaydırması:** kaidenin önündeki duraklama kalktı. Kameranın durduğu kaydırma payı SALMEX salonunda (bilgisayar) %43'ten %4'e, ISIŞAH salonunda (telefon) %42'den %2'ye indi; yol 11,0 → 7,8 ve 26,0 → 19,0 ekran.
+- **Showroom sonu:** üretim fotoğrafı yerine dört logolu duvar ve "İletişime geçin" kartı.
+- **Yayın betiği (`tools/deploy-ftp.sh`):** CSS'teki `url(assets/…)` dosyalarını da yüklüyor, kök sayfalarda yolu `/showroom/assets/` yapıyor. Betikte (JS) kullanılan görselin yolu tam yazılmalı (`'assets/img/x.svg'`), parça parça birleştirilirse yükleme listesine girmez. macOS bash 3.2, `$( … <<'PY'` içinde eşi olmayan parantez ve tırnağı kaldırmıyor.
+- **Önbellek sürümü:** sunucu önbellek süresi bildirmiyor. `inter.css` ya da `patlatma-foto.js` değişince sayfalardaki `?v=20261224` değerini de artır (şablon: `index.html` ve `tools/partials/salmex-patlatma.html`).

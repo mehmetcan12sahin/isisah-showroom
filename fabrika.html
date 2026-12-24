@@ -7,7 +7,7 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"VideoObject","name":"SALMEX sarmal eşanjör üretim hattı · fabrika turu","description":"ISIŞAH GROUP Bursa DOSAB tesisi: pres, profil hattı, şekillendirme, sarmal sarım, yıkama, robotlu üretim ve sızdırmazlık testi · 52 saniyelik üretim filmi.","thumbnailUrl":["https://isisah.com.tr/showroom/assets/img/og-cover.jpg"],"uploadDate":"2026-08-29","duration":"PT52S","contentUrl":"https://isisah.com.tr/showroom/assets/img/fabrika-scrub.mp4","embedUrl":"https://isisah.com.tr/showroom/fabrika.html","publisher":{"@type":"Organization","name":"ISIŞAH GROUP","url":"https://isisah.com.tr/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://isisah.com.tr/"},{"@type":"ListItem","position":2,"name":"Ürünler","item":"https://isisah.com.tr/showroom/urunler.html"},{"@type":"ListItem","position":3,"name":"Fabrika Turu","item":"https://isisah.com.tr/showroom/fabrika.html"}]}]</script>
 <meta name="description" content="Bursa DOSAB'daki SALMEX sarmal eşanjör hattını kaydırarak gezin: pres, CNC şekillendirme, sarmal sarım, yıkama, robotlu üretim ve sızdırmazlık testi." />
 <link rel="canonical" href="https://isisah.com.tr/showroom/fabrika.html" />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#FFFFFF" />
 <meta property="og:type" content="video.other" />
 <meta property="og:site_name" content="ISIŞAH GROUP" />
 <meta property="og:title" content="SALMEX Eşanjör Üretim Hattı: Fabrika Turu | ISIŞAH Bursa" />
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
 <meta property="og:locale" content="tr_TR" />
-<meta property="og:image:alt" content="SALMEX sarmal eşanjör üretim hattı · ISIŞAH GROUP, Bursa DOSAB" />
+<meta property="og:image:alt" content="ISIŞAH GROUP, sanayi tipi rezistans, ısı eşanjörü ve paslanmaz çelik boru üreticisi" />
 <meta name="twitter:title" content="SALMEX Eşanjör Üretim Hattı: Fabrika Turu | ISIŞAH Bursa" />
 <meta name="twitter:description" content="Bursa DOSAB'daki SALMEX sarmal eşanjör hattını kaydırarak gezin: pres, CNC şekillendirme, sarmal sarım, yıkama, robotlu üretim ve sızdırmazlık testi." />
 <meta name="twitter:image" content="https://isisah.com.tr/showroom/assets/img/og-cover.jpg" />
@@ -28,220 +28,359 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
 <link rel="manifest" href="assets/site.webmanifest" />
-<link rel="stylesheet" href="assets/fonts/inter.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/fonts/inter.css?v=20261224">
 <style>
-  :root{--ink:#fff;--muted:#8f93a3;--line:#1b1c26;
-    --ele1:#00d0ff;--ele2:#2f8bff;--vio1:#6b5bff;--vio2:#7a2bff;--mag1:#c04cff;--mag2:#ff2f7a;
-    --emb1:#ff8a2b;--emb2:#ff5c2b;
-    --tech:'Inter',sans-serif;--disp:'Inter',sans-serif;
-    --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.45,0,0.55,1);}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#000;color:var(--ink);font-family:var(--tech);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  :focus-visible{outline:2px solid var(--ele1);outline-offset:3px;border-radius:4px}
+:root{
+  --bg:#fff;--bg2:#E9ECEF;--desen:420px 370px;--ink:#1F1F23;--muted:#59616A;--steel:#59616A;--acc:#C1163F;--acc2:#9C1132;
+  --line:#CFD4D9;--dark:#1F1F23;--amber:#F09E06;--on-dark-m:#B9BEC4;
+  --disp:"Celik Baslik","Celik Baslik Yedek","Helvetica Neue",Arial,sans-serif;
+  --body:"Celik Metin","Celik Metin Yedek","Helvetica Neue",Arial,sans-serif;
+  --ease-out:cubic-bezier(.2,.8,.2,1);--pad:clamp(20px,4vw,56px);--ust:76px;
+  /* çelik boru: üstten ışık alan silindir. ısı: aynı borunun kızmış hâli */
+  --boru:linear-gradient(180deg,#fff,#c9cfd5 30%,#8f979f 78%,#c4cad0);
+  --isi:linear-gradient(90deg,#C1163F,#E4501F 62%,#F09E06);
+}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,figure,dl,dd,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:760px){:root{--desen:294px 259px}}
+body{background:var(--bg) url(assets/img/desen-isisah.svg) 0 0/var(--desen);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video,canvas,iframe{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:640;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,62px);line-height:1.05}
+h3{font-size:clamp(22px,1.75vw,27px);line-height:1.18}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1472px;margin-inline:auto;padding-inline:var(--pad)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link{position:absolute;left:var(--pad);top:-80px;z-index:60;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px}
+.skip-link:focus{top:12px}
 
-  /* skip link */
-  .skip{position:fixed;top:-60px;left:12px;z-index:100;background:#0b0b12;color:#fff;padding:10px 16px;
-    border-radius:8px;border:1px solid var(--line);transition:top .2s var(--ease-out);font-size:.8rem}
-  .skip:focus-visible{top:12px;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:4px;background:var(--acc);color:#fff;font:600 17px/1.1 var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
+.btn:hover{background:var(--acc2)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+/* metin bağlantısı: altındaki çelik çizgi üstüne gelince ısınır */
+.gor{display:inline-block;font-weight:600;text-decoration:none;padding:8px 0 9px;background:linear-gradient(90deg,#C1163F,#F09E06) 0 100%/0 3px no-repeat,linear-gradient(#9AA2AA,#9AA2AA) 0 100%/100% 3px no-repeat;transition:background-size .45s var(--ease-out)}
+.gor:hover,.gor:focus-visible{background-size:100% 3px,100% 3px}
 
-  /* sabit tam ekran film */
-  .stage{position:fixed;inset:0;z-index:0;background:#000}
-  .stage video{width:100%;height:100%;object-fit:cover;display:block}
-  .vig{position:fixed;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 260px 60px #000d}
+header{position:sticky;top:0;z-index:40;background:#fff}
+header::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);opacity:0;transition:opacity .25s}
+header.small::after{opacity:1}
+.nav{display:flex;align-items:center;height:var(--ust)}
+.brand{display:block;flex:none}
+.brand img{width:auto;height:52px}
+.links{display:flex;align-items:center;gap:clamp(20px,2.3vw,38px);margin-left:auto}
+.links>a:not(.btn),.dd-btn{position:relative;display:inline-flex;align-items:center;padding:14px 0;border:0;background:none;font:500 16.5px/1.2 var(--body);text-decoration:none;cursor:pointer}
+.links>a:not(.btn)::after,.dd-btn::after{content:"";position:absolute;inset:auto 0 6px;height:3px;background:var(--isi);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease-out)}
+.links>a:not(.btn):hover::after,.links>a[aria-current]::after,.dd-btn:hover::after,.navdd.open .dd-btn::after{transform:scaleX(1)}
+.links .btn{min-height:46px;padding:0 22px;font-size:16.5px}
+.care{flex:none;width:8px;height:8px;margin:-4px 2px 0 9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);font-size:0;transition:transform .25s}
+.navdd{position:relative}
+.navdd.open .care{transform:translateY(4px) rotate(225deg)}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:-22px;min-width:270px;padding:10px 0;background:#fff;box-shadow:0 0 0 1px var(--line),0 22px 44px -18px rgba(31,31,35,.4);visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .25s var(--ease-out),visibility .18s}
+.navdd.open .dd-menu{visibility:visible;opacity:1;transform:none;transition:opacity .18s,transform .25s var(--ease-out),visibility 0s}
+.dd-menu a{display:block;padding:12px 22px;font-weight:500;font-size:16.5px;line-height:1.3;text-decoration:none}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:var(--bg2)}
+.menu-btn{display:none}
+@media (max-width:1020px){
+  :root{--ust:66px}
+  .brand img{height:44px}
+  .menu-btn{display:block;margin-left:auto;min-height:48px;padding:0 0 0 20px;border:0;background:none;font:600 18px/1 var(--body);cursor:pointer}
+  .menu-btn .kapa,.menu-btn[aria-expanded=true] .ac{display:none}
+  .menu-btn[aria-expanded=true] .kapa{display:inline}
+  .links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;height:calc(100dvh - var(--ust));overflow:auto;overscroll-behavior:contain;padding:8px var(--pad) 120px;background:#fff}
+  header.open .links{display:flex}
+  .links>a:not(.btn),.dd-btn{width:100%;justify-content:space-between;padding:18px 0;font:640 25px/1.2 var(--disp);letter-spacing:-.01em;text-align:left;border-bottom:1px solid var(--line)}
+  .links>a:not(.btn)::after,.dd-btn::after{inset:auto 0 -1px}
+  .care{width:11px;height:11px;margin-right:6px}
+  .dd-menu{position:static;display:none;min-width:0;padding:6px 0 14px;box-shadow:none;visibility:visible;opacity:1;transform:none}
+  .navdd.open .dd-menu{display:block}
+  .dd-menu a{padding:12px 0;font-size:18px}
+  .links .btn{margin-top:28px;min-height:56px;font-size:18px}
+}
 
-  header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
-    padding:14px max(24px,env(safe-area-inset-right,0px)) 14px max(24px,env(safe-area-inset-left,0px));
-    background:linear-gradient(#000c,#0000)}
-  header .l{display:flex;align-items:center;gap:12px}
-  header .l img{height:28px;width:auto}
-  header .t{font-weight:700;font-size:.9rem;letter-spacing:.04em;border-left:1px solid var(--line);padding-left:12px}
-  header .t small{display:block;font-weight:400;font-size:.7rem;letter-spacing:.06em;text-transform:none;color:var(--muted)}
-  header .r{display:flex;gap:10px;align-items:center}
-  .hbtn{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;
-    border:1px solid var(--line);border-radius:40px;padding:8px 14px;background:#05050acc;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:border-color 160ms var(--ease-out),box-shadow 260ms var(--ease-io);
-    display:inline-flex;align-items:center;min-height:44px}
-  @media(hover:hover){.hbtn:hover{border-color:color-mix(in srgb,var(--ele1) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 22px -6px var(--ele2)}}
-  @media(max-width:480px){
-    header{flex-wrap:wrap;row-gap:10px}
-    header .t small{display:none}
-    header .r{width:100%;justify-content:flex-start}
-  }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+/* FABRİKA TURU. Film büyük ve örtüsüz; yazı yanındaki/altındaki çelik levhada. İstasyonlar tek parça boru üstünde, ısı yalnız bulunulan yerde. */
+html{scroll-behavior:auto}
+body{--bant:clamp(226px,26vh,258px)}
+header{position:fixed;inset:0 0 auto}
+header::after{opacity:1}
 
-  .pbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(100deg,var(--ele1),var(--ele2));width:0;z-index:45;
-    box-shadow:0 0 12px var(--ele2),0 0 3px var(--ele1)}
+.stage{position:fixed;inset:var(--ust) 0 var(--bant) 0;z-index:0;background:var(--dark)}
+.stage video{width:100%;height:100%;object-fit:cover}
+body.plain .stage video{object-fit:contain}
+#scroll{position:relative}
 
-  /* video yüklenme göstergesi: küçük, köşede, tıklamayı asla yutmaz */
-  .vprog{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;
-    display:none;align-items:center;gap:10px;pointer-events:none;
-    background:#05050ad9;border:1px solid var(--line);border-radius:40px;padding:7px 16px 7px 7px;
-    opacity:1;transition:opacity .4s var(--ease-io)}
-  .vprog.hide{opacity:0}
-  .vprog img{height:22px;animation:lg 3.2s var(--ease-io) infinite}
-  @keyframes lg{0%,100%{filter:drop-shadow(0 0 10px var(--ele2)) drop-shadow(0 0 26px color-mix(in srgb,var(--ele2) 45%,transparent))}
-    50%{filter:drop-shadow(0 0 16px var(--ele1)) drop-shadow(0 0 44px color-mix(in srgb,var(--ele1) 60%,transparent))}}
-  .vprog .vt{font-size:.75rem;letter-spacing:.03em;color:var(--muted);white-space:nowrap}
-  .vprog .vt b{color:var(--ele1)}
-  .vprog .vb{width:56px;height:2px;background:#14141c;border-radius:3px;overflow:hidden;flex:0 0 auto}
-  .vprog .vb i{display:block;height:100%;width:100%;background:linear-gradient(100deg,var(--ele1),var(--ele2));transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
-  /* dar ekranda alt-orta kaydırma ipucu/oynatıcı düğmesiyle çakışmasın diye simge-only küçük rozet */
-  @media(max-width:480px){
-    .vprog{padding:6px}
-    .vprog .vt,.vprog .vb{display:none}
-  }
+.vprog{position:fixed;left:var(--pad);top:calc(var(--ust) + 16px);z-index:6;display:none;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-radius:4px;pointer-events:none;transition:opacity .3s}
+.vprog.hide{opacity:0}
+.vprog .vt{font-size:15px;line-height:1.2;white-space:nowrap}
+.vprog .vt b{font-weight:600;font-variant-numeric:tabular-nums}
+.vprog .vb{width:64px;height:4px;background:var(--line);overflow:hidden}
+.vprog .vb i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
 
-  /* sahne başlıkları: metin okunurluğu için sade koyu zemin (parlak kare üstünde de kontrast) */
-  .cap{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:20;text-align:center;pointer-events:none;
-    opacity:0;filter:blur(10px);transition:opacity .6s var(--ease-io),filter .6s var(--ease-io),letter-spacing .8s var(--ease-io);
-    letter-spacing:.06em;width:min(92vw,900px);max-width:calc(100vw - 32px);
-    background:rgba(4,4,8,.72);border-radius:20px;padding:22px clamp(18px,4vw,34px)}
-  .cap.on{opacity:1;filter:blur(0);letter-spacing:.14em}
-  .cap h2{font-weight:700;text-transform:uppercase;font-size:clamp(1.5rem,5.4vw,3.6rem);line-height:1.15;
-    text-shadow:0 2px 20px #000}
-  .cap p{margin-top:10px;color:#e6e8f0;font-size:clamp(.85rem,1.6vw,1.02rem);letter-spacing:.02em;line-height:1.5}
-  .cap .k{display:inline-block;margin-bottom:10px;font-size:.75rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
-    color:var(--cc,var(--ele1));text-shadow:0 0 12px color-mix(in srgb,var(--cc,var(--ele1)) 60%,transparent)}
+.levha{position:fixed;inset:auto 0 0;height:var(--bant);z-index:10;background:var(--bg2);display:flex;flex-direction:column}
 
-  /* final CTA */
-  .fin{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
-    padding:0 24px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s var(--ease-io),visibility 0s linear .5s;
-    background:radial-gradient(ellipse 60% 50% at 50% 58%,color-mix(in srgb,var(--mag2) 10%,transparent),transparent 72%)}
-  .fin.on{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .5s var(--ease-io),visibility 0s}
-  .fin .fintext{background:rgba(4,4,8,.72);border-radius:20px;padding:22px clamp(18px,4vw,34px);max-width:min(92vw,640px)}
-  .fin h2{font-weight:700;text-transform:uppercase;font-size:clamp(1.7rem,5.6vw,3.6rem);text-shadow:0 2px 20px #000;line-height:1.2}
-  .fin p{color:#e6e8f0;max-width:520px;line-height:1.5;margin-top:8px}
-  .fin .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
-    padding:13px 24px;border-radius:10px;background:linear-gradient(165deg,rgba(24,16,28,.92),rgba(8,4,10,.95));color:#fff;cursor:pointer;
-    border:1px solid color-mix(in srgb,var(--mag1) 40%,transparent);min-height:44px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 30px -8px var(--mag1),0 8px 24px rgba(0,0,0,.5);
-    transition:transform 160ms var(--ease-out),box-shadow 300ms var(--ease-io)}
-  @media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 52px -8px var(--mag2),0 10px 28px rgba(0,0,0,.6)}}
-  .btn:active{transform:scale(.97)}
-  .btn.g{background:transparent;border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-  .fin .alt{margin-top:2px;font-size:.78rem;color:#fff;letter-spacing:.02em;
-    background:rgba(4,4,8,.72);padding:8px 16px;border-radius:30px;display:inline-block}
-  .fin .alt a{text-decoration:underline;text-underline-offset:2px;color:#fff}
-  .fin .alt a:hover{color:var(--ele1)}
+/* istasyon borusu */
+.hat{position:relative;flex:none}
+.hat ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.hat ol::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:var(--boru);box-shadow:0 14px 16px -10px rgba(31,31,35,.32)}
+.hat button{position:relative;display:block;width:100%;min-height:54px;padding:22px 6px 6px;border:0;background:none;font:500 15px/1.3 var(--body);color:var(--muted);text-align:center;cursor:pointer}
+.hat button::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 38%,rgba(60,0,10,.45)),linear-gradient(90deg,#C1163F,#E4501F 45%,#F09E06 70%,#C1163F);opacity:0;transition:opacity .25s}
+.hat li+li button::after{content:"";position:absolute;left:0;top:0;width:2px;height:14px;background:rgba(31,31,35,.3)}
+.hat button:hover,.hat button[aria-current]{color:var(--ink)}
+.hat button[aria-current]{font-weight:600}
+.hat button:hover::before{opacity:.55}
+.hat button[aria-current]::before{opacity:1}
+.hat button:focus-visible{outline-offset:-3px}
+.pbar{position:absolute;left:0;top:14px;height:3px;width:0;background:var(--ink)}
 
-  /* kaydırma ipucu + oynatıcı geçişi (alt-orta, dikey yığın) */
-  .scrollhint{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:40;
-    display:flex;flex-direction:column;align-items:center;gap:10px}
-  .shint{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ele1);pointer-events:none;
-    text-shadow:0 0 12px color-mix(in srgb,var(--ele1) 55%,transparent);transition:opacity .4s var(--ease-io)}
-  .playToggle{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;
-    border:1px solid var(--line);border-radius:40px;padding:11px 18px;background:#05050acc;cursor:pointer;
-    min-height:44px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
-    transition:border-color 160ms var(--ease-out),box-shadow 260ms var(--ease-io)}
-  @media(hover:hover){.playToggle:hover{border-color:color-mix(in srgb,var(--ele1) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 22px -6px var(--ele2)}}
+/* durumlar: giriş, yedi istasyon, son. Aynı gözde durur, yalnız biri görünür */
+.govde{flex:1;min-height:0;width:100%;max-width:1472px;margin-inline:auto;padding:0 var(--pad) max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);gap:0 32px;align-items:center}
+.durumlar{display:grid;min-width:0;align-self:stretch;align-items:center}
+.durum{grid-area:1/1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:8px 32px;align-items:center;visibility:hidden}
+.durum.on{visibility:visible}
+.durum h1,.durum h2{font-size:clamp(28px,3vw,46px);line-height:1.08}
+.durum h1 span{display:block;margin-top:8px;font:500 18px/1.3 var(--body);letter-spacing:0;color:var(--muted)}
+.durum p{color:var(--muted);font-size:clamp(18px,1.35vw,20px);line-height:1.5;max-width:44ch}
+.fin .cta{display:flex;flex-wrap:wrap;gap:12px}
+.fin .alt{grid-column:1/-1;font-size:16px}
+.fin .alt a,.plainCta a{display:inline-block;padding:12px 0;font-weight:600;color:var(--ink);text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:#9AA2AA}
+.fin .alt a:hover,.plainCta a:hover{text-decoration-color:var(--acc)}
+.fin .fintext{display:grid;gap:8px}
+.btn.playToggle{min-height:48px;padding:0 20px;font-size:16px}
+.ek{display:none;grid-column:1/-1;font-size:15px;color:var(--muted);line-height:1.45}
+.plainCta{display:none;flex-wrap:wrap;gap:0 24px}
+.plainCta a{font-size:15px}
+.rnotice{display:none}
 
-  /* azaltılmış hareket bildirimi — sadece prefers-reduced-motion:reduce'ta görünür, CSS ile (JS'e bağlı değil) */
-  /* üst bildirim yığını: rnotice + sıradan-oynatıcı CTA şeridi aynı sütunda, çakışmadan alt alta dizilir */
-  .topnotice{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:41;
-    display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:min(92vw,560px)}
-  @media(max-width:480px){.topnotice{top:calc(112px + env(safe-area-inset-top,0px))}}
-  .rnotice{display:none;text-align:center;background:#0b0b12ee;border:1px solid var(--line);border-radius:12px;
-    padding:12px 18px;font-size:.8rem;color:#d5d8e2;line-height:1.5;max-width:min(90vw,520px)}
-  /* sıradan oynatıcı modunda kaydırmaya bağlı olmayan, her zaman ulaşılabilir teklif/iletişim şeridi */
-  .plainCta{display:none;text-align:center;background:#0b0b12ee;border:1px solid var(--line);border-radius:12px;
-    padding:10px 16px;font-size:.78rem;color:#d5d8e2;line-height:1.5}
-  .plainCta a{text-decoration:underline;text-underline-offset:2px;color:#fff}
-  .plainCta a:hover{color:var(--ele1)}
-  body.plain .plainCta{display:block}
+/* sıradan oynatıcı: yerel denetimler videoda; levha istasyonu filmin saatinden izler */
+body.plain{--bant:clamp(264px,32vh,300px)}
+body.plain .pbar{display:none}
+body.plain .ek,body.plain .plainCta{display:flex}
+body.plain .ek{flex-direction:column;padding-bottom:4px}
+body.plain .govde{grid-template-rows:minmax(0,1fr) auto}
+@media (prefers-reduced-motion:reduce){body.plain{--bant:clamp(300px,36vh,330px)}.rnotice{display:block}}
 
-  #scroll{position:relative;z-index:5}
-  .fh1{position:fixed;left:24px;bottom:22px;z-index:6;margin:0;font-size:.82rem;font-weight:600;letter-spacing:.03em;color:#c9ccd8;text-shadow:0 1px 8px #000;pointer-events:none}
-  @media(max-width:640px){.fh1{display:none}}
+/* geniş ve alçak ekran: levha filmin yanında */
+@media (min-aspect-ratio:9/5) and (min-width:700px){
+  body,body.plain{--yan:clamp(312px,25vw,380px)}
+  body.plain .stage video{object-fit:contain}
+  .levha:has(.fin.on) .hat{display:none}
+  .stage{inset:var(--ust) var(--yan) 0 0}
+  .levha{inset:var(--ust) 0 0 auto;width:var(--yan);height:auto;overflow-y:auto}
+  .govde{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:16px;min-height:max-content;padding:24px 28px max(20px,env(safe-area-inset-bottom))}
+  .durumlar{flex:1 0 auto;align-items:start;align-self:auto}
+  .durum{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .durum h1,.durum h2{font-size:clamp(27px,2.5vw,42px)}
+  .fin .cta{flex-direction:column;align-items:stretch;align-self:stretch}
+  .btn.playToggle{align-self:flex-start;flex:none}
+}
+@media (min-aspect-ratio:9/5) and (min-width:700px) and (min-height:620px){
+  .hat{order:0;margin:0 28px}
+  .hat ol{display:block}
+  .hat ol::before{inset:0 auto 0 0;width:12px;height:auto;background:linear-gradient(90deg,#fff,#c9cfd5 30%,#8f979f 78%,#c4cad0);box-shadow:none}
+  .hat button{min-height:44px;padding:8px 0 8px 32px;text-align:left;font-size:16.5px}
+  .hat button::before{inset:0 auto 0 0;width:12px;height:auto;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(60,0,10,.4)),linear-gradient(180deg,#C1163F,#E4501F 45%,#F09E06 70%,#C1163F)}
+  .hat li+li button::after{width:12px;height:2px}
+  .pbar{display:none}
+  .levha>.hat{padding-top:0}
+  .levha{padding-top:28px}
+}
 
-  /* JS kapalıyken görünen sade oynatıcı */
-  .ns{padding:88px 20px 40px;text-align:center;position:relative;z-index:10}
-  .ns video{width:100%;max-width:960px;height:auto;border-radius:12px;display:inline-block;background:#000}
-  .ns p{margin-top:8px;color:var(--muted);font-size:.85rem}
-  .ns .nslinks{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* dik ve dar ekran: film üstte, levha kalan boyu alır */
+@media (max-width:899px) and (max-aspect-ratio:9/5), (max-width:699px){
+  body,body.plain{--film:min(90vw,46vh);--film:min(90vw,46svh)}
+  body.plain{--film:min(57vw,34svh)}
+  .stage{inset:var(--ust) 0 auto;height:var(--film)}
+  .levha{inset:calc(var(--ust) + var(--film)) 0 0;height:auto;overflow-y:auto;overscroll-behavior:contain}
+  .hat button{font-size:0;min-height:48px;padding:0}
+  .govde,body.plain .govde{display:flex;flex-direction:column;align-items:stretch;gap:12px;flex:1 0 auto;min-height:max-content;padding:0 20px max(16px,env(safe-area-inset-bottom))}
+  .durumlar{flex:1 0 auto;align-items:start;align-self:auto}
+  .durum{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .durum h1,.durum h2{font-size:clamp(26px,8vw,40px)}
+  .fin .fintext{gap:6px}
+  .fin .cta{flex-direction:column;align-items:stretch;align-self:stretch;gap:8px}
+  .fin .cta .btn{min-height:48px}
+  .fin .alt{line-height:1.4}
+  .btn.playToggle{align-self:flex-start;flex:none}
+  .plainCta{column-gap:20px}
+}
 
-  @media (prefers-reduced-motion:reduce){
-    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-    .rnotice{display:block}
-    .playToggle{background:linear-gradient(165deg,rgba(24,16,28,.95),rgba(8,4,10,.98));
-      border-color:color-mix(in srgb,var(--ele1) 55%,transparent);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 26px -6px var(--ele2);padding:13px 22px;font-size:.82rem}
-  }
+/* JS yoksa: sabit sahne kalkar; oynatıcı, istasyonların tümü ve bağlantılar düz akışta */
+html:not(.js) header{position:relative}
+html:not(.js) .menu-btn,html:not(.js) .care,html:not(.js) .stage,html:not(.js) .hat,html:not(.js) .playToggle,html:not(.js) #scroll{display:none}
+@media (max-width:1020px){
+  html:not(.js) .nav{height:auto;flex-wrap:wrap;padding-block:12px}
+  html:not(.js) .links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;height:auto;width:100%;padding:8px 0 0;gap:0 20px;overflow:visible}
+  html:not(.js) .links>a:not(.btn){width:auto;font:500 16px/1.2 var(--body);border:0;padding:14px 0}
+  html:not(.js) .links .btn{margin:0;min-height:44px}
+  html:not(.js) .navdd .dd-btn{display:none}
+  html:not(.js) .navdd,html:not(.js) .dd-menu{display:contents}
+  html:not(.js) .dd-menu a{padding:14px 0;font-size:16px}
+}
+.ns{max-width:1040px;margin-inline:auto;padding:24px var(--pad) 0}
+.ns video{width:100%;height:auto;background:var(--dark)}
+.ns p{margin-top:10px;color:var(--muted);font-size:15px}
+html:not(.js) .levha{position:static;height:auto;width:auto;display:block;background:none;overflow:visible}
+html:not(.js) .govde{display:block;max-width:1040px;padding-block:32px 64px}
+html:not(.js) .durumlar{display:block}
+html:not(.js) .durum{visibility:visible;display:block;padding:24px 0;border-top:1px solid var(--line)}
+html:not(.js) .durum h1,html:not(.js) .durum h2{margin-bottom:10px}
+html:not(.js) .durum:first-child{border:0}
+html:not(.js) .durum:first-child p{display:none}
+html:not(.js) .fin .cta{flex-direction:row;margin:18px 0 10px}
 
-  /* sıradan oynatıcı modu: kaydırma-kilitli katmanlar gizlenir, native kontrol görünür */
-  body.plain .cap,body.plain .pbar,body.plain .vig,body.plain .shint{display:none}
-  body.plain .stage video{cursor:auto}
-  /* native kontrol şeridi alt kenarda render olur: üstte kalan öğeleri o şeritten yukarı taşı */
-  body.plain .fh1{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
-  body.plain .scrollhint{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+/* tablet dik: filme daha çok yer. Kısa telefon: son ekran kaydırmadan sığsın */
+@media (min-width:600px) and (max-width:899px) and (max-aspect-ratio:9/5){body{--film:min(90vw,56vh);--film:min(90vw,56svh)}}
+@media (max-width:699px) and (max-height:650px){
+  body.plain{--film:min(60vw,30svh)}
+  .govde,body.plain .govde{gap:6px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .durum h1,.durum h2{font-size:26px}
+  .durum h1 span{margin-top:4px;font-size:16px}
+  .durum{gap:6px}
+  .fin .fintext p{display:none}
+  .fin .cta{flex-direction:row}
+  .fin .cta .btn{flex:1 1 0;padding-inline:6px;font-size:15px}
+  .btn.playToggle{min-height:44px}
+}
+body.plain .stage{background:var(--bg2)}
+
+/* yan yerleşim, alçak ekran (yan tutulan telefon): boru yatay, adlar gizli, son ekran sıkı */
+@media (min-aspect-ratio:9/5) and (min-width:700px) and (max-height:619px){
+  .hat button{font-size:0;min-height:46px;padding:0}
+  .govde,body.plain .govde{padding:6px 18px max(10px,env(safe-area-inset-bottom));gap:8px}
+  .durum{gap:8px}
+  .durum h1,.durum h2{font-size:25px}
+  .durum p{font-size:16px}
+  .durum h1 span{margin-top:4px;font-size:15px}
+  .fin .fintext p{display:none}
+  .fin .cta{flex-direction:row;gap:8px}
+  .fin .cta .btn{flex:1 1 0;min-height:44px;padding-inline:6px;font-size:15px}
+  .fin .alt{font-size:15px;line-height:1.3}
+  .btn.playToggle{min-height:44px}
+}
+
+/* son ekranda iletişim bağlantıları zaten var: sıradan oynatıcı şeridi yinelenmesin */
+body.plain .levha:has(.fin.on) .plainCta{display:none}
+
+/* dik telefon: film ekranın yarısından fazlası; levha en dolu durumuna (262px) yer bırakır. svh: adres çubuğu gizlenince film oynamaz */
+@media (max-width:599px) and (max-aspect-ratio:9/5){
+  body:not(.plain){--film:max(34vh,min(52vh,calc(100vh - var(--ust) - 262px)))}
+  @supports (height:1svh){body:not(.plain){--film:max(34svh,min(52svh,calc(100svh - var(--ust) - 262px)))}}
+  .fin .cta{flex-direction:row}
+  .fin .cta .btn{flex:1 1 0;padding-inline:6px;font-size:16px}
+}
+@media (max-width:599px) and (max-height:750px){.fin .fintext p{display:none}.govde{gap:8px}}
+@media (max-width:359px){.fin .cta .btn{font-size:15px}.fin .alt{font-size:14px}.yada{display:none}}
+@media (min-aspect-ratio:9/5) and (min-width:700px) and (max-height:619px){.fin .alt{white-space:nowrap;font-size:15px}.yada{display:none}}
+@media (max-width:599px) and (max-height:750px){
+  .govde{gap:6px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .durum{gap:6px}
+  .durum h1,.durum h2{font-size:26px}
+  .durum h1 span{margin-top:2px;font-size:15px}
+  .durum p{font-size:16px;line-height:1.4}
+  .btn.playToggle{min-height:44px}
+}
+
+/* durak kareleri: video kare boyayana kadar (ya da boyayamazsa) film alanı boş kalmaz */
+.stage img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html.js body:not(.plain) .stage .taban,html.js body:not(.plain) .stage .kare.on{display:block}
+html.js body:not(.plain) .stage .kare.hazir{display:block;opacity:0}
+.stage video{position:relative;display:block}
+html.js body:not(.plain) .stage video{opacity:0}
+html.js body:not(.plain) .stage.canli video{opacity:1}
 </style>
 </head>
 <body>
 
-<a class="skip" href="#main">İçeriğe geç</a>
+<a class="skip-link" href="#main">İçeriğe atla</a>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/img/logo-grup.svg" alt="ISIŞAH GROUP" width="107" height="52"></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="links" aria-expanded="false"><span class="ac">Menü</span><span class="kapa">Kapat</span></button>
+    <nav class="links" id="links" aria-label="Ana menü">
+      <a href="index.html#urunler">Ürünler</a>
+      <div class="navdd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-sektorler">Sektörler<span class="care" aria-hidden="true"></span></button>
+        <div class="dd-menu" id="dd-sektorler"><a href="demiryolu-isiticilari.html">Demiryolu ısıtıcıları</a><a href="savunma-sanayi-isitma-sistemleri.html">Savunma sanayi ısıtma</a><a href="beyaz-esya-isiticilari.html">Beyaz eşya ısıtıcıları</a><a href="agir-sanayi-isiticilari.html">Ağır sanayi</a><a href="endustriyel-mutfak-isiticilari.html">Endüstriyel mutfak</a></div>
+      </div>
+      <a href="index.html#markalar">Markalar</a>
+      <a href="urunler.html">Showroom</a>
+      <div class="navdd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-kurumsal">Kurumsal<span class="care" aria-hidden="true"></span></button>
+        <div class="dd-menu" id="dd-kurumsal"><a href="hakkimizda.html">Hakkımızda</a><a href="vizyon-misyon.html">Vizyon ve misyon</a><a href="fabrika.html" aria-current="page">Fabrika turu</a></div>
+      </div>
+      <a href="index.html#iletisim">İletişim</a>
+      <a class="btn" href="teklif.html">Teklif iste</a>
+    </nav>
+  </div>
+</header>
 
 <div class="vprog" id="vprog" aria-hidden="true">
-  <img src="assets/catalog/logo-group.png" alt="">
   <div class="vt">Video hazırlanıyor <b id="lpct"></b></div>
   <div class="vb"><i id="lbar"></i></div>
 </div>
 <script>document.getElementById('vprog').style.display='flex';</script>
 
-<header>
-  <a class="l" href="index.html"><img src="assets/catalog/logo-group.png" alt="ISIŞAH GROUP" width="70" height="28">
-    <span class="t">Fabrika Turu<small>SALMEX üretim hattı</small></span></a>
-  <div class="r">
-    <a class="hbtn" href="urunler.html">3B Showroom</a>
-    <a class="hbtn" href="index.html">← Ana Sayfa</a>
-  </div>
-</header>
-
-<div class="topnotice">
-  <div class="rnotice" id="rnotice">Azaltılmış hareket tercihi algılandı · film, kaydırmaya bağlı olmadan normal oynatıcıyla gösteriliyor. Kaydırarak izlemek isterseniz aşağıdaki düğmeyi kullanabilirsiniz.</div>
-  <div class="plainCta" id="plainCta">Kaydırmadan da: <a href="teklif.html?konu=fabrika-turu">Teklif İste</a> · <a href="urunler.html">3B Showroom'u Gez</a> · <a href="mailto:info@isisah.com.tr?subject=Fabrika%20Turu%20Teklif%20Talebi">e-posta gönderin</a> · <a href="tel:+902242610527">+90 224 261 05 27</a></div>
-</div>
-
 <main id="main" tabindex="-1">
-  <h1 class="fh1">SALMEX sarmal eşanjör üretim hattı · fabrika turu</h1>
-  <div class="stage"><video id="film" muted playsinline preload="auto" poster="assets/img/fabrika-poster.webp" width="1440" height="810" src="assets/img/fabrika-scrub.mp4?v=2"></video></div>
-  <div class="vig"></div>
-  <div class="pbar" id="pbar"></div>
-
   <noscript>
     <div class="ns">
       <video controls playsinline poster="assets/img/fabrika-poster.webp" width="1440" height="810" src="assets/img/fabrika-scrub.mp4?v=2"></video>
-      <p>Kaydırmalı deneyim için JavaScript gerekir · yukarıdaki oynatıcıyla filmi normal şekilde izleyebilirsiniz.</p>
-      <div class="nslinks">
-        <a class="hbtn" href="index.html">Ana Sayfa</a>
-        <a class="hbtn" href="urunler.html">3B Showroom</a>
-      </div>
+      <p>Filmi kaydırarak izlemek için JavaScript gerekir. Bu oynatıcıyla normal şekilde izleyebilirsiniz.</p>
     </div>
   </noscript>
 
-  <!-- sahne başlıkları: [başlangıç,bitiş] scroll yüzdeleri data ile -->
-  <div class="cap" data-a="0.02" data-b="0.13" style="--cc:var(--emb1)"><span class="k">01 · Pres</span><h2>Çelik biçim alır</h2><p>Her ünite tek parça sacdan kendi presimizde basılır.</p></div>
-  <div class="cap" data-a="0.15" data-b="0.27" style="--cc:var(--ele1)"><span class="k">02 · Üretim Hattı</span><h2>Tek hat</h2><p>Hammaddeden bitmiş gövdeye aynı tesiste.</p></div>
-  <div class="cap" data-a="0.29" data-b="0.40" style="--cc:var(--ele1)"><span class="k">03 · Şekillendirme</span><h2>CNC şekillendirme</h2><p>Boru ve kanat formları CNC kontrolünde şekillenir.</p></div>
-  <div class="cap" data-a="0.42" data-b="0.55" style="--cc:var(--ele1)"><span class="k">04 · Sarmal Sarım</span><h2>SALMEX imzası</h2><p>Sarmal eşanjör borusu, saniyeler içinde kanat kanat sarılır.</p></div>
-  <div class="cap" data-a="0.57" data-b="0.69" style="--cc:var(--ele1)"><span class="k">05 · Yıkama</span><h2>Serpantin yıkama</h2><p>Serpantinler yıkama makinesinde yağ ve kirden arındırılır.</p></div>
-  <div class="cap" data-a="0.71" data-b="0.83" style="--cc:var(--ele1)"><span class="k">06 · Robotlu Üretim</span><h2>İnsan hatasına yer yok</h2><p>Robot hücreleri taşır, işler, paketler.</p></div>
-  <div class="cap" data-a="0.85" data-b="0.93" style="--cc:var(--mnt1,#35ffa8)"><span class="k">07 · Test</span><h2>Her ünite denenir</h2><p>Sızdırmazlık ve güç testi olmadan hiçbir ürün çıkmaz.</p></div>
+  <div class="stage"><img class="taban" src="assets/img/fabrika-poster.webp" alt="" aria-hidden="true" width="1440" height="810"><img class="kare" src="assets/img/tur-1.webp" alt="" aria-hidden="true" width="960" height="540" decoding="async"><img class="kare" src="assets/img/tur-2.webp" alt="" aria-hidden="true" width="960" height="540" loading="lazy" decoding="async"><img class="kare" src="assets/img/tur-3.webp" alt="" aria-hidden="true" width="960" height="540" loading="lazy" decoding="async"><img class="kare" src="assets/img/tur-4.webp" alt="" aria-hidden="true" width="960" height="540" loading="lazy" decoding="async"><img class="kare" src="assets/img/tur-5.webp" alt="" aria-hidden="true" width="960" height="540" loading="lazy" decoding="async"><img class="kare" src="assets/img/tur-6.webp" alt="" aria-hidden="true" width="960" height="540" loading="lazy" decoding="async"><img class="kare" src="assets/img/tur-7.webp" alt="" aria-hidden="true" width="960" height="540" loading="lazy" decoding="async"><video id="film" muted playsinline preload="auto" poster="assets/img/fabrika-poster.webp" width="1440" height="810" src="assets/img/fabrika-scrub.mp4?v=2"></video></div>
 
-  <div class="fin" id="fin">
-    <div class="fintext">
-      <h2>3B showroom ve teklif.</h2>
-      <p>Şimdi ürünleri kendi kaidelerinde gezin ya da doğrudan teklif isteyin.</p>
+  <div class="levha">
+    <div class="hat">
+      <ol aria-label="Üretim hattı istasyonları">
+        <li><button type="button" data-i="0" aria-label="Pres">Pres</button></li>
+        <li><button type="button" data-i="1" aria-label="Üretim hattı">Üretim hattı</button></li>
+        <li><button type="button" data-i="2" aria-label="Şekillendirme">Şekillendirme</button></li>
+        <li><button type="button" data-i="3" aria-label="Sarmal sarım">Sarmal sarım</button></li>
+        <li><button type="button" data-i="4" aria-label="Yıkama">Yıkama</button></li>
+        <li><button type="button" data-i="5" aria-label="Robotlu üretim">Robotlu üretim</button></li>
+        <li><button type="button" data-i="6" aria-label="Test">Test</button></li>
+      </ol>
+      <div class="pbar" id="pbar"></div>
     </div>
-    <div class="cta">
-      <a class="btn" href="urunler.html">3B Showroom'u Gez →</a>
-      <a class="btn g" href="teklif.html?konu=fabrika-turu">Teklif İste</a>
+    <div class="govde">
+      <div class="durumlar">
+        <div class="durum giris on" id="giris"><h1>SALMEX sarmal eşanjör üretim hattı <span>Fabrika turu</span></h1><p id="shint">Aşağı kaydırdıkça film ilerler, yukarı kaydırınca geri sarar.</p></div>
+        <div class="durum cap" data-a="0.02" data-b="0.13"><h2>Çelik biçim alır</h2><p>Her ünite tek parça sacdan kendi presimizde basılır.</p></div>
+        <div class="durum cap" data-a="0.15" data-b="0.27"><h2>Tek hat</h2><p>Hammaddeden bitmiş gövdeye aynı tesiste.</p></div>
+        <div class="durum cap" data-a="0.29" data-b="0.40"><h2>CNC şekillendirme</h2><p>Boru ve kanat formları CNC kontrolünde şekillenir.</p></div>
+        <div class="durum cap" data-a="0.42" data-b="0.55"><h2>SALMEX imzası</h2><p>Sarmal eşanjör borusu, saniyeler içinde kanat kanat sarılır.</p></div>
+        <div class="durum cap" data-a="0.57" data-b="0.69"><h2>Serpantin yıkama</h2><p>Serpantinler yıkama makinesinde yağ ve kirden arındırılır.</p></div>
+        <div class="durum cap" data-a="0.71" data-b="0.83"><h2>İnsan hatasına yer yok</h2><p>Robot hücreleri taşır, işler, paketler.</p></div>
+        <div class="durum cap" data-a="0.85" data-b="0.93"><h2>Her ünite denenir</h2><p>Sızdırmazlık ve güç testi olmadan hiçbir ürün çıkmaz.</p></div>
+        <div class="durum fin" id="fin">
+          <div class="fintext">
+            <h2>3B showroom ve teklif</h2>
+            <p>Şimdi ürünleri kendi kaidelerinde gezin ya da doğrudan teklif isteyin.</p>
+          </div>
+          <div class="cta">
+            <a class="btn" href="urunler.html">3B showroom'u gez</a>
+            <a class="btn ghost" href="teklif.html?konu=fabrika-turu">Teklif iste</a>
+          </div>
+          <p class="alt"><span class="yada">Ya da </span><a href="mailto:info@isisah.com.tr?subject=Fabrika%20Turu%20Teklif%20Talebi">e-posta gönderin</a>, <a href="tel:+902242610527">+90 224 261 05 27</a></p>
+        </div>
+      </div>
+      <button type="button" class="btn ghost playToggle" id="playToggle" aria-pressed="false">Normal oynatıcıyla izle</button>
+      <div class="ek">
+        <p class="rnotice" id="rnotice">Hareketi azaltma tercihiniz açık: film normal oynatıcıyla gösteriliyor. Kaydırarak izlemek isterseniz düğmeyi kullanın.</p>
+        <p class="plainCta" id="plainCta"><a href="teklif.html?konu=fabrika-turu">Teklif iste</a> <a href="urunler.html">3B showroom'u gez</a> <a href="mailto:info@isisah.com.tr?subject=Fabrika%20Turu%20Teklif%20Talebi">E-posta gönderin</a> <a href="tel:+902242610527">+90 224 261 05 27</a></p>
+      </div>
     </div>
-    <p class="alt">Ya da <a href="mailto:info@isisah.com.tr?subject=Fabrika%20Turu%20Teklif%20Talebi">e-posta gönderin</a> · <a href="tel:+902242610527">+90 224 261 05 27</a></p>
-  </div>
-
-  <div class="scrollhint" id="scrollhint">
-    <button type="button" class="playToggle" id="playToggle" aria-pressed="false">Normal oynatıcıyla izle</button>
-    <div class="shint" id="shint">uçmak için kaydır ↓</div>
   </div>
 
   <div id="scroll"></div>
@@ -256,6 +395,10 @@ const pbar=document.getElementById('pbar');
 const shint=document.getElementById('shint');
 const fin=document.getElementById('fin');
 const caps=[...document.querySelectorAll('.cap')];
+const giris=document.getElementById('giris');
+const duraklar=[...document.querySelectorAll('.hat button')];
+const stage=document.querySelector('.stage');
+const kareler=[...document.querySelectorAll('.stage .kare')];
 const vprog=document.getElementById('vprog');
 const lbar=document.getElementById('lbar');
 const lpct=document.getElementById('lpct');
@@ -272,7 +415,36 @@ const SRC='assets/img/fabrika-scrub.mp4?v=2';
 let seekReady=false;
 let plainMode=false;
 
+// levhada o anki durum: giriş, istasyon ya da son. İstasyonlar arasında levha boş kalmaz.
+function goster(p,son){
+  let k=-1;
+  if(p>=+caps[0].dataset.a) caps.forEach((c,i)=>{ if(p>=+c.dataset.a-0.001) k=i; });
+  giris.classList.toggle('on',!son&&k<0);
+  caps.forEach((c,i)=>c.classList.toggle('on',!son&&i===k));
+  duraklar.forEach((d,i)=>{ if(i===k&&!son) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current'); });
+  fin.classList.toggle('on',son);
+  const n=son?kareler.length-1:k;
+  kareler.forEach((r,i)=>{ r.classList.toggle('on',i===n); r.classList.toggle('hazir',i===n+1); });
+}
 function hideProg(){ vprog.classList.add('hide'); }
+
+// iOS Safari hiç oynatılmamış videonun verisini indirmez: currentTime yazmak kare boyamaz.
+// Sessiz video bir kez oynatılıp durdurulur; izin yoksa (Düşük Güç Modu) ilk dokunuşta yeniden denenir.
+let uyandi=false;
+function uyandir(){
+  if(uyandi||plainMode||REDUCED) return;
+  const oyn=film.play();
+  if(oyn) oyn.then(()=>{ uyandi=true; if(!plainMode) film.pause(); }).catch(()=>{});
+}
+['touchstart','touchend','click'].forEach(o=>addEventListener(o,uyandir,{passive:true}));
+uyandir();
+
+// video ancak gerçekten kare boyadıktan sonra, altındaki durak karesinin üstünde görünür
+let boyandi=false;
+function kareBekle(){ if(film.requestVideoFrameCallback) film.requestVideoFrameCallback(()=>{ boyandi=true; }); }
+kareBekle();
+film.addEventListener('seeked',()=>{ if(film.readyState>=2) boyandi=true; });
+film.addEventListener('emptied',()=>{ boyandi=false; uyandi=false; kareBekle(); });
 
 function isSeekable(){
   if(!film.seekable || film.seekable.length===0) return false;
@@ -300,6 +472,7 @@ function startBlobFallback(){
     film.addEventListener('loadedmetadata',()=>{
       seekReady=true; hideProg();
       try{ film.currentTime=resumeAt; }catch(e){}
+      uyandir();
       // plainMode'da play() src-swap'tan önce çağrılmış olabilir (bkz. F1) —
       // swap tamamlandığında oynatmayı burada yeniden tetikle.
       if(plainMode){ film.play().catch(()=>{}); }
@@ -308,8 +481,12 @@ function startBlobFallback(){
   }).catch(()=>{ seekReady=true; hideProg(); }); // ağ hatasında da sayfa kilitli kalmasın
 }
 
+// film gelmese de (yavaş ağ, hata) kaydırma ve durak kareleri çalışır: boy, bilinen süreyle baştan kurulur
+function boy(){ scrollEl.style.height=Math.round((film.duration||52.08)*PX_PER_SEC+innerHeight)+'px'; }
+if(!REDUCED) boy();
+
 film.addEventListener('loadedmetadata',()=>{
-  scrollEl.style.height=Math.round(film.duration*PX_PER_SEC+innerHeight)+'px';
+  boy();
   if(isSeekable()){
     seekReady=true;
     hideProg();
@@ -324,23 +501,26 @@ const clamp=x=>x<0?0:x>1?1:x;
 function progress(){ const total=scrollEl.offsetHeight-innerHeight;
   return total>0?clamp(scrollY/total):0; }
 
-let sp=0;
+let sp=0, istek=0, bekle=0;
 function frame(){
   if(!plainMode){
     const p=progress();
     sp+=(p-sp)*(REDUCED?1:0.14);                         // yumuşatılmış scrub (reduced-motion'da anlık)
     if(seekReady && film.duration){ const t=sp*film.duration;
-      if(Math.abs((film.currentTime||0)-t)>0.033) film.currentTime=t; }
+      // yeni arama ancak önceki bitince, hep en yeni hedefe (1,5 sn takılırsa yeniden)
+      const simdi=performance.now();
+      if((!film.seeking||simdi-istek>1500) && Math.abs((film.currentTime||0)-t)>0.033){ film.currentTime=t; istek=simdi; } }
+    if(!film.seeking) bekle=0; else if(!bekle) bekle=performance.now();
+    // arama 0,6 sn'den uzun sürüyorsa (yavaş ağ) o durağın karesi görünür
+    stage.classList.toggle('canli',boyandi&&(film.seeking?performance.now()-bekle<600:film.readyState>=2));
     pbar.style.width=(p*100)+'%';
     shint.style.opacity=p>0.02?0:1;
-    caps.forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b;c.classList.toggle('on',p>=a&&p<=b);});
-    fin.classList.toggle('on',p>0.945);
+    goster(p,p>0.945);
   }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-addEventListener('resize',()=>{ if(!plainMode && film.duration)
-  scrollEl.style.height=Math.round(film.duration*PX_PER_SEC+innerHeight)+'px'; });
+addEventListener('resize',()=>{ if(!plainMode) boy(); });
 
 // ================= SIRADAN OYNATICI GEÇİŞİ =================
 function enterPlain(){
@@ -352,13 +532,14 @@ function enterPlain(){
   scrollTo(0,0);
   playToggle.textContent='Kaydırarak izle';
   playToggle.setAttribute('aria-pressed','true');
+  goster(0,false);
 }
 function exitPlain(){
   plainMode=false;
   document.body.classList.remove('plain');
   film.controls=false;
   film.pause();
-  if(film.duration) scrollEl.style.height=Math.round(film.duration*PX_PER_SEC+innerHeight)+'px';
+  boy();
   scrollTo(0,0);
   sp=0;
   playToggle.textContent='Normal oynatıcıyla izle';
@@ -368,7 +549,16 @@ playToggle.addEventListener('click',()=>{ plainMode?exitPlain():enterPlain(); })
 
 // sıradan oynatıcıda film doğal sonuna ulaştığında teklif/showroom CTA'sını göster
 // (kaydırmaya bağlı fin.on geçişi plainMode'da çalışmaz, bkz. F4).
-film.addEventListener('ended',()=>{ if(plainMode) fin.classList.add('on'); });
+film.addEventListener('ended',()=>{ if(plainMode) goster(1,true); });
+['timeupdate','seeked'].forEach(o=>film.addEventListener(o,()=>{ if(plainMode&&film.duration) goster(film.currentTime/film.duration,film.ended); }));
+
+// boru üstündeki istasyona dokununca film o istasyona gider
+duraklar.forEach((d,i)=>d.addEventListener('click',()=>{
+  if(plainMode&&!film.duration) return;
+  const p=(+caps[i].dataset.a+(+caps[i].dataset.b))/2;
+  if(plainMode) film.currentTime=p*film.duration;
+  else scrollTo({top:p*(scrollEl.offsetHeight-innerHeight),behavior:'instant'});
+}));
 
 // azaltılmış hareket: kaydırmaya bağlı otomatik sahne animasyonunu başlatma,
 // öntanımlı olarak sıradan oynatıcıyı kullan (kaydırma isteğe bağlı kalır).
@@ -376,6 +566,33 @@ if(REDUCED){
   if(film.readyState>=1) enterPlain();
   else film.addEventListener('loadedmetadata',enterPlain,{once:true});
 }
+  // header shrink
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('small',scrollY>40),{passive:true});
+  // mobile menu
+  const menuBtn=document.getElementById('menuBtn');
+  const linksNav=document.getElementById('links');
+  const syncMenu=()=>menuBtn.setAttribute('aria-expanded',hdr.classList.contains('open')?'true':'false');
+  function closeAllDD(){document.querySelectorAll('.navdd').forEach(dd=>{dd.classList.remove('open');dd.querySelector('.dd-btn').setAttribute('aria-expanded','false');});}
+  function openMenu(){hdr.classList.add('open');syncMenu();const first=linksNav.querySelector('a,button');if(first)first.focus();}
+  function closeMenu(focusBtn){hdr.classList.remove('open');syncMenu();closeAllDD();if(focusBtn)menuBtn.focus();}
+  menuBtn.onclick=()=>{hdr.classList.contains('open')?closeMenu(false):openMenu();};
+  document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>closeMenu(false)));
+  addEventListener('keydown',(e)=>{if(e.key==='Escape'&&hdr.classList.contains('open')){closeMenu(true);}});
+  // nav açılır menüleri (Sektörler / Kurumsal) — disclosure pattern (index.html ile birebir)
+  document.querySelectorAll('.navdd').forEach(dd=>{
+    const btn=dd.querySelector('.dd-btn'),menu=dd.querySelector('.dd-menu');
+    const open=()=>{closeAllDD();dd.classList.add('open');btn.setAttribute('aria-expanded','true');};
+    const close=(focusBtn)=>{dd.classList.remove('open');btn.setAttribute('aria-expanded','false');if(focusBtn)btn.focus();};
+    btn.addEventListener('click',e=>{e.stopPropagation();dd.classList.contains('open')?close(false):open();});
+    btn.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&dd.classList.contains('open')){e.stopPropagation();close(true);}
+      else if(e.key==='ArrowDown'&&!dd.classList.contains('open')){e.preventDefault();open();const f=menu.querySelector('a');if(f)f.focus();}
+    });
+    menu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close(true);}});
+    dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))close(false);});
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('.navdd'))closeAllDD();});
 </script>
 </body>
 </html>

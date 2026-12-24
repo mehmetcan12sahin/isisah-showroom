@@ -31,10 +31,10 @@ if len(URUN_MAP) < 30:
 # ---------------- ?konu=<key> → marka/hol adı (BRANDS + ISISAH_CATS, urunler.html'den) ----------------
 KONU_MAP = {}
 _bb = _dict_block('BRANDS', SRC)
-for _m in re.finditer(r"(\w+):\{name:'([^']*)',logo:'[^']*',list:(?:\w+),doorX:", _bb):
+for _m in re.finditer(r"(\w+):\{name:'([^']*)',logo:'[^']*',list:(?:\w+)[,}]", _bb):
     KONU_MAP[_m.group(1)] = _m.group(2)
 _cb = _dict_block('ISISAH_CATS', SRC)
-for _m in re.finditer(r"(\w+):\{cat:'[^']*',icon:'.*?',desc:'[^']*',\s*name:'([^']*)'", _cb, re.S):
+for _m in re.finditer(r"(\w+):\{cat:'[^']*',(?:(?!cat:').)*?name:'([^']*)'", _cb, re.S):
     KONU_MAP[_m.group(1)] = _m.group(2)
 if len(KONU_MAP) < 11:  # 3 marka + 8 ISIŞAH gamı
     raise SystemExit(f'build-teklif.py: sadece {len(KONU_MAP)} hol/marka ayrıştırıldı · regex urunler.html ile senkron değil')
@@ -50,9 +50,9 @@ KATEGORI_SAYFA_ADI = {
     'endustriyel-isitma-klima-santrali': 'Endüstriyel Isıtma & Klima Santrali',
     'demiryolu-isiticilari': 'Demiryolu Isıtıcıları',
     'savunma-sanayi-isitma-sistemleri': 'Savunma Sanayi Isıtma Sistemleri',
-    'boya-kurutma-firini': 'Boya Kurutma Fırını · BOYKUR',
-    'salmex-isi-esanjoru': 'Isı Eşanjörü Üreticisi · SALMEX',
-    'paslanmaz-celik-boru-ureticisi': 'Paslanmaz Çelik Boru Üreticisi · BORŞAH',
+    'boya-kurutma-firini': 'Boya Kurutma Fırını, BOYKUR',
+    'salmex-isi-esanjoru': 'Isı Eşanjörü Üreticisi SALMEX',
+    'paslanmaz-celik-boru-ureticisi': 'Paslanmaz Çelik Boru Üreticisi BORŞAH',
     'isisah-endustriyel': 'ISIŞAH ENDÜSTRİYEL',
 }
 KONU_MAP.update(KATEGORI_SAYFA_ADI)
@@ -75,68 +75,58 @@ KONU_MAP_JS = _json_for_js(KONU_MAP)
 FORM_ENDPOINT = ''
 
 TEKLIF_CSS = '''
-  .tgrid{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:start}
-  @media(max-width:900px){.tgrid{grid-template-columns:1fr}}
-  .tcard{border:1px solid var(--line);padding:clamp(22px,3vw,34px);background:var(--panel)}
-  .tform fieldset{border:0;padding:0;margin:0 0 28px}
-  .tform legend{font-family:var(--tech);font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:16px;padding:0}
-  .tfield{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
-  .tfield label{font-family:var(--tech);font-size:.82rem;letter-spacing:.02em;color:var(--steel);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-  .tfield .req{font-size:.72rem;color:var(--muted);text-transform:none;letter-spacing:0}
-  .tfield input,.tfield textarea{width:100%;min-height:44px;background:var(--panel2);border:1px solid rgba(38,38,42,.38);border-radius:2px;
-    padding:11px 14px;color:var(--ink);font:inherit;font-size:.95rem;line-height:1.5;transition:border-color 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
-  .tfield textarea{min-height:132px;resize:vertical}
-  .tfield input::placeholder,.tfield textarea::placeholder{color:var(--muted)}
-  .tfield input:focus-visible,.tfield textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
-  .trow2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:560px){.trow2{grid-template-columns:1fr}}
-  .tferr{display:none;gap:7px;align-items:flex-start;color:var(--err);font-size:.84rem;line-height:1.4}
-  .tferr::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--err) 20%,transparent);
-    color:var(--err);font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  /* Teklif formu: tek sütun alanlar, altı çelik çizgi; odaktaki alanın çizgisi ısınır. */
+  .tgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 32px;align-items:start}
+  .tcard{grid-column:1/8}
+  .tguide{grid-column:9/-1;position:sticky;top:calc(var(--ust) + 28px)}
+  .tform fieldset{min-width:0;margin:0 0 44px;padding:0;border:0}
+  .tform legend{margin-bottom:24px;padding:0;font:640 clamp(24px,2vw,30px)/1.2 var(--disp);letter-spacing:-.012em}
+  .tfield{margin-bottom:26px}
+  .tfield label{display:block;margin-bottom:9px;font-weight:600}
+  .tfield .req{color:var(--muted);font-weight:400}
+  .tfield input,.tfield textarea{width:100%;min-height:56px;padding:14px 16px;border:0;border-radius:4px 4px 0 0;background:var(--isi) 0 100%/0 3px no-repeat,linear-gradient(#7C858E,#7C858E) 0 100%/100% 2px no-repeat,var(--bg2);color:var(--ink);font:400 17px/1.5 var(--body);transition:background-size .35s var(--ease-out)}
+  .tfield textarea{display:block;min-height:168px;resize:vertical}
+  .tfield input::placeholder,.tfield textarea::placeholder{color:var(--muted);opacity:1}
+  .tfield input:focus-visible,.tfield textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px;background-size:100% 3px,100% 2px,auto}
+  .trow2{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .tferr{display:none;margin-top:10px;color:#B00F2F;font-weight:500;line-height:1.4}
   .tfield.has-error .tferr{display:flex}
-  /* errContact (E-posta/Telefon paylaşımlı hata) .tfield içinde DEĞİL — .trow2'nin dışında, iki alanın
-     ortak hatası olduğu için tek bir .tfield'a ait değil; yukarıdaki ata-seçici onu asla açamaz.
-     JS validate() bunu doğrudan .show sınıfıyla açar/kapatır (A2: aria-describedby görünür olmalı). */
+  /* errContact (E-posta/Telefon paylaşımlı hata) .tfield içinde DEĞİL; iki alanın ortak hatası olduğu için
+     yukarıdaki ata-seçici onu açamaz. JS validate() bunu doğrudan .show sınıfıyla açar/kapatır. */
   #errContact.show{display:flex}
-  .tfield.has-error input,.tfield.has-error textarea{border-color:var(--err);box-shadow:0 0 0 1px color-mix(in srgb,var(--err) 40%,transparent)}
+  #errContact{margin:-10px 0 26px}
+  .tfield.has-error input,.tfield.has-error textarea{background-image:linear-gradient(#B00F2F,#B00F2F),linear-gradient(#B00F2F,#B00F2F);background-color:#FBECEF}
   .hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  #errSummary{display:none;border:1px solid color-mix(in srgb,var(--err) 55%,transparent);border-radius:2px;padding:18px 20px;margin-bottom:26px;
-    background:color-mix(in srgb,var(--err) 10%,var(--panel2))}
-  #errSummary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-  #errSummary h2{font-family:var(--body);font-weight:600;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink);margin:0 0 10px}
-  #errSummary ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-  #errSummary a{color:var(--err);font-size:.88rem;text-decoration:underline;text-underline-offset:2px}
-  #errSummary a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-  .ctxline{font-size:.86rem;color:var(--acc);margin:-4px 0 4px}
-  .tactions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
-  .tactions button{border:0;cursor:pointer;min-height:44px}
-  #formStatus{display:none;margin-top:18px;padding:14px 16px;border-radius:2px;font-size:.88rem;line-height:1.55;color:var(--steel);
-    background:var(--panel2);border:1px solid var(--line)}
-  #formStatus.is-error{color:var(--ink);border-color:color-mix(in srgb,var(--err) 55%,transparent);background:color-mix(in srgb,var(--err) 12%,var(--panel2))}
+  #errSummary{display:none;margin-bottom:36px;padding:22px 24px;border-left:8px solid #B00F2F;background:#FBECEF}
+  #errSummary h2{font:600 18px/1.35 var(--body);letter-spacing:0;margin:0 0 10px}
+  #errSummary a{display:inline-block;padding:4px 0;color:#B00F2F;text-decoration:underline;text-underline-offset:4px}
+  .ctxline{margin-top:10px;color:var(--muted)}
+  .tactions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn[disabled]{background:#6E767E;cursor:default}
+  #formStatus{display:none;margin-top:22px;padding:18px 20px;background:var(--bg2)}
+  #formStatus.is-error{background:#FBECEF}
   #formStatus[data-show="1"]{display:block}
   #mailtoOpenLink{margin-top:14px}
-  /* .btn{display:inline-flex} (index.html stili) [hidden]'ın display:none'ını author-stili olarak ezer
-     (UA stylesheet her zaman author stilinden düşük öncelikli) — id-özgüllüğüyle geri kazan, yoksa
-     buton sayfa yüklenirken submit edilmeden önce de görünür kalır. */
+  /* .btn{display:inline-flex} [hidden]'ın display:none'ını ezer; id özgüllüğüyle geri kazanılır. */
   #mailtoOpenLink[hidden]{display:none}
-  .tfallback{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:18px;font-size:.9rem;color:var(--muted)}
-  .tfallback a{color:var(--steel);text-decoration:underline;text-underline-offset:2px;min-height:44px;display:inline-flex;align-items:center}
-  .tfallback a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-  .tguide h2{font-size:1.5rem;margin:0 0 14px}
-  .tguide ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-  .tguide li{display:flex;gap:10px;color:var(--steel);font-size:.92rem;line-height:1.5}
-  .tguide li::before{content:"";flex:none;width:6px;height:6px;margin-top:.6em;background:var(--acc)}
-  .tguide .note{margin-top:18px;color:var(--muted);font-size:.84rem;line-height:1.5}
-  /* KVKK yuvası — onaylı metin gelene dek BİLEREK boş; bkz. data_needed. Metin gelince <p> içine koy, checkbox EKLEME
-     (onay kutusu, atıfta bulunduğu metin yoksa erişilebilirlik/hukuk açısından yanlış — F2/§10). */
+  .tfallback{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-top:28px;color:var(--muted)}
+  .tfallback a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#9AA2AA;text-underline-offset:4px}
+  .tfallback a:hover{text-decoration-color:var(--acc)}
+  .tguide h2{font-size:clamp(24px,2vw,30px);line-height:1.2}
+  .tguide ul{margin-top:20px}
+  .tguide li{padding:13px 0 12px;border-bottom:1px solid var(--line)}
+  .tguide .note{margin-top:20px;color:var(--muted)}
+  /* KVKK yuvası: onaylı metin gelene dek BİLEREK boş; metin gelince <p> içine koy, onay kutusu EKLEME (F2/§10). */
   .tkvkk-slot{display:none}
+  @media(max-width:900px){.tgrid{display:block}.tguide{position:static;margin-top:64px}}
+  @media(max-width:560px){.trow2{grid-template-columns:1fr}.tactions .btn{width:100%}}
 '''
 
 FORM_HTML = '''
 <style>{TEKLIF_CSS}</style>
-<section class="pad" style="padding-top:30px">
+<section class="pad">
   <div class="wrap tgrid">
-    <div class="tcard reveal">
+    <div class="tcard">
       <form id="teklifForm" class="tform" method="post" novalidate autocomplete="on">
         <div id="errSummary" role="alert" tabindex="-1">
           <h2>Formda eksik veya hatalı alan var</h2>
@@ -196,11 +186,11 @@ FORM_HTML = '''
         <div class="tkvkk-slot"><!-- KVKK aydınlatma metni onaylanınca buraya <p> olarak eklenecek; onay kutusu metinsiz eklenmez --></div>
 
         <div class="tactions">
-          <button type="button" class="btn" id="submitBtn" disabled>Teklif İste <span>→</span></button>
+          <button type="button" class="btn" id="submitBtn" disabled>Teklif iste</button>
           <a class="btn ghost" href="tel:+902242610527">Ara: 0224 261 05 27</a>
         </div>
         <p id="formStatus" role="status" aria-live="polite"></p>
-        <a id="mailtoOpenLink" class="btn ghost sc" href="#" hidden>E-posta hazır · burada da açabilirsiniz</a>
+        <a id="mailtoOpenLink" class="btn ghost sc" href="#" hidden>E-posta hazır, burada da açabilirsiniz</a>
 
         <div class="tfallback">
           <span>Formu kullanmadan doğrudan ulaşın:</span>
@@ -211,13 +201,13 @@ FORM_HTML = '''
       </form>
     </div>
 
-    <div class="tcard tguide reveal" data-d="2">
+    <div class="tcard tguide">
       <h2>Teklifinizi hızlandıracak bilgiler</h2>
       <ul>
         <li>Ürün / uygulama tanımı</li>
         <li>Ölçüler veya çizim numarası</li>
         <li>Adet</li>
-        <li>Çalışma koşulları · gerilim/güç veya basınç/sıcaklık</li>
+        <li>Çalışma koşulları: gerilim/güç veya basınç/sıcaklık</li>
         <li>Teslim yeri ve hedef tarih</li>
       </ul>
       <p class="note">Elinizdekileri paylaşmanız yeterli; hepsi zorunlu değil.</p>
@@ -225,9 +215,9 @@ FORM_HTML = '''
   </div>
 </section>
 
-<section class="pad" style="padding-top:0">
+<section class="pad">
   <div class="wrap">
-    <div class="pgcta reveal">
+    <div class="pgcta">
       <a class="btn ghost" href="hakkimizda.html">Hakkımızda</a>
       <a class="btn ghost" href="index.html#markalar">Markalarımız</a>
       <a class="btn ghost" href="index.html#iletisim">İletişim</a>
@@ -375,9 +365,9 @@ FORM_HTML = '''
   var MAILTO_MAX_LEN = 1800;
 
   function composeMailto() {
-    var subject = 'Teklif Talebi · ' + (fUrun.value.trim() || 'Genel');
+    var subject = 'Teklif Talebi: ' + (fUrun.value.trim() || 'Genel');
     var acFull = fAciklama.value.trim();
-    var marker = ' … (devamı kısaltıldı · tam metni telefon veya e-posta ile iletin)';
+    var marker = ' … (devamı kısaltıldı; tam metni telefon veya e-posta ile iletin)';
 
     function buildUrl(ac) {
       return 'mailto:info@isisah.com.tr'
@@ -442,12 +432,12 @@ FORM_HTML = '''
         form.reset();
         try { fStart.value = String(Date.now()); } catch (e) {}
       } else {
-        setStatus('Talebiniz gönderilemedi. Bilgileriniz korunuyor · lütfen tekrar deneyin veya doğrudan 0224 261 05 27\\'yi arayın / info@isisah.com.tr\\'ye yazın.', true);
+        setStatus('Talebiniz gönderilemedi. Bilgileriniz korunuyor; lütfen tekrar deneyin veya doğrudan 0224 261 05 27\\'yi arayın / info@isisah.com.tr\\'ye yazın.', true);
       }
     }).catch(function() {
       clearTimeout(timer);
       sending = false; submitBtn.disabled = false;
-      setStatus('Talebiniz gönderilemedi (bağlantı/zaman aşımı). Bilgileriniz korunuyor · lütfen tekrar deneyin veya doğrudan 0224 261 05 27\\'yi arayın / info@isisah.com.tr\\'ye yazın.', true);
+      setStatus('Talebiniz gönderilemedi (bağlantı/zaman aşımı). Bilgileriniz korunuyor; lütfen tekrar deneyin veya doğrudan 0224 261 05 27\\'yi arayın / info@isisah.com.tr\\'ye yazın.', true);
     });
   }
 
@@ -476,7 +466,7 @@ LD = ('[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListEleme
       '{"@type":"ListItem","position":2,"name":"Teklif Al","item":"https://isisah.com.tr/teklif.html"}]}]')
 
 VIS = ('<img src="assets/img/uretim-k1.webp" alt="Robotlu üretim hücresi · ISIŞAH GROUP" '
-       'width="1200" height="675" loading="eager"><span class="tag">ISIŞAH GROUP · DOSAB Bursa</span>')
+       'width="1200" height="675" loading="eager">')
 
 (ROOT/'teklif.html').write_text(page(
     'teklif.html',

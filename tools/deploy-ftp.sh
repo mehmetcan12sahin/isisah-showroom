@@ -20,6 +20,8 @@ used=set(PAGES+['sitemap.xml','robots.txt','llms.txt','favicon.ico','assets/img/
 for f in PAGES:
     s=open(f).read()
     for m in re.findall(r'(?:src|href|data-src|poster)="(assets/[^"?]+)',s): used.add(m)
+    # CSS arka plan görselleri de yüklensin (macOS bash 3.2 bu blokta eşi olmayan parantez ve tırnak kaldırmıyor)
+    for m in re.findall(r'url.{1,2}?(assets/[^ ?]+?[.](?:svg|webp|jpg|png))',s): used.add(m)
     for m in re.findall(r'srcset="([^"]*)"',s):
         # her srcset birden çok "url Nw" adayı taşır (virgülle ayrılmış) — genişlik tanımlayıcısını at
         for cand in m.split(','):
@@ -102,6 +104,7 @@ for f in ROOT_PAGES:
     s=re.sub(r'srcset="([^"]*)"', _rewrite_srcset, s)
     s=s.replace('href="urunler.html','href="/showroom/urunler.html')
     s=s.replace('poster="assets/img/','poster="/showroom/assets/img/')
+    s=re.sub(r"""url\((['"]?)assets/""", r'url(\1/showroom/assets/', s)
     s=s.replace('href="fabrika.html"','href="/showroom/fabrika.html"')
     # güvenlik ağı: kökte göreli kalan showroom yolu httpdocs/<yol> olarak 404 verir → yayını durdur
     for m in re.finditer(r'["\'`(](?:assets/|urunler\.html|fabrika\.html)', s):

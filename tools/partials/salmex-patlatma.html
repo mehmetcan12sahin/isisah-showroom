@@ -1,92 +1,100 @@
 <style>
-  /* ===== Patlatma: premix hücre parçalarına ayrılır — betik patlatma-foto.js, katmanlar img/xpl ===== */
-  /* koyu sahne: açık sayfada da koyu kalır; yazı değişkenleri burada koyu zemine göre yeniden tanımlanır */
-  .xpl{position:relative;background:#000 radial-gradient(120% 70% at 60% 50%,#17171a 0%,#000 60%);
-    --ink:#F5F3EE;--muted:rgba(245,243,238,.74);--steel:#E7E2DA;--line:rgba(245,243,238,.2);--focus:#F09E06;color:var(--ink)}
-  .xpl-track{height:420vh}
-  .xpl-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-  .xpl-foto{position:absolute;inset:0;overflow:hidden}
+  /* ===== Patlatma: premix hücre parçalarına ayrılır (betik patlatma-foto.js, katmanlar img/xpl) =====
+     Geniş ekran + fare: bölüm sabitlenir, kaydırdıkça ayrılır. Dokunmatik ve dar ekran (.dokun): sabitleme yok,
+     hücre bir kez kendiliğinden ayrılır, sonra çubukla açılıp kapanır. Betik yoksa düz görsel ve liste kalır. */
+  .xpl{position:relative;background:var(--dark);color:#fff;--steel-l:#B9BEC4}
+  .xpl-stage{position:relative;padding:clamp(56px,7vw,96px) 0;overflow:hidden}
+  .xpl h2{color:#fff;font-size:clamp(28px,2.9vw,44px);line-height:1.1;text-wrap:balance}
+  .xpl-ozet{margin-top:18px;color:var(--steel-l);font-size:17px;line-height:1.55;max-width:44ch}
+  .xpl-foto{display:none}
+  .xpl-fb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:center;margin-top:40px}
+  .xpl-fb img{grid-column:1/8;width:100%;height:auto}
+  .xpl-liste{grid-column:8/-1;list-style:none;margin:0;padding:0}
+  .xpl-liste li{padding:13px 0;border-top:1px solid #43464D;color:var(--steel-l);font-size:16px;line-height:1.5}
+  .xpl-liste b{display:block;color:#fff;font-weight:600}
+  .xpl-kol,.xpl-steps,.xpl-lines,.xpl-labels,.xpl-bar{display:none}
+  .xpl-cta{margin-top:34px}
+
   .xpl-world{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;will-change:transform}
   .xpl-world>*{position:absolute;display:block;max-width:none;will-change:transform;user-select:none;-webkit-user-drag:none}
   .xpl-world .xpl-hot{opacity:0;mix-blend-mode:screen;filter:brightness(1.5) sepia(1) saturate(7) hue-rotate(-18deg)}
   .xpl-world .xpl-warm{opacity:0;mix-blend-mode:screen;filter:brightness(.9) sepia(1) saturate(4) hue-rotate(-25deg)}
   .xpl-glow{opacity:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,30,.75),rgba(255,70,0,.25) 55%,transparent);filter:blur(6px)}
-  .xpl-floor{border-radius:50%;background:radial-gradient(closest-side,rgba(245,243,238,.2),rgba(245,243,238,.06) 55%,transparent)}
-  .xpl-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .xpl-lines path{fill:none;stroke:rgba(245,243,238,.5);stroke-width:1}
+  .xpl-floor{border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),rgba(255,255,255,.06) 55%,transparent)}
+  .xpl.ready .xpl-fb img{display:none}
+  .xpl.ready .xpl-foto{display:block;overflow:hidden}
+
+  /* geniş ekran: kaydırmayla */
+  .xpl.ready:not(.dokun) .xpl-track{height:360vh}
+  .xpl.ready:not(.dokun).still .xpl-track{height:100vh}
+  .xpl.ready:not(.dokun) .xpl-stage{position:sticky;top:0;height:100vh;padding:0;background:radial-gradient(46% 60% at 58% 54%,#3B3E45,#1F1F23)}
+  .xpl.ready:not(.dokun) .xpl-foto{position:absolute;inset:0}
+  .xpl.ready:not(.dokun) .xpl-ic{position:absolute;inset:calc(var(--ust) + 8vh) 0 auto;pointer-events:none}
+  .xpl.ready:not(.dokun) .xpl-ic h2,.xpl.ready:not(.dokun) .xpl-steps{max-width:min(33vw,460px)}
+  .xpl.ready:not(.dokun) .xpl-ozet{display:none}
+  .xpl.ready:not(.dokun) .xpl-steps{display:block;list-style:none;margin:34px 0 0;padding:0}
+  .xpl-steps li{padding:11px 0 11px 20px;border-left:3px solid #43464D;color:#8F969E;font-size:17px;line-height:1.5;transition:color .4s,border-color .4s}
+  .xpl-steps li.on{color:#fff;border-color:#F09E06}
+  .xpl.still .xpl-steps li{color:#fff}
+  .xpl.ready:not(.dokun) .xpl-fb{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+  .xpl.ready:not(.dokun) .xpl-cta{position:absolute;bottom:64px;left:max(var(--pad),calc((100% - 1472px)/2 + var(--pad)));margin:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:auto}
+  .xpl.ready:not(.dokun) .xpl-cta.show{opacity:1;visibility:visible}
+  .xpl.ready:not(.dokun) .xpl-lines{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .xpl-lines path{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1}
   .xpl-lines circle{fill:#F09E06}
-  .xpl-labels{position:absolute;inset:0;pointer-events:none}
-  .xpl-lab{position:absolute;left:0;top:0;width:260px;opacity:0;will-change:transform,opacity}
-  .xpl-lab i,.xpl-cap i{font-style:normal;font-family:var(--tech);font-size:.68rem;letter-spacing:.18em;color:#F09E06}
-  .xpl-lab b,.xpl-cap b{display:block;font-size:.95rem;color:var(--ink);margin-top:2px}
-  .xpl-lab span,.xpl-cap span{display:block;font-size:.82rem;color:var(--steel);line-height:1.45;margin-top:4px}
-  .xpl-copy{position:absolute;left:0;right:0;top:120px;pointer-events:none}
-  .xpl-copy .in{max-width:340px}
-  .xpl-copy .kick{color:#F09E06}
-  .xpl-copy h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:14px 0 22px}
-  .xpl-steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
-  .xpl-steps li{counter-increment:s;color:var(--muted);font-size:.95rem;opacity:.45;transition:opacity .4s,color .4s;padding-left:34px;position:relative}
-  .xpl-steps li::before{content:"0" counter(s);position:absolute;left:0;font-family:var(--tech);font-size:.72rem;letter-spacing:.14em;top:.2em}
-  .xpl-steps li.on{opacity:1;color:var(--ink)}
-  .xpl-steps li.on::before{color:#F09E06}
-  .xpl-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.06)}
-  .xpl-bar i{display:block;height:100%;background:#F09E06;transform-origin:left;transform:scaleX(0)}
-  .xpl-cta{position:absolute;bottom:44px;left:max(28px,calc((100vw - var(--maxw))/2 + 28px));opacity:0;pointer-events:none;transition:opacity .4s}
-  .xpl-cta.show{opacity:1;pointer-events:auto}
-  .xpl-cap{display:none}
-  .xpl-fb{display:none}
+  .xpl.ready:not(.dokun) .xpl-labels{display:block;position:absolute;inset:0;pointer-events:none}
+  .xpl-lab{position:absolute;left:0;top:0;width:290px;opacity:0;will-change:transform,opacity}
+  .xpl-lab b{display:block;font-size:16.5px;font-weight:600;line-height:1.3;color:#fff}
+  .xpl-lab span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--steel-l)}
   .xpl.compact .xpl-lab span{display:none}
-  .xpl:not(.ready) .xpl-track{height:auto}
-  .xpl:not(.ready) .xpl-stage{position:relative;height:auto;padding:60px 0}
-  .xpl:not(.ready) .xpl-foto,.xpl:not(.ready) .xpl-bar,.xpl:not(.ready) .xpl-steps{display:none}
-  .xpl:not(.ready) .xpl-copy{position:relative;top:0}
-  .xpl:not(.ready) .xpl-copy .in{max-width:none}
-  .xpl:not(.ready) .xpl-fb{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:30px}
-  .xpl:not(.ready) .xpl-cta{position:static;opacity:1;pointer-events:auto;margin:30px 28px 0;display:inline-flex}
-  .xpl-fb img{width:100%;height:auto}
-  .xpl-fb ol{color:var(--steel);line-height:1.6;font-size:.92rem}
-  .xpl.still .xpl-track{height:100vh}
-  .xpl.still .xpl-steps li{opacity:1;color:var(--ink)}
-  @media(max-width:900px){
-    .xpl-copy{top:84px}
-    .xpl-copy h2{font-size:1.7rem;margin:8px 0 0}
-    .xpl.ready .xpl-steps,.xpl-labels,.xpl-lines{display:none}
-    .xpl.ready .xpl-cap{display:block;position:absolute;left:16px;right:16px;bottom:92px;padding:14px 16px;border:1px solid rgba(245,243,238,.22);border-radius:2px;background:rgba(20,20,23,.95)}
-    .xpl-cta{left:16px;right:16px;bottom:24px;justify-content:center}
-    .xpl:not(.ready) .xpl-fb{grid-template-columns:1fr}
-  }
+  .xpl.ready:not(.dokun) .xpl-bar{display:block;position:absolute;inset:auto 0 0;height:12px;background:var(--boru)}
+  .xpl-bar i{display:block;height:100%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(60,0,10,.4)),var(--isi);transform-origin:left;transform:scaleX(0)}
+
+  /* dokunmatik ve dar ekran: çubukla */
+  .xpl.dokun .xpl-foto{position:relative;height:clamp(430px,132vw,640px);margin-top:26px;background:radial-gradient(60% 50% at 50% 54%,#3B3E45,#1F1F23)}
+  .xpl.dokun .xpl-kol{display:block;margin-top:10px}
+  .xpl-kol input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+  .xpl-kol input::-webkit-slider-runnable-track{height:14px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%,rgba(31,31,35,.35)),linear-gradient(90deg,#C1163F,#E4501F 62%,#F09E06) 0 0/var(--v,0%) 100% no-repeat,#AAB1B8}
+  .xpl-kol input::-moz-range-track{height:14px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%,rgba(31,31,35,.35)),linear-gradient(90deg,#C1163F,#E4501F 62%,#F09E06) 0 0/var(--v,0%) 100% no-repeat,#AAB1B8}
+  .xpl-kol input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:40px;margin-top:-13px;border-radius:4px;background:linear-gradient(180deg,#fff,#D5DADF 45%,#9AA2AA);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+  .xpl-kol input::-moz-range-thumb{width:30px;height:40px;border:0;border-radius:4px;background:linear-gradient(180deg,#fff,#D5DADF 45%,#9AA2AA);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+  .xpl-kol div{display:flex;justify-content:space-between;margin-top:6px;color:var(--steel-l);font-size:15px}
+  .xpl.dokun .xpl-fb{display:block;margin-top:34px}
+  @media(max-width:900px){.xpl-fb{display:block}.xpl-liste{margin-top:28px}.xpl.dokun .xpl-liste{margin-top:0}}
 </style>
 <section class="xpl" id="patlatma" aria-labelledby="xpl-h">
   <div class="xpl-track">
     <div class="xpl-stage">
+      <div class="xpl-ic"><div class="wrap">
+        <h2 id="xpl-h">Premix yoğuşmalı eşanjör hücresinin 7 parçası</h2>
+        <p class="xpl-ozet">Alev brülör yüzeyinde yanar, sıcak gaz serpantin turlarından geçip içindeki suyu ısıtır, yoğuşan su tavadan çıkar.</p>
+        <ol class="xpl-steps" aria-hidden="true">
+          <li class="on">Tek parça hücre</li>
+          <li>7 ana parça</li>
+          <li>Isı yolu: alev brülör yüzeyinde yanar, sıcak gaz serpantin turlarından geçip içindeki suyu ısıtır, yoğuşan su tavadan çıkar.</li>
+        </ol>
+      </div></div>
       <div class="xpl-foto" id="xplFoto" aria-hidden="true"></div>
       <svg class="xpl-lines" id="xplLines" aria-hidden="true"></svg>
       <div class="xpl-labels" id="xplLabels" aria-hidden="true"></div>
-      <div class="xpl-copy"><div class="wrap"><div class="in">
-        <span class="kick">Premix Yoğuşmalı Eşanjör Hücresi</span>
-        <h2 id="xpl-h">Premix hücrenin 7 parçası.</h2>
-        <ol class="xpl-steps">
-          <li class="on">Birleşik hücre</li>
-          <li>Katman katman: 7 ana parça</li>
-          <li>Isı yolu: alevden suya</li>
-        </ol>
+      <div class="wrap">
+        <div class="xpl-kol"><input type="range" id="xplKol" min="0" max="100" step="0.5" value="0" aria-label="Hücreyi parçalarına ayır"><div aria-hidden="true"><span>Tek parça</span><span>7 parça</span></div></div>
         <div class="xpl-fb">
           <img src="assets/img/salmex-hucre-patlatma-900.webp" srcset="assets/img/salmex-hucre-patlatma-900.webp 900w, assets/img/salmex-hucre-patlatma.webp 1672w" sizes="(max-width: 900px) 100vw, 50vw" alt="SALMEX premix yoğuşmalı eşanjör hücresinin patlatılmış görünümü: elektrot, brülör kapağı, conta, brülör, serpantin, gövde ve yoğuşma tavası" width="900" height="507" loading="lazy">
-          <ol>
-            <li><b>Ateşleme elektrodu:</b> kıvılcımı çakar ve alevin varlığını denetler.</li>
-            <li><b>Alüminyum döküm brülör kapağı:</b> fan girişinden gelen gaz-hava karışımını hücreye dağıtır.</li>
-            <li><b>Sızdırmazlık contası:</b> kapak ile gövde arasını gaz sızdırmaz kapatır.</li>
-            <li><b>Silindirik premix brülör:</b> delikli paslanmaz yüzeyde alev eşit dağılır.</li>
-            <li><b>Paslanmaz çelik helisel serpantin:</b> su borunun içinden, sıcak gaz turların arasından geçer.</li>
-            <li><b>Kompozit gövde:</b> hafif, korozyona dayanıklı; su giriş-çıkış bağlantıları üzerinde.</li>
-            <li><b>Yoğuşma tavası:</b> yoğuşan suyu tahliyeye yönlendirir.</li>
+          <ol class="xpl-liste">
+            <li><b>Ateşleme elektrodu</b> Kıvılcımı çakar ve alevin varlığını denetler.</li>
+            <li><b>Alüminyum döküm brülör kapağı</b> Fan girişinden gelen gaz-hava karışımını hücreye dağıtır.</li>
+            <li><b>Sızdırmazlık contası</b> Kapak ile gövde arasını gaz sızdırmaz kapatır.</li>
+            <li><b>Silindirik premix brülör</b> Delikli paslanmaz yüzeyde alev eşit dağılır.</li>
+            <li><b>Paslanmaz çelik helisel serpantin</b> Su borunun içinden, sıcak gaz turların arasından geçer.</li>
+            <li><b>Kompozit gövde</b> Hafif, korozyona dayanıklı; su giriş-çıkış bağlantıları üzerinde.</li>
+            <li><b>Yoğuşma tavası</b> Yoğuşan suyu tahliyeye yönlendirir.</li>
           </ol>
         </div>
-      </div></div></div>
-      <div class="xpl-cap" id="xplCap" aria-live="polite"></div>
-      <a class="btn xpl-cta" href="teklif.html?konu=salmex-isi-esanjoru">Bu hücre için teklif iste <span>→</span></a>
+        <a class="btn xpl-cta" href="teklif.html?konu=salmex-isi-esanjoru">Bu hücre için teklif iste</a>
+      </div>
       <div class="xpl-bar"><i id="xplBar"></i></div>
     </div>
   </div>
 </section>
-<script type="module" src="assets/js/patlatma-foto.js"></script>
+<script type="module" src="assets/js/patlatma-foto.js?v=20261224"></script>

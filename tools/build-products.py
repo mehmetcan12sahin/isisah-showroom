@@ -15,6 +15,9 @@ import re
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from pagegen import cumle, etiketler, olcu  # görünen adlar cümle düzeninde
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / 'assets/data/products.json'
 HTML_PATH = ROOT / 'urunler.html'
@@ -59,7 +62,7 @@ def js_str(s):
 
 
 def js_chip_list(chips):
-    return '[' + ','.join(js_str(c) for c in chips) + ']'
+    return '[' + ','.join(js_str(c) for c in etiketler([c.replace(' · ', ' ve ') for c in chips], 'tr').split(', ')) + ']'
 
 
 def build_list_js(name, products):
@@ -68,7 +71,7 @@ def build_list_js(name, products):
         logo = 'logo-' + p['brand']
         lines.append(
             f"  {{img:'{p['img']}',logo:'{logo}',tag:{js_str(p['tag'])},"
-            f"h:{js_str(p['h'])},en:{js_str(p['en'])},"
+            f"h:{js_str(cumle(p['h']))},en:{js_str(p['en'])},"
         )
         lines.append(f"   p:{js_str(p['p'])},chips:{js_chip_list(p['chips'])}}},")
     lines.append('];')
@@ -136,37 +139,42 @@ def build_jsonld_block(products):
 # ---------- katalog <details> uretimi ----------
 
 KATALOG_CAT_LINKS = (
-    '<p class="kn">Kategori sayfaları: '
-    '<a href="isisah-endustriyel.html">ISIŞAH ENDÜSTRİYEL</a> · '
-    '<a href="sanayi-tipi-rezistans.html">Sanayi Tipi Rezistans</a> · '
-    '<a href="endustriyel-mutfak-isiticilari.html">Endüstriyel Mutfak</a> · '
-    '<a href="beyaz-esya-isiticilari.html">Beyaz Eşya</a> · '
-    '<a href="agir-sanayi-isiticilari.html">Ağır Sanayi</a> · '
-    '<a href="endustriyel-isitma-klima-santrali.html">Endüstriyel Isıtma &amp; HVAC</a> · '
-    '<a href="demiryolu-isiticilari.html">Demiryolu</a> · '
-    '<a href="savunma-sanayi-isitma-sistemleri.html">Savunma Sanayi</a> · '
-    '<a href="boya-kurutma-firini.html">Boya Kurutma Fırını</a> · '
-    '<a href="salmex-isi-esanjoru.html">SALMEX Isı Eşanjörü</a> · '
-    '<a href="paslanmaz-celik-boru-ureticisi.html">Paslanmaz Çelik Boru</a></p>'
+    ('isisah-endustriyel.html', 'ISIŞAH Endüstriyel'),
+    ('sanayi-tipi-rezistans.html', 'Sanayi tipi rezistans'),
+    ('endustriyel-mutfak-isiticilari.html', 'Endüstriyel mutfak'),
+    ('beyaz-esya-isiticilari.html', 'Beyaz eşya'),
+    ('agir-sanayi-isiticilari.html', 'Ağır sanayi'),
+    ('endustriyel-isitma-klima-santrali.html', 'Endüstriyel ısıtma ve HVAC'),
+    ('demiryolu-isiticilari.html', 'Demiryolu'),
+    ('savunma-sanayi-isitma-sistemleri.html', 'Savunma sanayi'),
+    ('boya-kurutma-firini.html', 'Boya kurutma fırını'),
+    ('salmex-isi-esanjoru.html', 'SALMEX ısı eşanjörü'),
+    ('paslanmaz-celik-boru-ureticisi.html', 'Paslanmaz çelik boru'),
 )
 
+KATALOG_BRAND_NAME = {'isisah': 'ISIŞAH Endüstriyel', 'salmex': 'SALMEX', 'borsah': 'BORŞAH Boru'}
+
 KATALOG_FOOTER = (
-    '<p class="kn">Tüm ürünler için teklif: <a href="teklif.html">teklif formu</a> · '
-    '<a href="mailto:info@isisah.com.tr">info@isisah.com.tr</a> · '
-    '<a href="tel:+902242610527">+90 224 261 05 27</a> · '
-    '<a href="fabrika.html">SALMEX fabrika turu →</a></p>'
+    '<p class="kn"><a href="teklif.html">Teklif formu</a> '
+    '<a href="mailto:info@isisah.com.tr">info@isisah.com.tr</a> '
+    '<a href="tel:+902242610527">+90 224 261 05 27</a> '
+    '<a href="fabrika.html">SALMEX fabrika turu</a></p>'
 )
+
+
+def build_katalog_row(p):
+    ad = cumle(p['h'])
+    w, h = olcu(f"assets/img/u-{p['img']}.webp")
+    return (f'<li><img loading="lazy" src="assets/img/u-{p["img"]}.webp" alt="{ad.replace("&", "&amp;")}" '
+            f'width="{w}" height="{h}"><div><b>{ad}</b><span>{p["p"]}</span></div></li>')
 
 
 def build_katalog_block(products):
     total = len(products)
     brands_present = []
-    seen = set()
     for p in products:
-        if p['brand'] not in seen:
-            seen.add(p['brand'])
+        if p['brand'] not in brands_present:
             brands_present.append(p['brand'])
-    brand_count = len(brands_present)
 
     lines = []
     lines.append(
@@ -174,15 +182,12 @@ def build_katalog_block(products):
         'ile üretilir (tek kaynak, bkz. .claude/skills/isisah-urun-ekle/SKILL.md). '
         'Elle değiştirmeyin. -->'
     )
-    lines.append(f'<summary>Tüm ürünler · {brand_count} marka, {total} ürün (metin listesi)</summary>')
-    lines.append('<h2>Tüm ürünler</h2>')
-    lines.append(KATALOG_CAT_LINKS)
+    lines.append(f'<summary>Tüm ürünler: {len(brands_present)} marka, {total} ürün</summary>')
+    lines.append('<h2 class="sr-only">Tüm ürünler</h2>')
+    lines.append('<ul class="kl">' + ''.join(f'<li><a href="{u}">{t}</a></li>' for u, t in KATALOG_CAT_LINKS) + '</ul>')
     for brand in brands_present:
-        brand_products = [p for p in products if p['brand'] == brand]
-        h3name = BRAND_DISPLAY_NAME[brand]
-        lines.append(f'<h3>{h3name}</h3><ul>')
-        for p in brand_products:
-            lines.append(f"<li><b>{p['h']}</b> · {p['p']}</li>")
+        lines.append(f'<h3>{KATALOG_BRAND_NAME[brand]}</h3><ul class="ku">')
+        lines.extend(build_katalog_row(p) for p in products if p['brand'] == brand)
         lines.append('</ul>')
     lines.append(KATALOG_FOOTER)
     return '\n'.join('  ' + l for l in lines)
