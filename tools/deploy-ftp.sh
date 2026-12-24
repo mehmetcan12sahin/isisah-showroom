@@ -115,6 +115,15 @@ if bad:
     sys.exit(1)
 PY
 
+# /showroom/ altında Eylül 2026'dan kalan ham kopyalar eski tasarımı gösteriyordu (isisah.com.tr/showroom/ dahil).
+# Silmek yerine her birinin yerine yeni sayfaya yönlendiren küçük bir sayfa konur: eski bağlantılar çalışmaya devam eder.
+YONLENEN="index hakkimizda vizyon-misyon isisah-endustriyel sanayi-tipi-rezistans agir-sanayi-isiticilari beyaz-esya-isiticilari boya-kurutma-firini demiryolu-isiticilari endustriyel-isitma-klima-santrali endustriyel-mutfak-isiticilari paslanmaz-celik-boru-ureticisi salmex-isi-esanjoru savunma-sanayi-isitma-sistemleri"
+for y in $YONLENEN; do
+  [ -f "$y.html" ] || { echo "!! yönlendirme hedefi yok: $y.html"; exit 1; }
+  hedef="/$y.html"; [ "$y" = index ] && hedef="/"
+  printf '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ISIŞAH GROUP</title><link rel="canonical" href="https://isisah.com.tr%s"><script>location.replace("%s"+location.search+location.hash)</script><meta http-equiv="refresh" content="0; url=%s"></head><body><p><a href="%s">Bu sayfa taşındı, yeni adresine git</a></p></body></html>\n' "$hedef" "$hedef" "$hedef" "$hedef" > "/tmp/yon_$y.html"
+done
+
 if [ "${DRY_RUN:-0}" = "1" ]; then
   OUT="${DRY_RUN_OUT:-/tmp/isisah-deploy-dry-run}"
   rm -rf "$OUT"
@@ -128,6 +137,8 @@ if [ "${DRY_RUN:-0}" = "1" ]; then
   for f in $(cat /tmp/root_pages.txt); do
     [ -f "/tmp/root_$f" ] && cp "/tmp/root_$f" "$OUT/root/$f"
   done
+  for y in $YONLENEN; do mv "/tmp/yon_$y.html" "$OUT/showroom/$y.html"; done
+  cp 404.html "$OUT/showroom/404.html"
   for extra in sitemap.xml robots.txt llms.txt favicon.ico 404.html; do
     [ -f "$extra" ] && cp "$extra" "$OUT/root/$extra"
   done
@@ -144,6 +155,8 @@ curl -s -m 20 "${CURL_FTP[@]}" -l "ftp://$FTP_HOST/httpdocs/" > /dev/null || { e
 echo "$LIST" | grep -v '\.html$' | xargs -P 4 -I{} curl -sS "${CURL_FTP[@]}" --ftp-create-dirs -T "{}" "ftp://$FTP_HOST/httpdocs/showroom/{}"
 # showroom sayfaları (yukarıda /tmp/sr_* olarak zaten hazırlandı; göreli kök-sayfa linkleri köke çevrilmiş durumda)
 for f in urunler.html fabrika.html; do curl -sS "${CURL_FTP[@]}" -T /tmp/sr_$f "ftp://$FTP_HOST/httpdocs/showroom/$f" && rm /tmp/sr_$f; done
+for y in $YONLENEN; do curl -sS "${CURL_FTP[@]}" -T "/tmp/yon_$y.html" "ftp://$FTP_HOST/httpdocs/showroom/$y.html" && rm "/tmp/yon_$y.html"; done
+curl -sS "${CURL_FTP[@]}" -T 404.html "ftp://$FTP_HOST/httpdocs/showroom/404.html"
 echo "deploy tamam: https://isisah.com.tr/showroom/"
 
 # kök sayfalar (yukarıda /tmp/root_* olarak zaten hazırlandı; assets/href/srcset/poster /showroom/'a çevrilmiş durumda)

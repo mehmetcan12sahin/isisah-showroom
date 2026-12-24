@@ -194,3 +194,5 @@ El yazısı 2 sayfa (IMG_9890/9891.HEIC, Downloads) → 17 madde uygulandı: her
 - **Showroom sonu:** üretim fotoğrafı yerine dört logolu duvar ve "İletişime geçin" kartı.
 - **Yayın betiği (`tools/deploy-ftp.sh`):** CSS'teki `url(assets/…)` dosyalarını da yüklüyor, kök sayfalarda yolu `/showroom/assets/` yapıyor. Betikte (JS) kullanılan görselin yolu tam yazılmalı (`'assets/img/x.svg'`), parça parça birleştirilirse yükleme listesine girmez. macOS bash 3.2, `$( … <<'PY'` içinde eşi olmayan parantez ve tırnağı kaldırmıyor.
 - **Önbellek sürümü:** sunucu önbellek süresi bildirmiyor. `inter.css` ya da `patlatma-foto.js` değişince sayfalardaki `?v=20261224` değerini de artır (şablon: `index.html` ve `tools/partials/salmex-patlatma.html`).
+- **/showroom/ altındaki eski kopyalar:** `isisah.com.tr/showroom/` ve 13 sayfanın Eylül 2026'dan kalan ham kopyası eski tasarımı gösteriyordu. `tools/deploy-ftp.sh` artık (`YONLENEN` listesi) her birinin yerine kökteki yeni sayfaya yönlendiren küçük bir sayfa koyuyor.
+- **Duman testi** yeni bölüm adlarına göre yazıldı; bağlantı koparsa iki kez yeniden dener. Playwright'ın tarayıcısı inmemişse bilgisayardaki Chrome'u kullanır.

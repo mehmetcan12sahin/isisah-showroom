@@ -12,7 +12,8 @@ const SR = process.argv[3] ?? '/showroom';
 const results = [];
 let fail = 0;
 
-const browser = await chromium.launch();
+// Playwright'ın kendi tarayıcısı inmemişse bilgisayardaki Chrome'u kullan
+const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
 
 async function check(path, name, probe) {
@@ -36,14 +37,16 @@ async function check(path, name, probe) {
 }
 
 await check('/', 'ana sayfa', async p => {
-  const wc = await p.locator('.wcard').count();
-  const tour = await p.locator('.tourbox').count();
-  const cta = await p.locator('.hero a[href^="teklif.html"]').count();
+  // "Çelik ve ısı" görünümünün bölümleri (24 Ara 2026); bölüm adı değişirse burayı da güncelle
+  const bolum = ['acilis', 'markalar', 'urunler', 'salmex-hat', 'showroom', 'kurumsal', 'dunya', 'haberler', 'iletisim'];
+  const eksik = await p.evaluate(b => b.filter(id => !document.getElementById(id)), bolum);
+  const cta = await p.locator('#acilis a[href^="teklif.html"]').count();
   const navq = await p.locator('#links a[href^="teklif.html"]').count();
+  const tur = await p.locator('main a[href*="fabrika.html"]').count();
   const main = await p.locator('main#main').count();
-  return (wc >= 4 && tour === 1 && cta >= 1 && navq >= 1 && main === 1)
-    ? `wcard=${wc} tourbox=${tour} hero-teklif=${cta} nav-teklif=${navq}`
-    : `FAIL beklenen bölümler eksik (wcard=${wc} tourbox=${tour} hero-teklif=${cta} nav-teklif=${navq} main=${main})`;
+  return (!eksik.length && cta >= 1 && navq >= 1 && tur >= 1 && main === 1)
+    ? `bölüm=${bolum.length} açılış-teklif=${cta} menü-teklif=${navq} fabrika-turu=${tur}`
+    : `FAIL beklenen bölümler eksik (eksik=${eksik.join(',') || 'yok'} açılış-teklif=${cta} menü-teklif=${navq} fabrika-turu=${tur} main=${main})`;
 });
 
 await check('/teklif.html?urun=kangal', 'teklif formu', async p => {
@@ -55,7 +58,9 @@ await check('/teklif.html?urun=kangal', 'teklif formu', async p => {
 
 await check(SR + '/urunler.html', 'showroom', async p => {
   // kapı tıklaması YOK (ses protokolü) — yalnız lobinin kurulduğunu doğrula
-  await p.waitForSelector('body.ready', { timeout: 30000 });
+  // gövdenin içi sabit konumlu olduğundan yüksekliği 0'dır, Playwright onu "gizli" sayar: önce sınıfı, sonra kapıyı bekle
+  await p.waitForSelector('body.ready', { state: 'attached', timeout: 30000 });
+  await p.locator('.doorcard').first().waitFor({ state: 'visible', timeout: 10000 });
   const doors = await p.locator('.doorcard').count();
   const canvasOk = await p.evaluate(() => !!document.querySelector('canvas'));
   return (doors === 3 && canvasOk) ? `kapı=3 canvas=ok` : `FAIL kapı=${doors} canvas=${canvasOk}`;
