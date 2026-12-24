@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Sanayi Tipi Rezistans, Isı Eşanjörü, Paslanmaz Boru | ISIŞAH</title>
 <meta name="description" content="1982'den beri Bursa DOSAB'da sanayi tipi rezistans, endüstriyel fırın, kanal tipi ısıtıcı, kombi eşanjörü ve paslanmaz çelik boru üretimi. ISO 9001:2015." />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#FFFFFF" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ISIŞAH GROUP" />
 <meta property="og:title" content="Sanayi Tipi Rezistans, Isı Eşanjörü, Paslanmaz Boru | ISIŞAH" />
@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://isisah.com.tr/" />
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
 <meta property="og:locale" content="tr_TR" />
-<meta property="og:image:alt" content="ISIŞAH GROUP merkez binası, Bursa DOSAB · ISIŞAH ENDÜSTRİYEL, BORŞAH BORU, SALMEX" />
+<meta property="og:image:alt" content="ISIŞAH GROUP, sanayi tipi rezistans, ısı eşanjörü ve paslanmaz çelik boru üreticisi" />
 <meta name="twitter:title" content="Sanayi Tipi Rezistans, Isı Eşanjörü, Paslanmaz Boru | ISIŞAH" />
 <meta name="twitter:description" content="1982'den beri Bursa DOSAB'da sanayi tipi rezistans, endüstriyel fırın, kanal tipi ısıtıcı, kombi eşanjörü ve paslanmaz çelik boru üretimi. ISO 9001:2015." />
 <meta name="twitter:image" content="https://isisah.com.tr/showroom/assets/img/og-cover.jpg" />
@@ -40,842 +40,576 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
 <link rel="manifest" href="assets/site.webmanifest" />
-<link rel="preload" as="image" href="assets/img/bina-gece-3marka.webp" />
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="preload" as="image" href="assets/img/duvar-soguk.webp" media="(min-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/duvar-soguk-m.webp" media="(max-width: 699px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/celik-baslik.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/celik-metin.woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/inter.css?v=20261224">
 <style>
-  :root{
-    color-scheme:dark;
-    --bg:#000; --bg2:#050508; --panel:#0a0a10; --panel2:#0e0e16;
-    --ink:#fff; --muted:#8f93a3; --line:#1b1c26; --steel:#c3c7d4;
-    --vio1:#6b5bff;--vio2:#7a2bff;--vio3:#8b3bff; --vio-text:#9d94ff;
-    --emb1:#ff8a2b;--emb2:#ff5c2b;--emb3:#ffd08a;
-    --ele1:#00d0ff;--ele2:#2f8bff;--ele3:#1f4cff;
-    --mnt1:#35ffa8;--mnt2:#00ffa8;--mnt3:#4ec8ff;
-    --mag1:#c04cff;--mag2:#ff2f7a;
-    --grad:linear-gradient(100deg,var(--vio1),var(--vio3));
-    --magrad:linear-gradient(100deg,var(--mag1),var(--mag2));
-    --disp:'Inter',sans-serif; --body:'Inter',sans-serif; --tech:'Inter',sans-serif;
-    --maxw:1240px;
-    --ease-out:cubic-bezier(0.23,1,0.32,1);      /* strong ease-out (Emil) */
-    --ease-in-out:cubic-bezier(0.45,0,0.55,1);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;max-width:100vw}
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-  ::selection{background:var(--mag2);color:#fff}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .skip-link{position:absolute;left:14px;top:-60px;z-index:100;background:#0b0b12;color:#fff;padding:12px 18px;border-radius:8px;
-    border:1px solid var(--line);font-family:var(--tech);font-weight:600;font-size:.85rem;letter-spacing:.04em;
-    transition:top 160ms var(--ease-out)}
-  .skip-link:focus-visible{top:14px}
-  :focus-visible{outline:2px solid var(--vio-text);outline-offset:3px;border-radius:4px}
-  nav.links a:focus-visible,footer a:focus-visible{outline-offset:2px}
+:root{
+  --bg:#fff;--bg2:#E9ECEF;--desen:420px 370px;--ink:#1F1F23;--muted:#59616A;--steel:#59616A;--acc:#C1163F;--acc2:#9C1132;
+  --line:#CFD4D9;--dark:#1F1F23;--amber:#F09E06;--on-dark-m:#B9BEC4;
+  --disp:"Celik Baslik","Celik Baslik Yedek","Helvetica Neue",Arial,sans-serif;
+  --body:"Celik Metin","Celik Metin Yedek","Helvetica Neue",Arial,sans-serif;
+  --ease-out:cubic-bezier(.2,.8,.2,1);--pad:clamp(20px,4vw,56px);--ust:76px;
+  /* çelik boru: üstten ışık alan silindir. ısı: aynı borunun kızmış hâli */
+  --boru:linear-gradient(180deg,#fff,#c9cfd5 30%,#8f979f 78%,#c4cad0);
+  --isi:linear-gradient(90deg,#C1163F,#E4501F 62%,#F09E06);
+}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,figure,dl,dd,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:760px){:root{--desen:294px 259px}}
+body{background:var(--bg) url(assets/img/desen-isisah.svg) 0 0/var(--desen);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video,canvas,iframe{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:640;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,62px);line-height:1.05}
+h3{font-size:clamp(22px,1.75vw,27px);line-height:1.18}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1472px;margin-inline:auto;padding-inline:var(--pad)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link{position:absolute;left:var(--pad);top:-80px;z-index:60;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px}
+.skip-link:focus{top:12px}
 
-  /* blueprint / atmosphere */
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:64px 64px;opacity:.11;mask-image:radial-gradient(circle at 50% 0,#000,transparent 75%)}
-  @keyframes glowDrift{0%,100%{opacity:.24;filter:blur(90px) hue-rotate(0deg)}50%{opacity:.34;filter:blur(100px) hue-rotate(14deg)}}
-  .glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.26;pointer-events:none;z-index:0;animation:glowDrift 5.5s var(--ease-in-out) infinite}
-  .glow.a{width:520px;height:520px;background:var(--vio2);top:-160px;right:-120px}
-  .glow.b{width:460px;height:460px;background:var(--vio1);top:40%;left:-160px;opacity:.14;animation-delay:2.7s}
-  .wm{position:fixed;top:86px;right:26px;z-index:49;pointer-events:none;user-select:none;
-    font-family:var(--disp);font-weight:700;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.58)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:4px;background:var(--acc);color:#fff;font:600 17px/1.1 var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
+.btn:hover{background:var(--acc2)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+/* metin bağlantısı: altındaki çelik çizgi üstüne gelince ısınır */
+.gor{display:inline-block;font-weight:600;text-decoration:none;padding:8px 0 9px;background:linear-gradient(90deg,#C1163F,#F09E06) 0 100%/0 3px no-repeat,linear-gradient(#9AA2AA,#9AA2AA) 0 100%/100% 3px no-repeat;transition:background-size .45s var(--ease-out)}
+.gor:hover,.gor:focus-visible{background-size:100% 3px,100% 3px}
 
-  h1,h2,h3,.disp{font-family:var(--disp);font-weight:700;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}
-  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 22px color-mix(in srgb,var(--vio2) 45%,transparent))}
-  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s !important;animation-iteration-count:1 !important}html{scroll-behavior:auto}}
-  section[id]{scroll-margin-top:90px}
-#demiryolu{scroll-margin-top:90px}
+header{position:sticky;top:0;z-index:40;background:#fff}
+header::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);opacity:0;transition:opacity .25s}
+header.small::after{opacity:1}
+.nav{display:flex;align-items:center;height:var(--ust)}
+.brand{display:block;flex:none}
+.brand img{width:auto;height:52px}
+.links{display:flex;align-items:center;gap:clamp(20px,2.3vw,38px);margin-left:auto}
+.links>a:not(.btn),.dd-btn{position:relative;display:inline-flex;align-items:center;padding:14px 0;border:0;background:none;font:500 16.5px/1.2 var(--body);text-decoration:none;cursor:pointer}
+.links>a:not(.btn)::after,.dd-btn::after{content:"";position:absolute;inset:auto 0 6px;height:3px;background:var(--isi);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease-out)}
+.links>a:not(.btn):hover::after,.links>a[aria-current]::after,.dd-btn:hover::after,.navdd.open .dd-btn::after{transform:scaleX(1)}
+.links .btn{min-height:46px;padding:0 22px;font-size:16.5px}
+.care{flex:none;width:8px;height:8px;margin:-4px 2px 0 9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);font-size:0;transition:transform .25s}
+.navdd{position:relative}
+.navdd.open .care{transform:translateY(4px) rotate(225deg)}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:-22px;min-width:270px;padding:10px 0;background:#fff;box-shadow:0 0 0 1px var(--line),0 22px 44px -18px rgba(31,31,35,.4);visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .25s var(--ease-out),visibility .18s}
+.navdd.open .dd-menu{visibility:visible;opacity:1;transform:none;transition:opacity .18s,transform .25s var(--ease-out),visibility 0s}
+.dd-menu a{display:block;padding:12px 22px;font-weight:500;font-size:16.5px;line-height:1.3;text-decoration:none}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:var(--bg2)}
+.menu-btn{display:none}
+@media (max-width:1020px){
+  :root{--ust:66px}
+  .brand img{height:44px}
+  .menu-btn{display:block;margin-left:auto;min-height:48px;padding:0 0 0 20px;border:0;background:none;font:600 18px/1 var(--body);cursor:pointer}
+  .menu-btn .kapa,.menu-btn[aria-expanded=true] .ac{display:none}
+  .menu-btn[aria-expanded=true] .kapa{display:inline}
+  .links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;height:calc(100dvh - var(--ust));overflow:auto;overscroll-behavior:contain;padding:8px var(--pad) 120px;background:#fff}
+  header.open .links{display:flex}
+  .links>a:not(.btn),.dd-btn{width:100%;justify-content:space-between;padding:18px 0;font:640 25px/1.2 var(--disp);letter-spacing:-.01em;text-align:left;border-bottom:1px solid var(--line)}
+  .links>a:not(.btn)::after,.dd-btn::after{inset:auto 0 -1px}
+  .care{width:11px;height:11px;margin-right:6px}
+  .dd-menu{position:static;display:none;min-width:0;padding:6px 0 14px;box-shadow:none;visibility:visible;opacity:1;transform:none}
+  .navdd.open .dd-menu{display:block}
+  .dd-menu a{padding:12px 0;font-size:18px}
+  .links .btn{margin-top:28px;min-height:56px;font-size:18px}
+}
 
-  /* header */
-  header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);
-    background:linear-gradient(#000000dd,#000000aa);border-bottom:1px solid var(--line);transition:background 200ms var(--ease-out)}
-  header.small{background:#000000f2}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand img{height:38px;width:auto;filter:drop-shadow(0 2px 10px #000c)}
-  nav.links{display:flex;gap:30px;align-items:center}
-  nav.links a{font-size:.83rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--steel);position:relative;padding:4px 0}
-  nav.links a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:var(--grad);box-shadow:0 0 8px var(--vio2);transform:scaleX(0);transform-origin:left;transition:transform 200ms var(--ease-out)}
-  nav.links a:hover{color:#fff}
-  nav.links a:hover::after{transform:scaleX(1)}
-  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--tech);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
-    padding:12px 22px;border-radius:10px;background:linear-gradient(165deg,rgba(24,16,28,.92),rgba(8,4,10,.95));color:#fff;cursor:pointer;
-    border:1px solid color-mix(in srgb,var(--mag1) 40%,transparent);
-    transition:transform 160ms var(--ease-out),box-shadow 300ms var(--ease-in-out),border-color 160ms var(--ease-out),color 160ms var(--ease-out);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 26px -8px var(--mag1),0 6px 20px rgba(0,0,0,.5)}
-  @media(hover:hover) and (pointer:fine){
-    .btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 46px -8px var(--mag2),0 10px 28px rgba(0,0,0,.6)}
-    .btn.ghost:hover{border-color:var(--vio1);color:#fff}
-  }
-  .btn:active{transform:scale(0.97)}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--steel);box-shadow:none}
-  .btn.sc{text-transform:none;letter-spacing:.02em}
-  .menu-btn{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;background:none;border:1px solid var(--line);color:#fff;padding:11px 14px;border-radius:6px;font-size:1.1rem}
-  @media(max-width:1320px){nav.links{gap:20px}nav.links a{font-size:.78rem;letter-spacing:.04em}}
-  @media(max-width:1120px){
-    nav.links{display:none}.menu-btn{display:flex}
-    header.open nav.links{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:#0E1013f8;padding:20px 28px;border-bottom:1px solid var(--line);gap:16px;max-height:calc(100vh - 74px);overflow-y:auto}
-    header.open nav.links a{font-size:.9rem}
-  }
+footer{background:var(--dark);color:#fff;padding:clamp(56px,6vw,96px) 0 44px;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:1.25fr .95fr .95fr 1.85fr;gap:48px clamp(28px,4vw,64px)}
+footer .brand img{height:74px}
+footer .fadr{margin-top:22px;color:var(--on-dark-m);line-height:1.6}
+footer .fh{margin-bottom:10px;font-weight:600}
+footer nav a,footer .fcol a:not(.brand){display:block;padding:5px 0;color:var(--on-dark-m);text-decoration:none;line-height:1.45;break-inside:avoid}
+footer a:hover{color:#fff!important;text-decoration:underline!important;text-underline-offset:4px}
+footer .fnav2{columns:2;column-gap:32px}
+footer .fnav2 .fh{column-span:all}
+footer .cp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 28px;padding-top:26px;border-top:1px solid #45454D;color:var(--on-dark-m);font-size:15px}
+footer .cp b{color:#fff;font-weight:600}
+@media (max-width:1020px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){footer .wrap{gap:36px 20px}footer .wrap>:first-child,footer .fnav2{grid-column:1/-1}footer{padding-bottom:120px}footer nav a,footer .fcol a:not(.brand){overflow-wrap:anywhere}.btn{max-width:100%;padding-block:12px;white-space:normal;text-align:center;text-wrap:balance}}
 
-  /* nav dropdowns — disclosure pattern (Sektörler / Kurumsal) */
-  .navdd{position:relative}
-  .navdd .dd-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:14px 0;
-    background:none;border:0;cursor:pointer;font:inherit;color:var(--steel);
-    font-size:.83rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-  .navdd .dd-btn:hover{color:#fff}
-  .navdd .care{font-size:.62em;transition:transform 160ms var(--ease-out)}
-  .navdd.open .care{transform:rotate(180deg)}
-  nav.links .navdd .dd-menu{display:none;flex-direction:column;gap:2px;position:absolute;top:100%;left:50%;
-    transform:translateX(-50%);min-width:236px;margin-top:6px;padding:10px;
-    background:#0b0b12f5;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 44px -12px #000c;
-    backdrop-filter:blur(12px);z-index:60}
-  nav.links .navdd.open .dd-menu{display:flex}
-  nav.links .navdd .dd-menu a{padding:10px 12px;min-height:44px;display:flex;align-items:center;border-radius:8px;
-    font-size:.85rem;font-weight:500;letter-spacing:normal;text-transform:none;color:var(--steel);white-space:nowrap}
-  nav.links .navdd .dd-menu a::after{display:none}
-  @media(hover:hover){nav.links .navdd .dd-menu a:hover{background:color-mix(in srgb,var(--vio2) 16%,transparent);color:#fff}}
-  @media(max-width:1120px){
-    .navdd .dd-btn{width:100%;justify-content:space-between}
-    nav.links .navdd .dd-menu{display:none;position:static;transform:none;min-width:0;margin:2px 0 4px 10px;padding:2px 0 2px 14px;
-      background:none;border:0;border-left:2px solid var(--line);box-shadow:none;backdrop-filter:none}
-    nav.links .navdd.open .dd-menu{display:flex}
-  }
+@media (max-width:620px),(pointer:coarse){footer nav a,footer .fcol a:not(.brand){padding:11px 0}}
 
-  section{position:relative;z-index:1}
-  .pad{padding:110px 0}
-  .sec-head{max-width:720px;margin:0 auto 56px;text-align:center}
-  .sec-head h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin:0}
-  .sec-head p{color:var(--muted);margin-top:16px;font-size:1.05rem}
+.stickybar{position:fixed;inset:auto 0 0;z-index:35;display:none;grid-template-columns:1fr 1.5fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .35s var(--ease-out)}
+.stickybar a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:4px;font-weight:600;text-decoration:none}
+.stickybar .call{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.stickybar .quote{background:var(--acc);color:#fff}
+@media (max-width:760px){.stickybar{display:grid}.sb-show .stickybar{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+<style>
+section{padding-block:clamp(76px,9vw,148px)}
+#acilis{padding:0}
+.duvar{position:relative;height:clamp(380px,41vw,66svh);overflow:hidden;background:#fff}
+.duvar img,.duvar canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.duvar img{object-fit:cover}
+.duvar canvas{opacity:0;transition:opacity .45s}
+.duvar.canli canvas{opacity:1}
+.giris{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;align-items:start;padding-block:clamp(26px,2.8vw,44px) clamp(48px,6vw,96px)}
+.giris h1{grid-column:1/8;font-size:clamp(28px,2.9vw,46px);line-height:1.1}
+.giris .yan{grid-column:8/-1;padding-left:clamp(0px,2vw,32px)}
+.giris .lead{font-size:clamp(18px,1.35vw,20px);line-height:1.55;color:var(--muted);max-width:46ch}
+.eylem{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 
-  /* duyuru bandı (Apple ribbon deseni) */
-  .ribbon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
-    margin-top:74px;padding:12px 20px;text-align:center;
-    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--vio2) 14%,transparent) 30%,color-mix(in srgb,var(--vio2) 14%,transparent) 70%,transparent);
-    border-bottom:1px solid color-mix(in srgb,var(--vio2) 25%,transparent);
-    transition:background 200ms var(--ease-out)}
-  .ribbon .rb-t{font-family:var(--disp);font-weight:700;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase}
-  .ribbon .rb-s{color:var(--muted);font-size:.85rem}
-  .ribbon .rb-cta{font-family:var(--tech);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vio-text);
-    text-shadow:0 0 10px color-mix(in srgb,var(--vio1) 55%,transparent)}
-  @media(hover:hover){.ribbon:hover .rb-cta{color:#fff}}
-  @media(max-width:640px){.ribbon .rb-s{display:none}}
+#markalar{padding-block:clamp(36px,4vw,64px) 0}
+.bas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 32px;align-items:end}
+.bas h2{grid-column:1/9;max-width:17ch}
+.bas p{grid-column:9/-1;color:var(--muted);max-width:42ch}
+.markalar{position:relative}
+.oluk{display:none;position:absolute;inset:0 0 0 40%;pointer-events:none}
+.sahne{position:sticky;top:var(--ust);height:calc(100vh - var(--ust));-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000)}
+.sahne canvas{width:100%;height:100%}
+.marka{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:0 32px;min-height:min(88vh,860px);max-width:1472px;margin-inline:auto;padding-inline:var(--pad)}
+.marka h3 img{height:clamp(64px,6vw,92px);width:auto}
+.marka .acik{margin-top:26px;font-size:clamp(18px,1.4vw,20.5px);line-height:1.55;max-width:43ch}
+.marka .baglar{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:26px}
+.mgor{position:relative}
+.mgor img{width:100%}
+.mgor canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.mgor.canli canvas{opacity:1}
+.mgor.canli img{opacity:0}
+.markalar.yapis .oluk{display:block}
+.markalar.yapis .marka{position:relative}
+.markalar.yapis .mgor{visibility:hidden}
 
-  /* kart içi ikincil CTA — Apple'ın "Learn more / Buy" ikilisi */
-  .card .go3d,.brandcard .go3d{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;padding:11px 0;
-    font-family:var(--tech);font-weight:600;font-size:.8rem;letter-spacing:.02em;
-    color:var(--cc,var(--bc,var(--vio1)))}
-  @media(hover:hover){.card .go3d:hover,.brandcard .go3d:hover{color:#fff}}
-  .news{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .newscard{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--panel)}
-  .newscard time{display:block;font-family:var(--tech);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--vio-text)}
-  .newscard h3{margin:10px 0 8px;font-size:1.12rem;line-height:1.3}
-  .newscard p{color:var(--muted);font-size:.93rem;margin:0}
-  .newscard .go3d{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--tech);font-weight:600;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
-  @media(hover:hover){.newscard .go3d:hover{color:#fff}}
-  @media(max-width:900px){.news{grid-template-columns:1fr}}
+#urunler{background:var(--bg2) url(assets/img/desen-isisah.svg) 0 0/var(--desen)}
+.bfilter{display:flex;flex-wrap:wrap;gap:4px 40px;margin-top:clamp(28px,3vw,44px)}
+.bfilter button{position:relative;padding:12px 0 15px;border:0;background:none;color:var(--muted);font:600 clamp(18px,1.45vw,21px)/1.2 var(--body);cursor:pointer}
+.bfilter button::before,.bfilter button::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--boru)}
+.bfilter button::after{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(60,0,10,.35)),var(--isi);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease-out)}
+.bfilter button[aria-selected=true]{color:var(--ink)}
+.bfilter button[aria-selected=true]::after,.bfilter button:hover::after{transform:scaleX(1)}
+#urSerit{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(56px,6vw,104px);margin-top:clamp(40px,5vw,84px)}
+.card{grid-column:span 4;position:relative;display:block;color:inherit;text-decoration:none}
+.card.off{display:none}
+.card .urg{display:flex;align-items:flex-end;justify-content:center;height:clamp(230px,27vw,410px);padding-inline:7%}
+.card .urg img{width:auto;max-height:var(--y,100%);max-width:100%;object-fit:contain;object-position:50% 100%}
+/* ürünler tek parça çelik borunun üstünde durur; dokunulan ürünün altı ısınır */
+.card[data-b] img[src*=boykur]{-webkit-mask:linear-gradient(90deg,#0000,#000 14%);mask:linear-gradient(90deg,#0000,#000 14%)}
+.raf{position:relative;height:12px;background:var(--boru);box-shadow:0 14px 16px -10px rgba(31,31,35,.32)}
+.raf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 38%,rgba(60,0,10,.45)),linear-gradient(90deg,rgba(193,22,63,0),#C1163F 18%,#F07A12 50%,#C1163F 82%,rgba(193,22,63,0));opacity:0;transition:opacity .55s}
+.card:hover .raf::after,.card:focus-within .raf::after{opacity:1}
+.card h3{margin-top:24px;padding-right:28px}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.card p{margin-top:8px;padding-right:28px;color:var(--muted);font-size:16.5px;line-height:1.5;max-width:38ch}
+.g3{grid-column:span 3}.g5{grid-column:span 5}.g6{grid-column:span 6}.g7{grid-column:span 7}
 
-  /* vitrin — yatay kaydırmalı ürün şeridi (Apple carousel deseni) */
-  .vitrin{display:flex;gap:16px;overflow-x:auto;padding:10px 28px 26px;scroll-snap-type:x mandatory;
-    scrollbar-width:thin;scrollbar-color:#2a2b3a transparent}
-  .vitrin::-webkit-scrollbar{height:6px}
-  .vitrin::-webkit-scrollbar-thumb{background:#2a2b3a;border-radius:3px}
-  .vcard{flex:0 0 220px;scroll-snap-align:start;border:1px solid rgba(255,255,255,.06);border-radius:16px;
-    background:linear-gradient(165deg,rgba(14,14,22,.92),rgba(4,4,8,.96));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);padding:18px 16px 16px;text-align:center;
-    display:flex;flex-direction:column;align-items:center;gap:10px;
-    transition:transform 200ms var(--ease-out),border-color 200ms var(--ease-out),box-shadow 320ms var(--ease-in-out)}
-  .vcard img{height:130px;width:100%;object-fit:contain;filter:drop-shadow(0 10px 18px #000c)}
-  .vcard video{height:130px;width:100%;object-fit:cover;border-radius:10px}
-  .vcard .vn{font-family:var(--disp);font-weight:700;font-size:.86rem;letter-spacing:.01em;text-transform:uppercase;line-height:1.2}
-  .vcard .vb{font-family:var(--tech);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vc,var(--vio1));
-    text-shadow:0 0 9px color-mix(in srgb,var(--vc,var(--vio1)) 50%,transparent)}
-  .vcard[data-c=ember]{--vc:var(--emb1)}.vcard[data-c=electric]{--vc:var(--ele1)}.vcard[data-c=mint]{--vc:var(--mnt1)}
-  @media(hover:hover) and (pointer:fine){
-    .vcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--vc,var(--vio2)) 38%,transparent);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 44px -14px var(--vc,var(--vio2)),0 18px 40px #000a}}
+#salmex-hat{padding:0}
+.film{position:relative;height:clamp(460px,56vw,88svh);overflow:hidden;background:var(--dark);color:#fff}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,rgba(24,24,28,0),rgba(24,24,28,.86))}
+.film .wrap{position:absolute;inset:auto 0 clamp(28px,3.6vw,56px);z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px 32px;align-items:end}
+.film h2{grid-column:1/8;max-width:13ch}
+.film p{grid-column:8/12;font-size:18px;line-height:1.55}
+.film .dur{grid-column:12;justify-self:end;min-width:92px;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.film .dur:hover{background:#fff;color:var(--ink)}
+.surec{padding-block:clamp(76px,8.4vw,136px)}
+.surec h2{max-width:16ch}
+.hat{position:relative;height:14px;margin-top:clamp(36px,4vw,64px);background:var(--boru);overflow:hidden}
+.hat::before,.hat i{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 38%,rgba(60,0,10,.45)),linear-gradient(90deg,#C1163F,#D93A2B 55%,#F09E06)}
+.hat i{transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease-out)}
+.hat::before{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 38%,rgba(60,0,10,.45)),linear-gradient(90deg,rgba(193,22,63,0),#C1163F 45%,#F09E06 88%,rgba(240,158,6,0));width:34%;transform:translateX(-101%)}
+.gordu .hat::before{animation:isigec 3.2s cubic-bezier(.35,0,.3,1) .15s 1 both}
+@keyframes isigec{to{transform:translateX(396%)}}
+.adimlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+.adimlar li{padding-top:22px}
+.adimlar img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.adimlar h3{margin-top:20px}
+.adimlar p{margin-top:8px;color:var(--muted);max-width:34ch}
+.surec:has(li:nth-child(1):hover) .hat i{transform:scaleX(.25)}
+.surec:has(li:nth-child(2):hover) .hat i{transform:scaleX(.5)}
+.surec:has(li:nth-child(3):hover) .hat i{transform:scaleX(.75)}
+.surec:has(li:nth-child(4):hover) .hat i{transform:scaleX(1)}
 
-  /* dünya/hikaye kartları (Rolex "Family" deseni) */
-  .world{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .wcard{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.07);
-    aspect-ratio:4/5;background:#050508;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
-    transition:transform 220ms var(--ease-out),border-color 220ms var(--ease-out),box-shadow 320ms var(--ease-in-out)}
-  .wcard img,.wcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
-  .wcard.contain img{object-fit:contain;padding:12% 10% 28%}
-  .wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000f 8%,#0006 34%,transparent 60%)}
-  .wcard .wtx{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
-  .wcard .wk{font-family:var(--tech);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--wc,var(--vio1));
-    text-shadow:0 0 10px color-mix(in srgb,var(--wc,var(--vio1)) 55%,transparent)}
-  .wcard h3{font-size:1.5rem;margin-top:6px}
-  .wcard .wgo{display:inline-block;margin-top:8px;font-family:var(--tech);font-size:.8rem;letter-spacing:.03em;color:var(--steel)}
-  .wcard[data-c=ember]{--wc:var(--emb1)}.wcard[data-c=violet]{--wc:var(--vio-text)}.wcard[data-c=electric]{--wc:var(--ele1)}
-  @media(hover:hover) and (pointer:fine){
-    .wcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--wc,var(--vio2)) 40%,transparent);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 56px -14px var(--wc,var(--vio2)),0 24px 48px -18px #000}
-    .wcard:hover img,.wcard:hover video{transform:scale(1.045)}
-    .wcard:hover .wgo{color:#fff}}
-  @media(max-width:960px){.world{grid-template-columns:1fr}.wcard{aspect-ratio:16/10}}
+#showroom{padding:0;background:var(--acc);color:#fff}
+.salon{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+.salon .metin{align-self:center;padding:clamp(56px,7vw,112px) clamp(28px,4vw,72px) clamp(56px,7vw,112px) max(var(--pad),calc((100vw - 1472px)/2 + var(--pad)))}
+.salon p{margin-top:20px;font-size:19px;line-height:1.55;max-width:42ch}
+.salon .eylem{margin-top:32px;align-items:center;gap:14px 30px}
+.salon .btn{background:#fff;color:var(--acc)}
+.salon .btn:hover{background:var(--ink);color:#fff}
+.salon .gor{background:linear-gradient(#fff,#fff) 0 100%/0 3px no-repeat,linear-gradient(#E58CA0,#E58CA0) 0 100%/100% 3px no-repeat}
+.salon .gor:hover,.salon .gor:focus-visible{background-size:100% 3px,100% 3px}
+.salon .kare{display:block;position:relative;overflow:hidden;min-height:clamp(420px,42vw,720px)}
+.salon .kare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 60%}
+#showroom :focus-visible{outline-color:#fff}
 
-  .film{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.07);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 60px -18px var(--ele2)}
-  .film video{display:block;width:100%;height:auto}
+.kurum{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 32px;align-items:start}
+.kurum figure{grid-column:1/8;margin-left:calc(-1*max(var(--pad),(100vw - 1472px)/2 + var(--pad)))}
+.kurum figure img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.kurum .metin{grid-column:8/-1;padding-left:clamp(0px,2vw,32px)}
+.kurum .metin p{margin-top:20px}
+.kurum .metin .baglar{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:26px}
+.yillar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.yillar b{display:block;margin-top:22px;font:640 clamp(34px,3.8vw,58px)/1 var(--disp);letter-spacing:-.02em}
+.yillar p{margin-top:12px;color:var(--muted);max-width:26ch}
+.referans{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 32px;margin-top:clamp(56px,6vw,96px)}
+.referans h3{grid-column:1/4}
+.railrefs{grid-column:4/-1;font-size:clamp(18px,1.5vw,22px);line-height:1.6}
 
-  /* HERO */
-  .hero{min-height:100vh;display:flex;align-items:center;padding:104px 0 40px;overflow:hidden}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;width:100%}
-  .hero .kick{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:40px;padding:7px 16px;font-family:var(--tech);font-size:.76rem;letter-spacing:.04em;color:var(--steel);
-    background:#05050acc;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
-  .hero .kick b{color:var(--vio-text)}
-  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:22px 0 0}
-  .hero h1 .l2{display:block}
-  .hero h1.gizli{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-  .hero .hlogos{list-style:none;margin:26px 0 0;padding:0;max-width:560px;border-top:1px solid var(--line)}
-  .hero .hlogos li{border-bottom:1px solid var(--line)}
-  .hero .hlogos button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;width:100%;padding:clamp(8px,1.4vh,14px) 6px;cursor:pointer;position:relative}
-  .hero .hlogos button:focus-visible{outline:2px solid var(--vio-text);outline-offset:2px;border-radius:6px}
-  .hero .hlogos img{display:block;height:clamp(46px,7.2vh,62px);width:auto;opacity:.92;transition:opacity 180ms var(--ease-out),transform 220ms var(--ease-out)}
-  .hero .hlogos .hl-is{font-family:var(--tech);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right;transition:color 180ms var(--ease-out)}
-  .hero .hlogos .hl-ok{color:var(--muted);font-size:1.1rem;transition:transform 220ms var(--ease-out),color 180ms var(--ease-out)}
-  .hero .hlogos button::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;transition:width 280ms var(--ease-out)}
-  .hero .hlogos button[data-b=isisah]::before{background:var(--emb1)}.hero .hlogos button[data-b=borsah]::before{background:var(--mnt1)}.hero .hlogos button[data-b=salmex]::before{background:var(--ele1)}
-  @media(hover:hover){.hero .hlogos button:hover img{opacity:1;transform:translateX(4px)}
-    .hero .hlogos button:hover .hl-is{color:#fff}.hero .hlogos button:hover .hl-ok{color:#fff;transform:translateX(4px)}
-    .hero .hlogos button:hover::before{width:100%}}
-  .hero .lead{color:var(--muted);font-size:1.12rem;max-width:520px;margin:22px 0 28px}
-  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-visual{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);
-    background:#000;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 60px -18px var(--vio2)}
-  .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% center}
-  .hero-visual .tag{position:absolute;left:16px;bottom:16px;z-index:2;font-family:var(--tech);font-size:.72rem;letter-spacing:.18em;
-    text-transform:uppercase;color:#fff;background:#000c;backdrop-filter:blur(4px);padding:8px 14px;border-radius:8px}
-  .hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000,transparent 45%);z-index:1}
-  .hero .bchips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px;font-family:var(--tech)}
-  .hero .bchips span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:6px}
-  .hero .bchips button{background:none;font-family:inherit;display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.74rem;letter-spacing:.14em;border:1px solid var(--line);border-radius:40px;padding:12px 14px;color:var(--steel);cursor:pointer;transition:border-color 160ms var(--ease-out),color 160ms var(--ease-out)}
-  .hero .bchips button[data-b=isisah]:hover{border-color:var(--emb1);color:#fff}.hero .bchips button[data-b=borsah]:hover{border-color:var(--mnt1);color:#fff}.hero .bchips button[data-b=salmex]:hover{border-color:var(--ele1);color:#fff}
-  .hero .cta .tertiary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 6px;
-    font-family:var(--tech);font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
-  @media(hover:hover){.hero .cta .tertiary:hover{color:#fff}}
-  .hero .bchips a.bphone{display:inline-flex;align-items:center;min-height:44px;padding:10px 4px;margin-left:2px;
-    font-family:var(--tech);font-weight:600;font-size:.76rem;letter-spacing:.04em;color:var(--steel)}
-  @media(hover:hover){.hero .bchips a.bphone:hover{color:#fff}}
+#dunya{background:var(--bg2) url(assets/img/desen-isisah.svg) 0 0/var(--desen);position:relative}
+.sektor{position:relative}
+.sliste{margin-top:clamp(28px,3vw,48px);width:min(100%,640px)}
+.sliste a{display:block;padding:14px 0 15px;font:600 clamp(24px,2.35vw,36px)/1.15 var(--disp);letter-spacing:-.012em;text-decoration:none;background:linear-gradient(90deg,#C1163F,#F09E06) 0 100%/0 4px no-repeat,linear-gradient(180deg,#fff,#c9cfd5 30%,#8f979f 78%,#c4cad0) 0 100%/100% 4px no-repeat;transition:background-size .5s var(--ease-out),color .2s}
+.sliste a:hover,.sliste a:focus-visible{background-size:100% 4px,100% 4px;color:var(--acc)}
+.sliste img{position:absolute;right:var(--pad);bottom:0;width:min(47%,680px);height:78%;object-fit:contain;object-position:50% 100%;opacity:0;transform:translateX(26px);transition:opacity .35s,transform .6s var(--ease-out);pointer-events:none}
+.sliste a:hover img,.sliste a:focus-visible img,.sliste:not(:has(a:hover,a:focus-visible)) li:first-child img{opacity:1;transform:none}
 
-  /* stats strip */
-  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#00000030}
-  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-  .stat{padding:34px 26px;border-right:1px solid var(--line)}
-  .stat:last-child{border-right:none}
-  .stat .n{font-family:var(--disp);font-weight:700;font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:1;font-variant-numeric:tabular-nums}
-  .stat .k{color:var(--muted);font-size:.82rem;letter-spacing:.04em;margin-top:6px;font-family:var(--tech)}
+#boykur{padding-bottom:0}
+.ikili{--tas:calc(-1*max(var(--pad),(100vw - 1472px)/2 + var(--pad)));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px;align-items:end}
+.ikili>img{grid-column:1/8;margin-left:var(--tas);width:calc(100% - var(--tas))}
+.ikili .raf{grid-column:1/-1;grid-row:2;margin-inline:var(--tas)}
+.ikili .metin{grid-column:8/-1;align-self:center;padding:0 0 40px clamp(0px,2vw,32px)}
+.ikili .metin p{margin-top:18px}
+.ikili .metin h2{font-size:clamp(30px,3.3vw,50px)}
+.ray{padding-block:clamp(76px,9vw,148px)}
+.ray .ust{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 32px}
+.ray .ust h2{grid-column:1/7;font-size:clamp(30px,3.3vw,50px)}
+.ray .ust div{grid-column:7/-1}
+.ray .ust p+p{margin-top:16px}
+.uclu{display:grid;grid-template-columns:4fr 3fr 5fr;align-items:end;margin-top:clamp(40px,5vw,80px)}
+.uclu div{display:flex;justify-content:center;align-items:flex-end;padding-inline:8%}
+.uclu img{width:auto;max-height:clamp(170px,23vw,340px);object-fit:contain;object-position:50% 100%}
 
-  /* marquee — koyu cam bant, arkadan violet ışıma */
-  .marquee{overflow:hidden;border-top:1px solid color-mix(in srgb,var(--vio2) 30%,transparent);border-bottom:1px solid color-mix(in srgb,var(--vio2) 30%,transparent);
-    background:linear-gradient(180deg,rgba(14,10,24,.9),rgba(4,2,8,.95));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 44px -12px var(--vio2)}
-  .marquee .track{display:flex;gap:48px;white-space:nowrap;padding:12px 0;animation:scrollx 42s linear infinite;font-family:var(--disp);font-weight:700;letter-spacing:.04em;color:#fff;text-transform:uppercase;font-size:1.05rem}
-  .marquee .track span{opacity:.88;text-shadow:0 0 14px color-mix(in srgb,var(--vio1) 55%,transparent)}
-  @media(hover:hover){.marquee:hover .track{animation-play-state:paused}}
-  @keyframes scrollx{to{transform:translateX(-50%)}}
+#haberler{padding-top:0}
+.haber{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px}
+.haber h2{grid-column:1/5;font-size:clamp(30px,3.3vw,50px)}
+.haber ul{grid-column:5/-1}
+.haber li{display:grid;grid-template-columns:150px 1fr;gap:6px 32px;padding:22px 0 26px;border-top:4px solid;border-image:linear-gradient(180deg,#fff,#c9cfd5 30%,#8f979f 78%,#c4cad0) 1}
+.haber time{color:var(--muted)}
+.haber li p{grid-column:2;color:var(--muted)}
+.haber h3 a{text-decoration:none}
+.haber h3 a:hover{color:var(--acc)}
 
-  /* about */
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-  .about .imgcol{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-  .about .imgcol img{border-radius:5px;border:1px solid var(--line);aspect-ratio:1;object-fit:cover;width:100%;height:auto}
-  .about .imgcol img:first-child{grid-column:1/-1;aspect-ratio:16/9}
-  .about p{color:var(--muted);margin-top:18px}
-  .about .time{margin-top:28px;display:flex;flex-direction:column;gap:0}
-  .about .time .row{display:grid;grid-template-columns:74px 1fr;gap:18px;padding:14px 0;border-top:1px solid var(--line)}
-  .about .time .yr{font-family:var(--disp);font-weight:700;color:var(--vio-text);font-size:1.3rem;text-shadow:0 0 12px color-mix(in srgb,var(--vio2) 50%,transparent)}
-  .about .time .tx{color:var(--steel);font-size:.94rem}
-  .about .vm{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
-  .about .vm h3{margin:0 0 8px;font-family:var(--tech);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--vio-text)}
-  .about .vm p{margin:0;font-size:.92rem;color:var(--steel)}
-  @media(max-width:640px){.about .vm{grid-template-columns:1fr}}
+#iletisim{padding-top:0}
+.numara{display:block;width:max-content;max-width:100%;margin-top:14px;padding-block:6px;font:660 clamp(min(38px,10.4vw),8.3vw,132px)/1 var(--disp);letter-spacing:-.035em;text-decoration:none;white-space:nowrap;background:linear-gradient(90deg,#C1163F 0,#C9301F 34%,#DB4A12 48%,#1F1F23 52%) 100% 0/205% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .9s var(--ease-out)}
+.numara:hover,.numara:focus-visible{background-position:0 0}
+.adres{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 32px;margin-top:clamp(36px,4vw,64px)}
+.adres address{grid-column:1/6;font-style:normal;font-size:19px;line-height:1.6}
+.adres address p+p{margin-top:16px}
+.adres address a{text-underline-offset:5px;text-decoration-color:#9AA2AA;text-decoration-thickness:2px}
+.adres address a:hover{color:var(--acc);text-decoration-color:currentColor}
+.adres iframe{grid-column:6/-1;width:100%;height:clamp(300px,30vw,440px);border:0;filter:grayscale(1)}
 
-  /* brands */
-  .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .brandcard{border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:38px;background:linear-gradient(165deg,rgba(16,16,24,.9),rgba(4,4,8,.95));position:relative;overflow:hidden;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 44px -18px var(--bc,var(--vio2));
-    transition:transform 220ms var(--ease-out),border-color 220ms var(--ease-out),box-shadow 320ms var(--ease-in-out)}
-  .brandcard[data-b=borsah]{--bc:var(--mnt2);--bt:var(--mnt1)}
-  .brandcard[data-b=isisah]{--bc:var(--emb2);--bt:var(--emb1)}
-  .brandcard[data-b=salmex]{--bc:var(--ele1);--bt:var(--ele2)}
-  .brandcard::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--bc,var(--vio2)),transparent);
-    box-shadow:0 0 16px var(--bc,var(--vio2));transform:scaleX(0);transform-origin:left;transition:transform 320ms var(--ease-out)}
-  @media(hover:hover) and (pointer:fine){
-    .brandcard:hover{border-color:color-mix(in srgb,var(--bc,var(--vio2)) 40%,transparent);transform:translateY(-4px);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 64px -14px var(--bt,var(--vio1)),0 24px 48px -20px #000}
-    .brandcard:hover::before{transform:scaleX(1)}
-  }
-  .tourbox{display:flex;align-items:center;gap:14px;margin-top:20px;border:1px solid color-mix(in srgb,var(--ele1) 32%,transparent);
-    border-radius:14px;padding:10px 14px 10px 10px;background:#05070acc;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 30px -12px var(--ele2);
-    transition:transform 180ms var(--ease-out),border-color 180ms var(--ease-out),box-shadow 300ms var(--ease-in-out)}
-  .tourbox video{width:118px;height:66px;object-fit:cover;border-radius:9px;flex:none}
-  .tourbox .tb-t b{display:block;font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:.92rem;letter-spacing:.02em}
-  .tourbox .tb-t small{color:var(--muted);font-size:.72rem;letter-spacing:.04em}
-  @media(hover:hover) and (pointer:fine){
-    .tourbox:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ele1) 55%,transparent);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 48px -10px var(--ele1)}}
-  .tourbox:active{transform:scale(.98)}
-  .brandcard .bnum{font-family:var(--tech);color:var(--bt,var(--vio1));letter-spacing:.05em;font-size:.78rem}
-  .brandcard h3{font-size:2rem;margin:14px 0 12px}
-  .brandcard p{color:var(--muted);font-size:.98rem}
-  .brandcard ul{list-style:none;margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
-  .brandcard li{font-family:var(--tech);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border:1px solid var(--line);border-radius:40px;padding:6px 13px}
-  .brandcard.sel{border-color:color-mix(in srgb,var(--bc,var(--vio2)) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--bc,var(--vio2)) 30%,transparent),0 30px 70px -34px var(--bc,var(--vio2))}
-  .brandcard.sel::before{transform:scaleX(1)}
-  .brandcard .bactions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:10px}
-  .brandcard .bactions .go3d{margin-top:0}
-  .brandcard .bhint{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 4px;margin:0;
-    font-family:var(--tech);font-weight:600;font-size:.8rem;letter-spacing:.03em;
-    color:var(--muted);background:none;border:0;cursor:pointer}
-  .brandcard.sel .bhint{color:var(--bt,var(--vio1))}
-  @media(hover:hover){.brandcard .bhint:hover{color:var(--bt,var(--vio1))}}
-
-  /* products */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;background:linear-gradient(165deg,rgba(14,14,22,.92),rgba(4,4,8,.96));position:relative;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
-    transition:transform 220ms var(--ease-out),border-color 220ms var(--ease-out),box-shadow 320ms var(--ease-in-out)}
-  .card[data-b=borsah]{--cc:var(--mnt2)}
-  .card[data-b=isisah]{--cc:var(--emb2)}
-  .card .ph{aspect-ratio:4/3;overflow:hidden;background:#0a0a12}
-  .card .ph picture{display:block;width:100%;height:100%}
-  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 480ms var(--ease-out)}
-  .card[data-b=salmex]{--cc:var(--ele1)}
-  .card.cut .ph{position:relative;background:radial-gradient(ellipse at 50% 62%,#151a2a,#07070c 72%)}
-  .card.cut .ph img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 18px 24px #000c)}
-  .card.off,.vcard.off{display:none}
-  .bfilter{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-28px 0 34px}
-  .bfilter button{font-family:var(--tech);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);background:transparent;border:1px solid var(--line);border-radius:40px;min-height:44px;padding:12px 16px;cursor:pointer;transition:border-color 160ms var(--ease-out),background 160ms var(--ease-out),color 160ms var(--ease-out)}
-  .bfilter button[data-b=borsah]{--bc2:var(--mnt1)}.bfilter button[data-b=isisah]{--bc2:var(--emb1)}.bfilter button[data-b=salmex]{--bc2:var(--ele1)}
-  .bfilter button[aria-selected=true]{color:#fff;border-color:var(--bc2,var(--vio1));background:color-mix(in srgb,var(--bc2,var(--vio1)) 18%,transparent)}
-  @media(hover:hover){.bfilter button:hover{color:#fff;border-color:var(--bc2,var(--vio1))}}
-  @media(hover:hover) and (pointer:fine){
-    .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cc,var(--vio2)) 38%,transparent);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 48px -14px var(--cc,var(--vio2)),0 20px 50px #000a}
-    .card:hover .ph img{transform:scale(1.05)}
-  }
-  .card .body{padding:22px}
-  .card .cat{font-family:var(--tech);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cc,var(--vio1))}
-  .card h3{font-size:1.35rem;margin:8px 0 8px}
-  .card p{color:var(--muted);font-size:.9rem}
-
-  /* boykur feature */
-  .feature{border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;
-    background:linear-gradient(120deg,#120a06,#050508);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 60px -20px var(--emb2)}
-  .feature .txt{padding:56px}
-  .feature .txt h2{font-size:clamp(2rem,4vw,3.2rem);margin:0 0 16px}
-  .feature .txt p{color:var(--muted);margin-bottom:12px}
-  .feature .txt .tofas{display:inline-block;margin-top:10px;font-family:var(--tech);font-size:.8rem;letter-spacing:.04em;color:var(--emb1);border:1px solid color-mix(in srgb,var(--emb2) 40%,transparent);border-radius:40px;padding:8px 16px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 22px -8px var(--emb2)}
-  .feature .ph{position:relative;min-height:340px}
-  .feature .ph img,.feature .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .feature .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120a06,transparent 30%)}
-  .feature.salmex{background:linear-gradient(120deg,#061014,#050508);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 60px -20px var(--ele1)}
-  .feature.salmex .txt .tofas{color:var(--ele1);border-color:color-mix(in srgb,var(--ele1) 40%,transparent);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 22px -8px var(--ele2)}
-  .feature.salmex .ph::after{background:linear-gradient(90deg,#061014,transparent 30%)}
-
-  /* railway */
-  .rail-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;margin-bottom:56px}
-  .rail-hero img{width:100%;max-width:440px;margin:0 auto;display:block;filter:drop-shadow(0 26px 30px #000a)}
-  @media(max-width:960px){.rail-hero img{max-width:340px}}
-  .rail-hero p{color:var(--muted);margin-top:16px}
-  .railgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:64px}
-  .railcard{border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px 22px;background:linear-gradient(165deg,rgba(12,14,22,.92),rgba(3,4,8,.96));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 34px -16px var(--vio2)}
-  .railcard h3{font-size:1.15rem;margin-bottom:6px}
-  .railcard p{color:var(--muted);font-size:.86rem}
-  .railtime{border-top:1px solid var(--line)}
-  .railtime .row{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
-  .railtime .yr{font-family:var(--disp);font-weight:700;color:var(--vio-text);font-size:1.15rem;text-shadow:0 0 12px color-mix(in srgb,var(--vio1) 50%,transparent)}
-  .railtime .tx{color:var(--steel);font-size:.93rem}
-  .railtime .tx b{color:var(--ink)}
-  .railcols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
-  .railbox{border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:26px 28px;background:linear-gradient(165deg,rgba(12,14,22,.92),rgba(3,4,8,.96));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 34px -16px var(--vio2)}
-  .railbox h3{font-size:1.3rem;margin-bottom:14px}
-  .railbox ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-  .railbox li{display:flex;gap:10px;color:var(--muted);font-size:.9rem}
-  .railbox li::before{content:"";flex:none;width:7px;height:7px;margin-top:7px;border-radius:2px;background:linear-gradient(100deg,var(--vio1),var(--vio2));box-shadow:0 0 8px var(--vio2)}
-  .railrefs{margin-top:34px;color:var(--muted);font-family:var(--tech);font-size:.8rem;letter-spacing:.02em;line-height:2}
-  .railrefs b{color:var(--steel)}
-  @media(max-width:960px){.rail-hero{grid-template-columns:1fr}.railgrid{grid-template-columns:1fr 1fr}.railcols{grid-template-columns:1fr}}
-  @media(max-width:560px){.railgrid{grid-template-columns:1fr}.railtime .row{grid-template-columns:84px 1fr}}
-
-  /* contact */
-  .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
-  .contact>*{min-width:0}
-  .cbox{border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:40px;background:linear-gradient(165deg,rgba(20,12,22,.92),rgba(6,3,8,.96));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 0 56px -18px var(--mag1)}
-  .cbox h3{font-size:1.8rem;margin-bottom:24px}
-  .cline{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:flex-start}
-  .cline:first-of-type{border-top:none}
-  .cline .ic{width:40px;height:40px;flex:none;border-radius:10px;background:#0c0812;border:1px solid color-mix(in srgb,var(--mag1) 40%,transparent);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 18px -6px var(--mag1);display:grid;place-items:center;color:var(--mag1)}
-  .cline .ic svg{width:18px;height:18px}
-  .cline .k{font-family:var(--tech);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .cline .v{color:var(--ink);font-weight:600;font-size:1rem;overflow-wrap:anywhere}
-  .cline>div:last-child{min-width:0}
-  .cline a.v:hover{color:var(--mag2)}
-  .map{border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;min-height:440px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-  .map iframe{width:100%;height:100%;min-height:440px;border:0;filter:grayscale(.55) invert(.92) hue-rotate(190deg) contrast(.95)}
-
-  footer{border-top:1px solid var(--line);padding:48px 0;background:#00000040;position:relative;z-index:1}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-  footer .brand img{height:30px}
-  footer .fnav{display:flex;gap:24px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
-  footer .fnav a{display:inline-flex;align-items:center;min-height:44px}
-  footer .fnav a:hover{color:var(--vio1)}
-  footer .fnav2{display:flex;gap:16px;flex-wrap:wrap;font-size:.72rem;color:var(--muted);width:100%;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);opacity:.85}
-  footer .fnav2 a{display:inline-flex;align-items:center;min-height:44px}
-  footer .fnav2 a:hover{color:var(--vio1);opacity:1}
-  footer .cp{color:var(--muted);font-size:.78rem;width:100%;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
-
-  /* reveal — JS yoksa (bot, önizleme, hata) içerik daima görünür: gizleme .js arkasında */
-  .reveal{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
-  .js .reveal{opacity:0;transform:translateY(14px)}
-  .js .reveal.in{opacity:1;transform:none}
-  .reveal[data-d="1"]{transition-delay:.06s}.reveal[data-d="2"]{transition-delay:.12s}
-  .reveal[data-d="3"]{transition-delay:.18s}.reveal[data-d="4"]{transition-delay:.24s}
-  .reveal[data-d="5"]{transition-delay:.3s}.reveal[data-d="6"]{transition-delay:.36s}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee .track{animation:none}.stickybar,html.sb-show .stickybar{transition:none}}
-
-  @media(max-width:960px){
-    .wm{display:none}
-    .glow{animation:none;opacity:.13;filter:blur(80px)}
-    .hero{min-height:auto;padding:120px 0 70px}
-    .hero .wrap{grid-template-columns:1fr}
-    .hero-visual{aspect-ratio:16/9;margin-top:8px}
-    .hero-visual img{object-position:76% 30%}
-    .about{grid-template-columns:1fr}.brands{grid-template-columns:1fr}
-    .grid{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}.feature .ph{min-height:280px}
-    .contact{grid-template-columns:1fr}.stats .wrap{grid-template-columns:1fr 1fr}
-    .stat:nth-child(2n){border-right:none}.stat{border-bottom:1px solid var(--line)}
-    nav.links{display:none}.menu-btn{display:flex}
-    header.open nav.links{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:#0E1013f8;padding:20px 28px;border-bottom:1px solid var(--line);gap:16px}
-  }
-  @media(max-width:560px){.grid{grid-template-columns:1fr}.pad{padding:70px 0}.feature .txt{padding:34px}.cbox{padding:28px}
-    .hero .wrap{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(2.1rem,11vw,2.6rem)}
-    .hero .hlogos img{height:48px}.hero .hlogos button{gap:12px;padding:10px 2px}.hero .hlogos .hl-is{font-size:.64rem;letter-spacing:.08em}
-    .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:28px 14px}.stat .n{font-size:clamp(2rem,10vw,2.6rem)}
-    .hero .kick{display:inline-block;max-width:100%;font-size:.75rem;letter-spacing:.02em;padding:6px 12px;line-height:1.5;border-radius:16px}}
-
-  /* 3B Showroom köprü kartı — showroom'un canlı önizlemesi */
-  .bridge{border:1px solid color-mix(in srgb,var(--vio2) 45%,transparent);border-radius:18px;overflow:hidden;
-    display:grid;grid-template-columns:1fr 1fr;background:#000;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 60px -16px var(--vio2),0 24px 48px -24px rgba(0,0,0,.8)}
-  .bridge .shot{position:relative;min-height:300px}
-  .bridge .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-  .bridge .txt{padding:48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
-  .bridge .bk{font-family:var(--tech);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vio-text)}
-  .bridge h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:0}
-  .bridge p{color:var(--muted);font-size:.98rem}
-  @media(max-width:960px){.bridge{grid-template-columns:1fr}.bridge .txt{padding:32px}}
-
-  /* mobil sabit iletişim çubuğu — sanayi müşterisinin "hemen ara" yolu */
-  .stickybar{display:none}
-  @media(max-width:960px){
-    .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:48;display:flex;gap:1px;
-      background:var(--line);border-top:1px solid var(--line);
-      padding-bottom:env(safe-area-inset-bottom,0px)}
-    .stickybar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
-      font-family:var(--tech);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
-      background:#050508f5;color:#fff;backdrop-filter:blur(10px)}
-    .stickybar a.call{color:var(--mnt1)}
-    .stickybar a.quote{color:var(--mag1)}
-    /* hero'daki CTA/marka çipleri ekrandayken çubuk gizli — üst üste binip dokunuşu çalmasın; geçilince gelir */
-    .stickybar{transition:transform .25s var(--ease-out),visibility 0s linear .25s}
-    html.js:not(.sb-show) .stickybar{transform:translateY(110%);visibility:hidden}
-    html.sb-show .stickybar{transition:transform .25s var(--ease-out),visibility 0s}
-    body{padding-bottom:calc(53px + env(safe-area-inset-bottom,0px))}
-    footer{padding-bottom:70px}
-  }
+@media (max-width:959px){
+  .marka{grid-template-columns:1fr;min-height:0;padding-block:0 60px;gap:0}
+  .marka .mgor{order:-1;margin-inline:calc(var(--pad)*-1);height:min(78vw,440px);-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
+  .mgor img{height:100%;object-fit:cover}
+}
+@media (max-width:820px){
+  section{padding-block:72px}
+  .duvar{height:clamp(330px,112vw,56svh)}
+  .giris{display:block}
+  .giris .yan{padding:0;margin-top:18px}
+  .bas{display:block}.bas p{margin-top:18px}
+  #markalar{padding-top:24px}
+  .markalar{margin-top:12px}
+  .bfilter{gap:2px 26px}
+  #urSerit{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+  .card,.g3,.g5,.g6,.g7{grid-column:span 1}
+  .card.ilk{grid-column:1/-1}
+  .card .urg{height:42vw;padding-inline:9%}
+  .card.ilk .urg{height:66vw}
+  .card h3{margin-top:18px;padding-right:14px;font-size:20px}
+  .card.ilk h3{font-size:25px}
+  .card p{padding-right:14px;font-size:16px}
+  .film{height:auto}
+  .film video{position:relative;height:auto;aspect-ratio:4/3.6}
+  .film::after{display:none}
+  .film .wrap{position:static;display:block;padding-block:30px 40px}
+  .film p{margin-top:16px}.film .dur{margin-top:22px}
+  .hat{width:14px;height:auto;margin:0;position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#fff,#c9cfd5 30%,#8f979f 78%,#c4cad0)}
+  .hat i{display:none}
+  .hat::before{width:100%;height:30%;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,0) 38%,rgba(60,0,10,.45)),linear-gradient(180deg,rgba(193,22,63,0),#C1163F 45%,#F09E06 88%,rgba(240,158,6,0));transform:translateY(-101%)}
+  @keyframes isigec{to{transform:translateY(440%)}}
+  .boylu{position:relative;margin:36px var(--pad) 0;padding-left:38px}
+  .boylu .wrap{padding:0}
+  .adimlar,.yillar{grid-template-columns:1fr;gap:44px}
+  .adimlar li,.yillar li{padding-top:0}
+  .yillar{gap:30px}.yillar b{margin-top:0}
+  .salon{display:flex;flex-direction:column-reverse;align-items:stretch}
+  .salon .metin{padding:36px var(--pad) 60px}
+  .salon .kare{min-height:0;aspect-ratio:6/5}
+  .kurum{display:block}
+  .kurum figure{margin:0 calc(var(--pad)*-1) 34px}
+  .kurum .metin{padding:0}
+  .referans{display:block}.referans h3{margin-bottom:12px}
+  .sliste a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:92px;padding:8px 0 12px}
+  .sliste img{position:static;width:118px;height:72px;opacity:1;transform:none;object-position:100% 50%}
+  .ikili{display:block}.ikili>img{width:calc(100% + var(--pad))}.ikili .metin{padding:0;margin-top:34px}
+  .ray .ust{display:block}.ray .ust div{margin-top:20px}
+  .uclu{grid-template-columns:1fr 1fr;row-gap:40px}
+  .uclu div:nth-child(3){grid-column:1/-1;order:-1}
+  .uclu img{max-height:44vw}.uclu div:nth-child(3) img{max-height:52vw}
+  .haber{display:block}.haber ul{margin-top:26px}
+  .haber li{display:block}.haber li h3{margin:4px 0 8px}
+  .adres{display:block}.adres iframe{margin-top:32px}
+}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">İçeriğe atla</a>
-<div class="wm" aria-hidden="true">ISIŞAH GROUP</div>
-<div class="glow a"></div><div class="glow b"></div>
-
 <header id="hdr">
   <div class="wrap nav">
-    <a class="brand" href="#top">
-      <img src="assets/catalog/logo-isisah.webp" alt="ISIŞAH Endüstriyel" width="133" height="38" />
-    </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menü" aria-controls="links" aria-expanded="false">☰</button>
-    <nav class="links" id="links">
+    <a class="brand" href="#top"><img src="assets/img/logo-grup.svg" alt="ISIŞAH GROUP" width="107" height="52"></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="links" aria-expanded="false"><span class="ac">Menü</span><span class="kapa">Kapat</span></button>
+    <nav class="links" id="links" aria-label="Ana menü">
       <a href="#urunler">Ürünler</a>
       <div class="navdd">
-        <button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-sektorler">Sektörler<span class="care" aria-hidden="true">▾</span></button>
-        <div class="dd-menu" id="dd-sektorler">
-          <a href="demiryolu-isiticilari.html">Demiryolu Isıtıcıları</a>
-          <a href="savunma-sanayi-isitma-sistemleri.html">Savunma Sanayi Isıtma</a>
-          <a href="beyaz-esya-isiticilari.html">Beyaz Eşya Isıtıcıları</a>
-          <a href="agir-sanayi-isiticilari.html">Ağır Sanayi</a>
-          <a href="endustriyel-mutfak-isiticilari.html">Endüstriyel Mutfak</a>
-        </div>
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-sektorler">Sektörler<span class="care" aria-hidden="true"></span></button>
+        <div class="dd-menu" id="dd-sektorler"><a href="demiryolu-isiticilari.html">Demiryolu ısıtıcıları</a><a href="savunma-sanayi-isitma-sistemleri.html">Savunma sanayi ısıtma</a><a href="beyaz-esya-isiticilari.html">Beyaz eşya ısıtıcıları</a><a href="agir-sanayi-isiticilari.html">Ağır sanayi</a><a href="endustriyel-mutfak-isiticilari.html">Endüstriyel mutfak</a></div>
       </div>
       <a href="#markalar">Markalar</a>
       <a href="urunler.html">Showroom</a>
       <div class="navdd">
-        <button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-kurumsal">Kurumsal<span class="care" aria-hidden="true">▾</span></button>
-        <div class="dd-menu" id="dd-kurumsal">
-          <a href="hakkimizda.html">Hakkımızda</a>
-          <a href="vizyon-misyon.html">Vizyon &amp; Misyon</a>
-          <a href="fabrika.html">Fabrika Turu</a>
-        </div>
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-kurumsal">Kurumsal<span class="care" aria-hidden="true"></span></button>
+        <div class="dd-menu" id="dd-kurumsal"><a href="hakkimizda.html">Hakkımızda</a><a href="vizyon-misyon.html">Vizyon ve misyon</a><a href="fabrika.html">Fabrika turu</a></div>
       </div>
       <a href="#iletisim">İletişim</a>
-      <a class="btn" href="teklif.html">Teklif Al</a>
+      <a class="btn" href="teklif.html">Teklif iste</a>
     </nav>
   </div>
 </header>
-
-<main id="main">
-<a id="top"></a>
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="reveal in">
-      <span class="kick">Kuruluş <b>1982</b> · DOSAB Bursa · ISO 9001:2015</span>
-      <h1 class="gizli">Bursa'da sanayi tipi rezistans, ısı eşanjörü ve paslanmaz çelik boru üreticisi: ISIŞAH GROUP</h1>
-      <ul class="hlogos" aria-label="Grup şirketleri">
-        <li><button type="button" data-b="isisah"><img src="assets/catalog/logo-isisah.webp" alt="ISIŞAH Endüstriyel" width="350" height="100"><span class="hl-is">Rezistans ve ısıtma sistemleri</span><span class="hl-ok" aria-hidden="true">→</span></button></li>
-        <li><button type="button" data-b="borsah"><img src="assets/catalog/logo-borsah.webp" alt="BORŞAH Boru" width="350" height="100"><span class="hl-is">Paslanmaz çelik boru</span><span class="hl-ok" aria-hidden="true">→</span></button></li>
-        <li><button type="button" data-b="salmex"><img src="assets/catalog/logo-salmex.webp" alt="SALMEX Heat Exchangers" width="350" height="100"><span class="hl-is">Kombi ısı eşanjörleri</span><span class="hl-ok" aria-hidden="true">→</span></button></li>
-      </ul>
+<main id="main"><a id="top"></a>
+<section id="acilis">
+  <div class="duvar" data-sahne="duvar" data-src="assets/img/celik-cevre.webp">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 699px), (scripting: none) and (max-width: 699px)" srcset="assets/img/duvar-sicak-m.webp" width="804" height="949">
+      <source media="(prefers-reduced-motion: reduce), (scripting: none)" srcset="assets/img/duvar-sicak.webp">
+      <source media="(max-width: 699px)" srcset="assets/img/duvar-soguk-m.webp" width="804" height="949">
+      <img src="assets/img/duvar-soguk.webp" alt="Yan yana dizilmiş paslanmaz çelik borular; ısınan borular ISIŞAH adını yazıyor" width="1920" height="660" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="wrap giris">
+    <h1>Bursa'da sanayi tipi rezistans, ısı eşanjörü ve paslanmaz çelik boru üreticisi: ISIŞAH GROUP</h1>
+    <div class="yan">
       <p class="lead">1982'den bu yana paslanmaz çelik borudan sanayi tipi rezistansa, doğalgazlı yoğuşmalı kombi eşanjörlerinden oto boya kurutma sistemlerine uzanan üretim.</p>
-      <div class="cta">
-        <a class="btn" href="teklif.html">Teklif Al <span>→</span></a>
-        <a class="btn ghost" href="#urunler">Ürünleri İncele</a>
-        <a class="tertiary" href="urunler.html">3B Showroom'u Gez <span>→</span></a>
-      </div>
-      <div class="bchips"><a class="bphone" href="tel:+902242610527">Ara: +90 224 261 05 27</a></div>
-    </div>
-    <div class="hero-visual reveal in" data-d="2">
-      <img src="assets/img/bina-gece-3marka.webp" alt="ISIŞAH GROUP merkez binası · ISIŞAH ENDÜSTRİYEL, BORŞAH BORU ve SALMEX aynı çatı altında" fetchpriority="high" width="1600" height="905">
+      <div class="eylem" id="girisEylem"><a class="btn" href="teklif.html">Teklif iste</a><a class="btn ghost" href="#urunler">Ürünleri gör</a></div>
     </div>
   </div>
 </section>
 
-<!-- MARKALAR -->
-<section class="pad" id="markalar">
+<section id="markalar">
+  <div class="wrap bas">
+    <h2>Üç marka: paslanmaz boru, rezistans, ısı eşanjörü</h2>
+    <p>ISIŞAH GROUP olarak <span data-kurulus="1982">44</span> yıldır Bursa DOSAB'da üç markayla sanayi tipi rezistans, ısı eşanjörü ve paslanmaz çelik boru üretiyoruz.</p>
+  </div>
+  <div class="markalar" data-sahne="boru" data-src="assets/img/celik-cevre.webp">
+    <div class="oluk" aria-hidden="true"><div class="sahne"></div></div>
+    <article class="marka">
+      <div class="mtx">
+        <h3><img src="assets/img/logo-borsah.svg" alt="Borşah Boru" width="190" height="88" loading="lazy"></h3>
+        <p class="acik">Rezistans imalatı ve sanayi için paslanmaz çelik boru üretimi. Soğuk şekillendirme (roll forming) ve TIG kaynağıyla Ø6-42 mm çap, 0,35-2 mm et kalınlığında dikişli boru; tavlı ve kangal olarak da üretilir.</p>
+        <p class="baglar"><a class="gor" href="paslanmaz-celik-boru-ureticisi.html">Paslanmaz çelik boru</a><a class="gor" href="urunler.html#hol=borsah">Showroom'da gör</a></p>
+      </div>
+      <div class="mgor"><img src="assets/img/boru-0.webp" alt="" aria-hidden="true" width="1200" height="1000" loading="lazy"></div>
+    </article>
+    <article class="marka">
+      <div class="mtx">
+        <h3><img src="assets/img/logo-isisah.svg" alt="ISIŞAH Endüstriyel" width="236" height="88" loading="lazy"></h3>
+        <p class="acik">Sanayi tipi rezistans, endüstriyel fırın, kanal tipi ve mobil ısıtma üniteleri ile mühendislik projeleri. Beyaz eşya, endüstriyel mutfak, demiryolu ve savunma sanayi için ısıtıcılar.</p>
+        <p class="baglar"><a class="gor" href="isisah-endustriyel.html">Isıtma ürünleri</a><a class="gor" href="urunler.html#hol=isisah_rezistans">Showroom'da gör</a></p>
+      </div>
+      <div class="mgor"><img src="assets/img/boru-1.webp" alt="" aria-hidden="true" width="1200" height="1000" loading="lazy"></div>
+    </article>
+    <article class="marka">
+      <div class="mtx">
+        <h3><img src="assets/img/logo-salmex-koyu.webp" alt="Salmex Isı Eşanjörleri" width="308" height="88" loading="lazy"></h3>
+        <p class="acik">Yoğuşmalı, elektrikli ve konvansiyonel kombi ile kazan eşanjörleri. Paslanmaz sarmal eşanjör boruları, helisel ve kanatlı eşanjörler.</p>
+        <p class="baglar"><a class="gor" href="salmex-isi-esanjoru.html">Isı eşanjörleri</a><a class="gor" href="urunler.html#hol=salmex">Showroom'da gör</a></p>
+      </div>
+      <div class="mgor"><img src="assets/img/boru-2.webp" alt="" aria-hidden="true" width="1200" height="1000" loading="lazy"></div>
+    </article>
+  </div>
+</section>
+
+<section id="urunler">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Markalarımız.</h2>
+    <div class="bas"><h2 id="urH">Üretim yelpazesi</h2><p id="urP">Gerçek ürün gruplarımızdan bir seçki: hammadde borusundan bitmiş ısıtma sistemine.</p></div>
+    <div class="bfilter" role="tablist" aria-label="Markaya göre süz">
+      <button role="tab" type="button" data-b="" aria-selected="true">Tümü</button><button role="tab" type="button" data-b="borsah" aria-selected="false">Borşah Boru</button><button role="tab" type="button" data-b="isisah" aria-selected="false">ISIŞAH Endüstriyel</button><button role="tab" type="button" data-b="salmex" aria-selected="false">Salmex</button>
     </div>
-    <div class="brands">
-      <div class="brandcard reveal" data-b="borsah">
-        <div class="bnum">PASLANMAZ ÇELİK BORU</div>
-        <h3>Borşah Boru</h3>
-        <p>Rezistans imalatı ve sanayi için paslanmaz çelik boru üretimi. Soğuk şekillendirme (roll forming) ve TIG kaynağıyla Ø6-42 mm çap, 0,35-2 mm et kalınlığında dikişli boru; tavlı ve kangal olarak da üretilir.</p>
-        <ul><li>Paslanmaz Çelik</li><li>Ø6-42 mm</li><li>TIG Kaynak</li><li>Tavlı / Kangal</li><li>Oval / Yuvarlak</li></ul>
-        <div class="bactions">
-          <button type="button" class="bhint" data-b="borsah">Ürünleri gör <span aria-hidden="true">↓</span><span class="sr-only"> · BORŞAH Boru</span></button>
-          <a class="go3d" href="urunler.html#hol=borsah">Showroom'da Gör →</a>
-        </div>
-      </div>
-      <div class="brandcard reveal" data-d="2" data-b="isisah">
-        <div class="bnum">REZİSTANS &amp; ISITMA SİSTEMLERİ</div>
-        <h3>ISIŞAH Endüstriyel</h3>
-        <p>Sanayi tipi rezistans, endüstriyel fırın, kanal tipi ve mobil ısıtma üniteleri ile mühendislik projeleri. Beyaz eşya, endüstriyel mutfak, demiryolu ve savunma sanayi için ısıtıcılar.</p>
-        <ul><li>Rezistans</li><li>Fırın</li><li>Isıtma Sistemleri</li><li>Mühendislik</li></ul>
-        <div class="bactions">
-          <button type="button" class="bhint" data-b="isisah">Ürünleri gör <span aria-hidden="true">↓</span><span class="sr-only"> · ISIŞAH Endüstriyel</span></button>
-          <a class="go3d" href="urunler.html">Showroom'da Gör →</a>
-        </div>
-      </div>
-      <div class="brandcard reveal" data-d="3" data-b="salmex">
-        <div class="bnum">ISI EŞANJÖRLERİ</div>
-        <h3>Salmex Isı Eşanjörleri</h3>
-        <p>Yoğuşmalı, elektrikli ve konvansiyonel kombi ile kazan eşanjörleri. Paslanmaz sarmal eşanjör boruları, helisel ve kanatlı eşanjörler.</p>
-        <ul><li>Yoğuşmalı Eşanjör</li><li>Kombi</li><li>Kazan</li><li>Robotlu Üretim Hattı</li></ul>
-        <div class="bactions">
-          <button type="button" class="bhint" data-b="salmex">Ürünleri gör <span aria-hidden="true">↓</span><span class="sr-only"> · SALMEX Isı Eşanjörleri</span></button>
-          <a class="go3d" href="urunler.html#hol=salmex">Showroom'da Gör →</a>
-        </div>
-        <a class="tourbox" href="fabrika.html">
-          <video autoplay muted loop playsinline preload="none" poster="assets/img/uretim-poster.webp" aria-hidden="true"><source data-src="assets/img/uretim-salmex.mp4" type="video/mp4"></video>
-          <span class="tb-t"><b>Fabrika Turu</b><small>Kaydır; üretim hattında uç →</small></span>
-        </a>
-      </div>
+    <div class="grid" id="urSerit">
+      <article class="card g6 ilk" data-b="borsah"><div class="urg"><img src="assets/img/u-boru.webp" alt="Paslanmaz çelik dikişli boru" width="678" height="575" style="--y:92%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=borsah">Paslanmaz boru</a></h3><p>Ø6-42 mm, et kalınlığı 0,35-2 mm. Argon/hidrojen koruyucu gaz altında TIG kaynak.</p></article>
+      <article class="card g3" data-b="borsah"><div class="urg"><img src="assets/img/u-kangal.webp" alt="Kangal paslanmaz çelik boru" width="748" height="623" style="--y:78%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=borsah">Tavlı ve kangal boru</a></h3><p>Ø6-42 mm aralığında tavlı ve kangal boru; 100-400 m kangal boyu, 100 bar basınç testi.</p></article>
+      <article class="card g3" data-b="borsah"><div class="urg"><img src="assets/img/u-oval.webp" alt="Oval kesitli paslanmaz boru" width="834" height="539" style="--y:64%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=borsah">Oval boru</a></h3><p>Rezistans imalatı, mobilya ve sanayi uygulamaları için oval kesitli boru profilleri.</p></article>
+      <article class="card ilk" data-b="isisah"><div class="urg"><img src="assets/img/u-rezistans.webp" alt="Sanayi tipi boru rezistanslar" width="754" height="519" style="--y:82%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=isisah_rezistans">Rezistanslar</a></h3><p>Boru ve daldırma tipi ısıtıcı elemanlar; Türkiye'de üretim.</p></article>
+      <article class="card" data-b="isisah"><div class="urg"><img src="assets/img/u-firin.webp" alt="Kontrol panelli endüstriyel fırın" width="470" height="553" style="--y:100%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=isisah_agir">Endüstriyel fırın</a></h3><p>Kontrol panelli sanayi tipi ısıl işlem ve kurutma fırınları; projeye özel üretim.</p></article>
+      <article class="card" data-b="isisah"><div class="urg"><img src="assets/img/u-kanal.webp" alt="Kanal tipi elektrikli hava ısıtıcı" width="485" height="553" style="--y:94%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=isisah_hvac">Kanal tipi ısıtıcı</a></h3><p>Kanatlı rezistanslı kanal tipi hava ısıtıcılar; havalandırma ve proses hatları için.</p></article>
+      <article class="card g5" data-b="isisah"><div class="urg"><img src="assets/img/u-mobil.webp" alt="Uğur Böceği mobil elektrikli ısıtıcı" width="745" height="481" style="--y:88%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=isisah_agir">Mobil elektrikli ısıtıcı</a></h3><p>Uğur Böceği serisi taşınabilir fanlı ısıtıcılar; atölye ve saha ısıtması için.</p></article>
+      <article class="card g7" data-b="isisah"><div class="urg"><img src="assets/img/u-boykur.webp" alt="BOYKUR infrared boya kurutma sistemi" width="800" height="569" style="--y:100%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=isisah_otomotiv">BOYKUR boya kurutma</a></h3><p>Infrared teknolojili, bilgisayar kontrollü mobil oto boya kurutma sistemi.</p></article>
+      <article class="card g6 ilk" data-b="salmex"><div class="urg"><img src="assets/img/u-salmex.webp" alt="SALMEX yoğuşmalı ısı eşanjörü" width="746" height="590" style="--y:100%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=salmex">Yoğuşmalı ısı eşanjörü</a></h3><p>Paslanmaz çelik sarmal eşanjör borusu; farklı kapasitelerde yoğuşmalı tasarım.</p></article>
+      <article class="card g3" data-b="salmex"><div class="urg"><img src="assets/img/u-helis.webp" alt="Helisel sarım paslanmaz boru eşanjörü" width="448" height="882" style="--y:98%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=salmex">Helisel boru eşanjörü</a></h3><p>Paslanmaz borudan helisel sarım eşanjör.</p></article>
+      <article class="card g3" data-b="salmex"><div class="urg"><img src="assets/img/u-kazan.webp" alt="Kazan tipi yoğuşmalı ısı eşanjörü" width="715" height="882" style="--y:94%" loading="lazy"></div><div class="raf" aria-hidden="true"></div><h3><a href="urunler.html#hol=salmex">Kazan tipi yoğuşmalı eşanjör</a></h3><p>Kazanlar için paslanmaz gövdeli, alüminyum döküm flanşlı yoğuşmalı eşanjör.</p></article>
     </div>
   </div>
 </section>
 
-<!-- URUNLER -->
-<section class="pad" id="urunler" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 id="urH">Üretim yelpazesi.</h2>
-      <p id="urP">Gerçek ürün gruplarımızdan bir seçki: hammadde borusundan bitmiş ısıtma sistemine.</p>
+<section id="salmex-hat">
+  <div class="film">
+    <video id="film" autoplay muted loop playsinline preload="none" poster="assets/img/uretim-film-poster.webp" aria-label="SALMEX üretim hattında paslanmaz borunun işlenmesi"><source data-src="assets/img/uretim-film.mp4?v=3" type="video/mp4"></video>
+    <div class="wrap">
+      <h2>SALMEX robotlu üretim hattı</h2>
+      <p>SALMEX ısı eşanjörleri DOSAB'daki yeni robotlu üretim hattında üretiliyor: sarmal eşanjör boruları robotik hücrede işleniyor, hat çıkışında kalite kontrolden geçiyor.</p>
+      <button class="dur" id="filmDur" type="button">Durdur</button>
     </div>
-    <div class="bfilter reveal" role="tablist" aria-label="Marka filtresi">
-      <button type="button" role="tab" data-b="" aria-selected="true">Tümü</button>
-      <button type="button" role="tab" data-b="isisah" aria-selected="false">ISIŞAH</button>
-      <button type="button" role="tab" data-b="borsah" aria-selected="false">BORŞAH</button>
-      <button type="button" role="tab" data-b="salmex" aria-selected="false">SALMEX</button>
-    </div>
-    <div class="grid">
-      <article data-b="borsah" class="card reveal"><div class="ph"><picture>
-        <source type="image/webp" srcset="assets/img/paslanmaz-boru-480.webp 480w, assets/img/paslanmaz-boru-800.webp 800w" sizes="(max-width:700px) 50vw, 320px">
-        <img src="assets/img/paslanmaz-boru.jpg" alt="Paslanmaz Boru" width="1400" height="933" loading="lazy" decoding="async">
-      </picture></div>
-        <div class="body"><div class="cat">Borşah Boru</div><h3>Paslanmaz Boru</h3>
-        <p>Ø6-42 mm, et kalınlığı 0,35-2 mm. Argon/hidrojen koruyucu gaz altında TIG kaynak.</p><a class="go3d" href="urunler.html#hol=borsah">Paslanmaz Boru · showroom'da gör →</a></div></article>
-      <article data-b="borsah" class="card reveal" data-d="1"><div class="ph"><picture>
-        <source type="image/webp" srcset="assets/img/kangal-boru-480.webp 480w, assets/img/kangal-boru-800.webp 800w" sizes="(max-width:700px) 50vw, 320px">
-        <img src="assets/img/kangal-boru.jpg" alt="Tavlı ve Kangal Boru" width="1400" height="933" loading="lazy" decoding="async">
-      </picture></div>
-        <div class="body"><div class="cat">Borşah Boru</div><h3>Tavlı & Kangal Boru</h3>
-        <p>Ø6-42 mm aralığında tavlı ve kangal boru; 100-400 m kangal boyu, 100 bar basınç testi.</p><a class="go3d" href="urunler.html#hol=borsah">Tavlı & Kangal Boru · showroom'da gör →</a></div></article>
-      <article data-b="borsah" class="card reveal" data-d="2"><div class="ph"><picture>
-        <source type="image/webp" srcset="assets/img/oval-boru-480.webp 480w, assets/img/oval-boru-800.webp 800w" sizes="(max-width:700px) 50vw, 320px">
-        <img src="assets/img/oval-boru.jpg" alt="Oval Boru" width="1400" height="933" loading="lazy" decoding="async">
-      </picture></div>
-        <div class="body"><div class="cat">Borşah Boru</div><h3>Oval Boru</h3>
-        <p>Rezistans imalatı, mobilya ve sanayi uygulamaları için oval kesitli boru profilleri.</p><a class="go3d" href="urunler.html#hol=borsah">Oval Boru · showroom'da gör →</a></div></article>
-      <article data-b="isisah" class="card reveal"><div class="ph"><img src="assets/img/rezistanslar.jpg" alt="Rezistanslar" width="800" height="600" loading="lazy" decoding="async"></div>
-        <div class="body"><div class="cat">ISIŞAH Endüstriyel</div><h3>Rezistanslar</h3>
-        <p>Boru ve daldırma tipi ısıtıcı elemanlar; Türkiye'de üretim.</p><a class="go3d" href="urunler.html#hol=isisah_rezistans">Rezistanslar · showroom'da gör →</a></div></article>
-      <article data-b="isisah" class="card reveal" data-d="1"><div class="ph"><img src="assets/img/firin.jpg" alt="Endüstriyel Fırın" width="800" height="600" loading="lazy" decoding="async"></div>
-        <div class="body"><div class="cat">ISIŞAH Endüstriyel</div><h3>Endüstriyel Fırın</h3>
-        <p>Kontrol panelli sanayi tipi ısıl işlem ve kurutma fırınları; projeye özel üretim.</p><a class="go3d" href="urunler.html#hol=isisah_agir">Endüstriyel Fırın · showroom'da gör →</a></div></article>
-      <article data-b="isisah" class="card reveal" data-d="2"><div class="ph"><img src="assets/img/kanal-tipi.jpg" alt="Kanal Tipi Isıtıcı" width="800" height="600" loading="lazy" decoding="async"></div>
-        <div class="body"><div class="cat">ISIŞAH Endüstriyel</div><h3>Kanal Tipi Isıtıcı</h3>
-        <p>Kanatlı rezistanslı kanal tipi hava ısıtıcılar; havalandırma ve proses hatları için.</p><a class="go3d" href="urunler.html#hol=isisah_hvac">Kanal Tipi Isıtıcı · showroom'da gör →</a></div></article>
-      <article data-b="isisah" class="card reveal"><div class="ph"><img src="assets/img/mobil-isitici.jpg" alt="Mobil Elektrikli Isıtıcı" width="800" height="600" loading="lazy" decoding="async"></div>
-        <div class="body"><div class="cat">ISIŞAH Endüstriyel</div><h3>Mobil Elektrikli Isıtıcı</h3>
-        <p>Uğur Böceği serisi taşınabilir fanlı ısıtıcılar; atölye ve saha ısıtması için.</p><a class="go3d" href="urunler.html#hol=isisah_agir">Mobil Elektrikli Isıtıcı · showroom'da gör →</a></div></article>
-      <article data-b="isisah" class="card reveal" data-d="1"><div class="ph"><img src="assets/img/boykur.jpg" alt="BOYKUR Oto Boya Kurutma" width="800" height="600" loading="lazy" decoding="async"></div>
-        <div class="body"><div class="cat">ISIŞAH Endüstriyel</div><h3>BOYKUR Boya Kurutma</h3>
-        <p>Infrared teknolojili, bilgisayar kontrollü mobil oto boya kurutma sistemi.</p><a class="go3d" href="urunler.html#hol=isisah_otomotiv">BOYKUR Boya Kurutma · showroom'da gör →</a></div></article>
-      <article data-b="salmex" class="card cut reveal"><div class="ph"><img src="assets/products/salmex.webp" alt="Yoğuşmalı Isı Eşanjörü" width="900" height="645" loading="lazy" decoding="async"></div>
-        <div class="body"><div class="cat">SALMEX</div><h3>Yoğuşmalı Isı Eşanjörü</h3>
-        <p>Paslanmaz çelik sarmal eşanjör borusu; farklı kapasitelerde yoğuşmalı tasarım.</p><a class="go3d" href="urunler.html#hol=salmex">Yoğuşmalı Isı Eşanjörü · showroom'da gör →</a></div></article>
-      <article data-b="salmex" class="card cut reveal" data-d="1"><div class="ph"><img src="assets/products/helis.webp" alt="Helisel Boru Eşanjörü" width="467" height="900" loading="lazy" decoding="async"></div>
-        <div class="body"><div class="cat">SALMEX</div><h3>Helisel Boru Eşanjörü</h3>
-        <p>Paslanmaz borudan helisel sarım eşanjör.</p><a class="go3d" href="urunler.html#hol=salmex">Helisel Boru Eşanjörü · showroom'da gör →</a></div></article>
-      <article data-b="salmex" class="card cut reveal" data-d="2"><div class="ph"><img src="assets/products/kazan.webp" alt="Kazan Tipi Yoğuşmalı Eşanjör" width="730" height="900" loading="lazy" decoding="async"></div>
-        <div class="body"><div class="cat">SALMEX</div><h3>Kazan Tipi Yoğuşmalı Eşanjör</h3>
-        <p>Kazanlar için paslanmaz gövdeli, alüminyum döküm flanşlı yoğuşmalı eşanjör.</p><a class="go3d" href="urunler.html#hol=salmex">Kazan Tipi Yoğuşmalı Eşanjör · showroom'da gör →</a></div></article>
+  </div>
+  <div class="surec">
+    <div class="wrap"><h2>Şekillendirmeden sızdırmazlık testine</h2></div>
+    <div class="boylu" data-gor>
+      <div class="hat" aria-hidden="true"><i></i></div>
+      <ol class="wrap adimlar">
+        <li><img src="assets/img/fabrika-genel.webp" alt="Bursa DOSAB'daki soğuk şekillendirme hattı" width="1400" height="788" loading="lazy"><h3>Şekillendirme</h3><p>Boru, soğuk şekillendirme (roll forming) hattında biçim alır.</p></li>
+        <li><img src="assets/img/fabrika-poster.webp" alt="Boru hattında TIG kaynak istasyonu" width="1440" height="810" loading="lazy"><h3>TIG kaynağı</h3><p>Dikiş, argon/hidrojen koruyucu gaz altında TIG kaynağıyla kapanır.</p></li>
+        <li><img src="assets/img/salmex-robot.webp" alt="SALMEX hattında çalışan endüstriyel robot" width="1400" height="788" loading="lazy"><h3>Robotik hücre</h3><p>Sarmal eşanjör boruları DOSAB'daki robotlu hatta işlenir.</p></li>
+        <li><img src="assets/img/uretim-k3.webp" alt="Hat çıkışındaki test ve kontrol ünitesi" width="1200" height="675" loading="lazy"><h3>Sızdırmazlık testi</h3><p>Her ünite hat çıkışında sızdırmazlık testinden geçer.</p></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<!-- 3B SHOWROOM KÖPRÜSÜ -->
-<section class="pad" id="showroom" style="padding-top:0">
-  <div class="wrap">
-    <div class="bridge reveal">
-      <div class="shot"><img src="assets/img/showroom-preview.webp" alt="ISIŞAH 3B showroom lobisinin ekran görüntüsü" width="1200" height="750" loading="lazy" decoding="async"></div>
-      <div class="txt">
-        <span class="bk">İnteraktif Deneyim</span>
-        <h2>Ürün gamını 3B showroom'da gezin.</h2>
-        <p>ISIŞAH, SALMEX ve BORŞAH ürünlerini 3B olarak inceleyin; seçtiğiniz ürün için tek tıkla teklif isteyin.</p>
-        <a class="btn" href="urunler.html">Showroom'u Gez <span>→</span></a>
-      </div>
+<section id="showroom">
+  <div class="salon">
+    <div class="metin">
+      <h2>Ürün gamını 3B showroom'da gezin</h2>
+      <p>ISIŞAH, SALMEX ve BORŞAH ürünlerini 3B olarak inceleyin; seçtiğiniz ürün için tek tıkla teklif isteyin.</p>
+      <div class="eylem"><a class="btn" href="urunler.html">Showroom'u gez</a><a class="gor" href="fabrika.html">Fabrika turu</a></div>
     </div>
+    <a class="kare" href="urunler.html" tabindex="-1"><img src="assets/img/salon.webp" alt="3B showroom'da SALMEX salonu: çelik boru kaide üzerinde sarmal ısı eşanjörü" width="1600" height="1000" loading="lazy"></a>
   </div>
 </section>
 
-<!-- STATS -->
-<section class="stats">
-  <div class="wrap">
-    <div class="stat reveal"><div class="n grad-text" data-count="44" data-suffix=" yıl">44 yıl</div><div class="k">Kesintisiz Üretim</div></div>
-    <div class="stat reveal" data-d="1"><div class="n grad-text" data-count="3" data-suffix=" marka">3 marka</div><div class="k">Tek Çatı Altında</div></div>
-    <div class="stat reveal" data-d="2"><div class="n grad-text" data-count="8">8</div><div class="k">Ürün Gamı · Mutfaktan Savunmaya</div></div>
-    <div class="stat reveal" data-d="3"><div class="n grad-text">DOSAB</div><div class="k">Türkiye'de Üretim</div></div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>PASLANMAZ BORU</span><span>·</span><span>SANAYİ REZİSTANS</span><span>·</span><span>ENDÜSTRİYEL FIRIN</span><span>·</span><span>KANAL TİPİ ISITICI</span><span>·</span><span>OTO BOYA KURUTMA</span><span>·</span><span>MOBİL ISITICI</span><span>·</span>
-    <span>PASLANMAZ BORU</span><span>·</span><span>SANAYİ REZİSTANS</span><span>·</span><span>ENDÜSTRİYEL FIRIN</span><span>·</span><span>KANAL TİPİ ISITICI</span><span>·</span><span>OTO BOYA KURUTMA</span><span>·</span><span>MOBİL ISITICI</span><span>·</span>
-  </div>
-</div>
-
-<!-- KURUMSAL -->
-<section class="pad" id="kurumsal">
-  <div class="wrap about">
-    <div class="reveal">
-      <h2 style="font-size:clamp(2.2rem,5vw,3.4rem)">Hakkımızda.</h2>
+<section id="kurumsal">
+  <div class="wrap kurum">
+    <figure><img src="assets/img/salmex-hat.webp" alt="ISIŞAH GROUP'un Bursa DOSAB'daki üretim tesisi" width="1800" height="1013" loading="lazy"></figure>
+    <div class="metin">
+      <h2>1982'den beri Bursa'da üretim</h2>
       <p id="isisah-kimdir">ISIŞAH GROUP, 1982'de Bursa'da kurulan ve Bursa DOSAB'daki tesislerinde üç markayla üretim yapan bir ısıtma teknolojisi üreticisidir: ISIŞAH ENDÜSTRİYEL (sanayi tipi rezistans ve endüstriyel ısıtma sistemleri), BORŞAH BORU (paslanmaz çelik dikişli boru) ve SALMEX (kombi ve kazan ısı eşanjörleri).</p>
-      <p>ISIŞAH markası 1982 yılında çeşitli endüstri kolları için sanayi tipi rezistans üretmek üzere kuruldu. 1995'te entegre tesisiyle seri üretime geçti, 2011'de ISIŞAH GROUP çatısı altında yeniden yapılandı.</p>
       <p>Bugün Bursa DOSAB'daki tesislerinde, ISO 9001:2015 kalite yönetim sistemiyle Türkiye'nin köklü üreticilerinden biri olarak ısıtma sistemleri üretiyor.</p>
-      <div class="time">
-        <div class="row"><span class="yr">1982</span><span class="tx">Sanayi tipi rezistans üretimi için kuruluş.</span></div>
-        <div class="row"><span class="yr">1995</span><span class="tx">Entegre tesis; seri üretime geçiş.</span></div>
-        <div class="row"><span class="yr">2003</span><span class="tx">Sanayi tipi üretim için ayrı tesis.</span></div>
-        <div class="row"><span class="yr">2011</span><span class="tx">ISIŞAH GROUP çatısı altında yeniden yapılanma.</span></div>
-      </div>
-      <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
-        <a class="btn ghost" href="hakkimizda.html">Hakkımızda <span>→</span></a>
-        <a class="btn ghost" href="vizyon-misyon.html">Vizyon &amp; Misyon <span>→</span></a>
-      </div>
-      <div style="margin-top:40px">
-        <h3>Referanslarımızdan</h3>
-        <p class="railrefs">TÜVASAŞ · TÜLOMSAŞ · TÜRASAŞ · Durmazlar · Bozankaya · MERAK · Safkar · Yazkar · Elite KL · Eltesan · CSR MNG · Air Trade Centre · Heinen &amp; Hopman · Hispacold · Alfa Laval · Bronswerk · Erdemir · Eti Maden · Componenta · Mimsan Grup · Akkim · Elsitel · Alp Enerji · Calorflex · Revenga · Trakya Cam · TPI</p>
-      </div>
+      <p class="baglar"><a class="gor" href="hakkimizda.html">Hakkımızda</a><a class="gor" href="vizyon-misyon.html">Vizyon ve misyon</a></p>
     </div>
-    <div class="imgcol reveal" data-d="2">
-      <img src="assets/img/fabrika-genel.webp" alt="ISIŞAH üretim tesisi · DOSAB Bursa" width="1400" height="788" loading="lazy" decoding="async">
-      <img src="assets/img/rezistanslar.jpg" alt="Rezistanslar" width="800" height="600" loading="lazy" decoding="async">
-      <img src="assets/img/firin.jpg" alt="Endüstriyel fırın" width="800" height="600" loading="lazy" decoding="async">
+  </div>
+  <div class="boylu" data-gor>
+    <div class="hat" aria-hidden="true"></div>
+    <ol class="wrap yillar">
+      <li><b>1982</b><p>Sanayi tipi rezistans üretimi için kuruluş.</p></li>
+      <li><b>1995</b><p>Entegre tesis; seri üretime geçiş.</p></li>
+      <li><b>2003</b><p>Sanayi tipi üretim için ayrı tesis.</p></li>
+      <li><b>2011</b><p>ISIŞAH GROUP çatısı altında yeniden yapılanma.</p></li>
+    </ol>
+  </div>
+  <div class="wrap referans">
+    <h3>Referanslar</h3>
+    <p class="railrefs">TÜVASAŞ, TÜLOMSAŞ, TÜRASAŞ, Durmazlar, Bozankaya, MERAK, Safkar, Yazkar, Elite KL, Eltesan, CSR MNG, Air Trade Centre, Heinen &amp; Hopman, Hispacold, Alfa Laval, Bronswerk, Erdemir, Eti Maden, Componenta, Mimsan Grup, Akkim, Elsitel, Alp Enerji, Calorflex, Revenga, Trakya Cam, TPI</p>
+  </div>
+</section>
+
+<section id="dunya">
+  <div class="wrap sektor">
+    <h2>Sektörler</h2>
+    <ul class="sliste">
+      <li><a href="demiryolu-isiticilari.html">Demiryolu<img src="assets/img/u-tren.webp" alt="" aria-hidden="true" width="949" height="337" loading="lazy"></a></li>
+      <li><a href="savunma-sanayi-isitma-sistemleri.html">Savunma sanayi<img src="assets/img/u-gemi.webp" alt="" aria-hidden="true" width="890" height="449" loading="lazy"></a></li>
+      <li><a href="beyaz-esya-isiticilari.html">Beyaz eşya<img src="assets/img/u-beyaz.webp" alt="" aria-hidden="true" width="858" height="400" loading="lazy"></a></li>
+      <li><a href="agir-sanayi-isiticilari.html">Ağır sanayi<img src="assets/img/u-proses.webp" alt="" aria-hidden="true" width="888" height="682" loading="lazy"></a></li>
+      <li><a href="endustriyel-mutfak-isiticilari.html">Endüstriyel mutfak<img src="assets/img/u-fritoz.webp" alt="" aria-hidden="true" width="785" height="625" loading="lazy"></a></li>
+      <li><a href="endustriyel-isitma-klima-santrali.html">Isıtma ve klima santrali<img src="assets/img/u-duct.webp" alt="" aria-hidden="true" width="589" height="629" loading="lazy"></a></li>
+      <li><a href="boya-kurutma-firini.html">Boya kurutma<img src="assets/img/u-boykur.webp" alt="" aria-hidden="true" width="800" height="569" loading="lazy"></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="boykur">
+  <div class="wrap ikili">
+    <img src="assets/img/u-boykur.webp" alt="BOYKUR infrared mobil oto boya kurutma sistemi" width="800" height="569" loading="lazy">
+    <div class="raf" aria-hidden="true"></div>
+    <div class="metin">
+      <h2>BOYKUR oto boya kurutma</h2>
+      <p>Ar-Ge çalışması sonucunda geliştirilen infrared teknolojili, bilgisayar kontrollü akıllı boya kurutma sistemi. Otomotiv yan sanayi, servis istasyonu, tekne ve mobilya imalathanelerinde ISIŞAH güvencesiyle kullanılır.</p>
+      <p>Taşınabilir gövde; sıcaklık kontrollü kurutma. Tofaş firması ile birlikte yürütülen proje.</p>
+      <p><a class="gor" href="boya-kurutma-firini.html">Boya kurutma fırınları</a></p>
     </div>
   </div>
 </section>
 
-
-<!-- SALMEX ROBOTLU HAT + ÜRETİM FİLMİ (birleştirildi) -->
-<section class="pad" id="salmex-hat" style="padding-top:0">
+<section class="ray" id="demiryolu">
   <div class="wrap">
-    <div class="feature salmex reveal">
-      <div class="txt">
-        <h2>SALMEX<br>Robotlu Eşanjör Hattı</h2>
-        <p>SALMEX ısı eşanjörleri artık DOSAB'daki yeni robotlu üretim hattında üretiliyor: sarmal eşanjör boruları robotik hücrede işleniyor, hat çıkışında kalite kontrolden geçiyor.</p>
-        <p>Presten robotlu paketlemeye · kendi tesisimizden, kesintisiz bir hat. Yeni yatırımla artan kapasite; seri üretimde tutarlı kaynak ve form kalitesi.</p>
-        <span class="tofas">Yeni yatırım · Robotlu üretim hücresi</span>
+    <div class="ust">
+      <h2>Demiryolu iklimlendirme</h2>
+      <div>
+        <p>ISIŞAH ENDÜSTRİYEL, 80'li yılların sonundan bu yana yurt içi ve yurt dışındaki demiryolu sanayine klima ısıtıcıları, personel ve yolcu koltuk ısıtıcıları, TIJ kasaları, şasi ısıtıcıları ile ray ve makas ısıtıcıları üretiyor.</p>
+        <p>1986'dan bugüne TÜVASAŞ, TÜLOMSAŞ (bugün TÜRASAŞ) ve Bozankaya gibi firmalar için üretilen ısıtıcılar; yüksek hızlı tren standartlarında şok ve vibrasyon testlerinden geçiyor.</p>
+        <p><a class="gor" href="demiryolu-isiticilari.html">Tüm proje geçmişi ve testler</a></p>
       </div>
-      <div class="ph"><video autoplay muted loop playsinline preload="none" poster="assets/img/uretim-film-poster.webp" aria-label="SALMEX robotlu eşanjör üretim hattı filmi · DOSAB Bursa"><source data-src="assets/img/uretim-film.mp4?v=3" type="video/mp4"></video></div>
     </div>
+    <div class="uclu"><div><img src="assets/img/u-railcar.webp" alt="Vagon klima ısıtıcısı" width="594" height="590" loading="lazy"></div><div><img src="assets/img/u-personel.webp" alt="Personel ısıtıcısı" width="876" height="879" loading="lazy"></div><div><img src="assets/img/u-makas.webp" alt="Ray ve makas ısıtıcısı" width="894" height="515" loading="lazy"></div></div>
+  </div>
+  <div class="raf" aria-hidden="true"></div>
+</section>
+
+<section id="haberler">
+  <div class="wrap haber">
+    <h2>Haberler</h2>
+    <ul>
+      <li><time datetime="2026-08">Ağustos 2026</time><h3><a href="urunler.html">3B ürün showroom'u yayında</a></h3><p>Üç markanın ürünleri kendi hollerinde; kaydırarak uçulan interaktif 3B showroom isisah.com.tr'de açıldı.</p></li>
+      <li><time datetime="2026">2026</time><h3><a href="#salmex-hat">SALMEX robotlu eşanjör hattı devrede</a></h3><p>Sarmal eşanjör boruları DOSAB'daki robotlu üretim hattında işleniyor; her ünite hat çıkışında sızdırmazlık testinden geçiyor.</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- ISIŞAH DÜNYASI (hikaye kartları) -->
-<section class="pad" id="dunya" style="padding-top:0">
+<section id="iletisim">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Öne çıkanlar.</h2>
-    </div>
-    <div class="world">
-      <a class="wcard reveal" data-c="violet" href="#kurumsal">
-        <img src="assets/img/bina-gece.webp" alt="ISIŞAH GROUP merkez binası" width="1600" height="905" loading="lazy">
-        <div class="wtx"><div class="wk">Miras</div><h3>1982'den bugüne</h3><span class="wgo">Hikayemiz →</span></div>
-      </a>
-      <a class="wcard contain reveal" data-c="ember" data-d="1" href="urunler.html#hol=isisah_savunma">
-        <img src="assets/products/gemi.webp" alt="TCG Anadolu" width="900" height="463" loading="lazy">
-        <div class="wtx"><div class="wk">Savunma Sanayi</div><h3>Milli platformlarda</h3><span class="wgo">Savunma holünü gez →</span></div>
-      </a>
-      <a class="wcard reveal" data-c="electric" data-d="2" href="urunler.html#hol=salmex">
-        <video autoplay muted loop playsinline preload="none" poster="assets/img/uretim-poster.webp" aria-label="SALMEX sarmal eşanjör borusu üretim hattı"><source data-src="assets/img/uretim-salmex.mp4" type="video/mp4"></video>
-        <div class="wtx"><div class="wk">Üretim</div><h3>Kendi hattımızdan</h3><span class="wgo">SALMEX holünü gez →</span></div>
-      </a>
-      <a class="wcard contain reveal" data-c="electric" data-d="3" href="#demiryolu">
-        <img src="assets/products/tren.webp" alt="Demiryolu projeleri" width="1171" height="758" loading="lazy">
-        <div class="wtx"><div class="wk">İhracat</div><h3>Raylardan dünyaya</h3><span class="wgo">Proje geçmişi →</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- PROJE ÖRNEKLERİ (BOYKUR + Demiryolu özet, birleştirildi) -->
-<section class="pad" id="boykur" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Proje örnekleri.</h2>
-      <p>BOYKUR oto boya kurutma (Tofaş ile ortak proje) ve demiryolu ısıtıcıları.</p>
-    </div>
-    <div class="feature reveal">
-      <div class="txt">
-        <h2>BOYKUR<br>Oto Boya Kurutma</h2>
-        <p>Ar-Ge çalışması sonucunda geliştirilen infrared teknolojili, bilgisayar kontrollü akıllı boya kurutma sistemi. Otomotiv yan sanayi, servis istasyonu, tekne ve mobilya imalathanelerinde ISIŞAH güvencesiyle kullanılır.</p>
-        <p>Taşınabilir gövde; sıcaklık kontrollü kurutma.</p>
-        <span class="tofas">Tofaş firması ile birlikte yürütülen proje</span>
-      </div>
-      <div class="ph"><img src="assets/img/boykur.jpg" alt="BOYKUR infrared oto boya kurutma" loading="lazy" decoding="async" width="800" height="600"></div>
-    </div>
-
-    <div class="feature reveal" data-d="2" id="demiryolu">
-      <div class="txt">
-        <h2>Demiryolu<br>İklimlendirme</h2>
-        <p>ISIŞAH ENDÜSTRİYEL, 80'li yılların sonundan bu yana yurt içi ve yurt dışındaki demiryolu sanayine klima ısıtıcıları, personel ve yolcu koltuk ısıtıcıları, TIJ kasaları, şasi ısıtıcıları ile ray ve makas ısıtıcıları üretiyor. 1986'dan bugüne TÜVASAŞ, TÜLOMSAŞ (bugün TÜRASAŞ) ve Bozankaya gibi firmalar için üretilen ısıtıcılar; yüksek hızlı tren standartlarında şok ve vibrasyon testlerinden geçiyor.</p>
-        <a class="go3d" href="demiryolu-isiticilari.html">Tüm proje geçmişi ve testler →</a>
-      </div>
-      <div class="ph"><img src="assets/products/tren.webp" alt="Demiryolu iklimlendirme çözümleri" width="1171" height="758" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ILETISIM -->
-<!-- HABERLER -->
-<section class="pad" id="haberler" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2>Haberler.</h2></div>
-    <div class="news">
-      <article class="newscard reveal"><time>Ağustos 2026</time><h3>3B ürün showroom'u yayında</h3><p>Üç markanın ürünleri kendi hollerinde; kaydırarak uçulan interaktif 3B showroom isisah.com.tr'de açıldı.</p></article>
-      <article class="newscard reveal" data-d="1"><time>2026</time><h3>SALMEX robotlu eşanjör hattı devrede</h3><p>Sarmal eşanjör boruları DOSAB'daki robotlu üretim hattında işleniyor; her ünite hat çıkışında sızdırmazlık testinden geçiyor.</p><a class="go3d" href="#salmex-hat">Hattı incele →</a></article>
-    </div>
-  </div>
-</section>
-
-<section class="pad" id="iletisim" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Bize ulaşın.</h2>
-      <p>ISIŞAH GROUP'un merkezi ve üretim tesisleri Bursa Demirtaş Organize Sanayi Bölgesi'ndedir: DOSAB Ali Osman Sönmez Cad. No:11, 16369 Osmangazi / Bursa · telefon +90 224 261 05 27, e-posta info@isisah.com.tr.</p>
-    </div>
-    <div class="contact">
-      <div class="cbox reveal">
-        <h3>ISIŞAH Endüstriyel</h3>
-        <div class="cline"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div><div class="k">Adres</div><div class="v">DOSAB Ali Osman Sönmez Cad. No:11<br>16369 Osmangazi / Bursa · Türkiye</div></div></div>
-        <div class="cline"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2z"/></svg></div><div><div class="k">Telefon</div><a class="v" href="tel:+902242610527">+90 224 261 05 27</a><br><a class="v" href="tel:+902244436100">+90 224 443 61 00</a></div></div>
-        <div class="cline"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></div><div><div class="k">Faks</div><div class="v">+90 224 261 01 77</div></div></div>
-        <div class="cline"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><div><div class="k">E-posta</div><a class="v" href="mailto:info@isisah.com.tr">info@isisah.com.tr</a></div></div>
-        <div class="cline"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></div><div><div class="k">Sosyal</div><a class="v" href="https://instagram.com/isisah_group" target="_blank" rel="noopener">instagram.com/isisah_group</a><br><a class="v" href="https://www.linkedin.com/in/isi%C5%9Fah-group-9b45aa125/" target="_blank" rel="noopener">linkedin.com/in/isişah-group</a></div></div>
-        <div style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="teklif.html">Teklif Formu <span>→</span></a><a class="btn ghost" href="mailto:info@isisah.com.tr">E-posta ile Teklif İste <span>→</span></a></div>
-      </div>
-      <div class="map reveal" data-d="2">
-        <iframe loading="lazy" title="ISIŞAH DOSAB Bursa konum haritası" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=DOSAB%20Ali%20Osman%20S%C3%B6nmez%20Cad.%20No:11%20Osmangazi%20Bursa&output=embed"></iframe>
-      </div>
+    <h2 class="sr-only">İletişim</h2>
+    <a class="numara" href="tel:+902242610527">+90 224 261 05 27</a>
+    <div class="adres">
+      <address>
+        <p>ISIŞAH GROUP'un merkezi ve üretim tesisleri Bursa Demirtaş Organize Sanayi Bölgesi'ndedir: DOSAB Ali Osman Sönmez Cad. No:11, 16369 Osmangazi / Bursa</p>
+        <p><a href="tel:+902244436100">+90 224 443 61 00</a><br>Faks: +90 224 261 01 77<br><a href="mailto:info@isisah.com.tr">info@isisah.com.tr</a></p>
+        <div class="eylem"><a class="btn" href="teklif.html">Teklif iste</a></div>
+      </address>
+      <iframe src="https://www.google.com/maps?q=DOSAB%20Ali%20Osman%20S%C3%B6nmez%20Cad.%20No:11%20Osmangazi%20Bursa&amp;output=embed" title="ISIŞAH DOSAB Bursa konum haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </section>
 </main>
-
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/catalog/logo-isisah.webp" alt="ISIŞAH Endüstriyel" width="105" height="30" loading="lazy"></a>
-    <nav class="fnav">
-      <a href="hakkimizda.html">Hakkımızda</a><a href="vizyon-misyon.html">Vizyon &amp; Misyon</a><a href="#markalar">Markalar</a><a href="#urunler">Ürünler</a>
+    <div class="fcol">
+      <a class="brand" href="#top"><img src="assets/img/logo-grup-beyaz.svg" alt="ISIŞAH GROUP" width="152" height="74" loading="lazy"></a>
+      <p class="fadr">DOSAB Ali Osman Sönmez Cad. No:11<br>16369 Osmangazi / Bursa, Türkiye</p>
+    </div>
+    <div class="fcol">
+      <p class="fh">İletişim</p>
+      <a href="tel:+902242610527">+90 224 261 05 27</a>
+      <a href="tel:+902244436100">+90 224 443 61 00</a>
+      <a href="mailto:info@isisah.com.tr">info@isisah.com.tr</a>
+      <a href="teklif.html">Teklif iste</a>
+    </div>
+    <nav class="fnav" aria-label="Kurumsal">
+      <p class="fh">Kurumsal</p>
+      <a href="hakkimizda.html">Hakkımızda</a><a href="vizyon-misyon.html">Vizyon ve misyon</a><a href="#markalar">Markalar</a><a href="#urunler">Ürünler</a>
       <a href="#haberler">Haberler</a><a href="#iletisim">İletişim</a>
-      <a href="urunler.html">3B Showroom</a><a href="https://www.rezistansdunyasi.com/" target="_blank" rel="noopener">Rezistans Dünyası ↗</a>
-      <a href="https://www.linkedin.com/in/isi%C5%9Fah-group-9b45aa125/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn ↗</a><a href="https://instagram.com/isisah_group" target="_blank" rel="noopener" aria-label="Instagram">Instagram ↗</a>
+      <a href="urunler.html">3B showroom</a><a href="https://www.rezistansdunyasi.com/" target="_blank" rel="noopener">Rezistans Dünyası</a>
+      <a href="https://www.linkedin.com/in/isi%C5%9Fah-group-9b45aa125/" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/isisah_group" target="_blank" rel="noopener">Instagram</a>
     </nav>
     <nav class="fnav2" aria-label="Ürün kategorileri">
-      <a href="isisah-endustriyel.html">ISIŞAH ENDÜSTRİYEL</a><a href="sanayi-tipi-rezistans.html">Sanayi Tipi Rezistans</a><a href="endustriyel-mutfak-isiticilari.html">Endüstriyel Mutfak</a><a href="beyaz-esya-isiticilari.html">Beyaz Eşya Isıtıcıları</a><a href="agir-sanayi-isiticilari.html">Ağır Sanayi</a><a href="endustriyel-isitma-klima-santrali.html">Endüstriyel Isıtma &amp; Klima Santrali</a><a href="demiryolu-isiticilari.html">Demiryolu Isıtıcıları</a><a href="savunma-sanayi-isitma-sistemleri.html">Savunma Sanayi Isıtma</a><a href="boya-kurutma-firini.html">Boya Kurutma Fırını</a><a href="salmex-isi-esanjoru.html">SALMEX Isı Eşanjörü</a><a href="paslanmaz-celik-boru-ureticisi.html">Paslanmaz Çelik Boru</a>
+      <p class="fh">Ürün grupları</p>
+      <a href="isisah-endustriyel.html">ISIŞAH Endüstriyel</a><a href="sanayi-tipi-rezistans.html">Sanayi tipi rezistans</a><a href="endustriyel-mutfak-isiticilari.html">Endüstriyel mutfak</a><a href="beyaz-esya-isiticilari.html">Beyaz eşya ısıtıcıları</a><a href="agir-sanayi-isiticilari.html">Ağır sanayi</a><a href="endustriyel-isitma-klima-santrali.html">Endüstriyel ısıtma ve klima santrali</a><a href="demiryolu-isiticilari.html">Demiryolu ısıtıcıları</a><a href="savunma-sanayi-isitma-sistemleri.html">Savunma sanayi ısıtma</a><a href="boya-kurutma-firini.html">Boya kurutma fırını</a><a href="salmex-isi-esanjoru.html">SALMEX ısı eşanjörü</a><a href="paslanmaz-celik-boru-ureticisi.html">Paslanmaz çelik boru</a>
     </nav>
-    <div class="cp">© <span id="yr"></span> ISIŞAH Endüstriyel · DOSAB Osmangazi / Bursa · ISO 9001:2015 · Tüm hakları saklıdır.</div>
+    <div class="cp"><span>© <span id="yr">2026</span> ISIŞAH Endüstriyel</span><span>ISO 9001:2015</span><span>Tüm hakları saklıdır.</span></div>
   </div>
 </footer>
-
-<nav class="stickybar" aria-label="Hızlı iletişim">
-  <a class="call" href="tel:+902242610527">Ara</a>
-  <a class="quote" href="teklif.html">Teklif İste</a>
-</nav>
-
+<nav class="stickybar" aria-label="Hızlı iletişim"><a class="call" href="tel:+902242610527">Ara</a><a class="quote" href="teklif.html">Teklif iste</a></nav>
 <script>
-  // mobil sabit çubuk: hero çipleri geçilene kadar gizli (ani sıçramada da doğru olsun diye IO değil scroll)
-  (()=>{const R=document.documentElement,t=document.querySelector('.hero .bchips');
-    if(!t){R.classList.add('sb-show');return}
-    const upd=()=>R.classList.toggle('sb-show',t.getBoundingClientRect().bottom<0);
-    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-  })();
   // header shrink
   const hdr=document.getElementById('hdr');
   addEventListener('scroll',()=>hdr.classList.toggle('small',scrollY>40),{passive:true});
@@ -889,7 +623,7 @@
   menuBtn.onclick=()=>{hdr.classList.contains('open')?closeMenu(false):openMenu();};
   document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>closeMenu(false)));
   addEventListener('keydown',(e)=>{if(e.key==='Escape'&&hdr.classList.contains('open')){closeMenu(true);}});
-  // nav açılır menüleri (Sektörler / Kurumsal) — disclosure pattern
+  // nav açılır menüleri (Sektörler / Kurumsal) — disclosure pattern (index.html ile birebir)
   document.querySelectorAll('.navdd').forEach(dd=>{
     const btn=dd.querySelector('.dd-btn'),menu=dd.querySelector('.dd-menu');
     const open=()=>{closeAllDD();dd.classList.add('open');btn.setAttribute('aria-expanded','true');};
@@ -903,72 +637,44 @@
     dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))close(false);});
   });
   document.addEventListener('click',e=>{if(!e.target.closest('.navdd'))closeAllDD();});
-  // reveal — geometry-based (works no matter which element is the scroller);
-  // interval safety net guarantees no section stays hidden after an anchor jump.
-  const reveals=[...document.querySelectorAll('.reveal')];
-  let raf=0;
-  function showReveals(){raf=0;const vh=innerHeight;let remaining=false;
-    for(const el of reveals){if(!el.classList.contains('in')){
-      if(el.getBoundingClientRect().top<vh*0.92)el.classList.add('in');else remaining=true;}}
-    return remaining;}
-  const kick=()=>{if(!raf)raf=requestAnimationFrame(showReveals)};
-  addEventListener('scroll',kick,{passive:true,capture:true});
-  document.addEventListener('scroll',kick,{passive:true,capture:true});
-  addEventListener('resize',kick,{passive:true});
-  addEventListener('load',showReveals);
-  const iv=setInterval(()=>{if(!showReveals())clearInterval(iv);},250);
-  setTimeout(()=>{reveals.forEach(el=>el.classList.add('in'));clearInterval(iv);},3000);
-  showReveals();
-  // istatistik sayaçları (görünüme girince 0'dan dolar; reduced-motion'da anında)
-  const counters=[...document.querySelectorAll('[data-count]')];
-  const redM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fmt=(el,v)=>{el.textContent=(el.dataset.prefix||'')+v.toLocaleString('tr-TR')+(el.dataset.suffix||'');};
-  const io=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting)return; io.unobserve(e.target);
-    const el=e.target,end=+el.dataset.count;
-    if(redM){fmt(el,end);return;}
-    const t0=performance.now(),D=1400;
-    (function tick(t){const k=Math.min(1,(t-t0)/D),ease=1-Math.pow(1-k,3);
-      fmt(el,Math.round(end*ease)); if(k<1)requestAnimationFrame(tick);})(t0);
-  }),{threshold:0.4});
-  counters.forEach(el=>io.observe(el));
-  // hareket azaltma tercihi: kart videosunu durdur
-  const prm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(prm) document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();});
-  // videolar görünürlüğe yakınken yüklenir (mobilde 5 MB tasarruf); PRM'de poster kalır
-  const lazyVids=[...document.querySelectorAll('video source[data-src]')].map(sr=>sr.closest('video'));
-  const loadVid=v=>{v.querySelectorAll('source[data-src]').forEach(sr=>{sr.src=sr.dataset.src;sr.removeAttribute('data-src');});v.load();if(v.hasAttribute('autoplay')&&!prm)v.play().catch(()=>{});};
-  if('IntersectionObserver' in window){const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vio.unobserve(e.target);loadVid(e.target);}}),{rootMargin:'300px 0px'});lazyVids.forEach(v=>vio.observe(v));}
-  else lazyVids.forEach(loadVid);
-  document.getElementById('yr').textContent=new Date().getFullYear();
-
-  // marka seçimi: kart/hero/filtre → Ürünler + Vitrin o markaya süzülür; #marka=<b> derin bağlantı
+  const yil=new Date().getFullYear(),az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent=yil;
+  // yıl sayısı kuruluş yılından hesaplanır (JS yoksa HTML'deki değer kalır)
+  document.querySelectorAll('[data-kurulus]').forEach(el=>{el.textContent=yil-(+el.dataset.kurulus);});
+  // telefonda alt çubuk: girişteki düğmeler tam görünmüyorsa gelir
+  new IntersectionObserver(([e])=>document.documentElement.classList.toggle('sb-show',e.intersectionRatio<1),{threshold:[0,1]}).observe(document.getElementById('girisEylem'));
+  // boru hattından ısı bir kez geçer
+  const gor=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('gordu');gor.unobserve(e.target);}}),{threshold:.2});
+  document.querySelectorAll('[data-gor]').forEach(e=>gor.observe(e));
+  // film: yaklaşınca iner, ekrandan çıkınca durur, ziyaretçi durdurduysa kendiliğinden başlamaz
+  const film=document.getElementById('film'),dur=document.getElementById('filmDur');let elle=az;
+  const indir=()=>{const s=film.querySelector('source[data-src]');if(s){s.src=s.dataset.src;s.removeAttribute('data-src');film.load();}};
+  const etiket=()=>{dur.textContent=film.paused?'Oynat':'Durdur';};
+  if(az)film.removeAttribute('autoplay');
+  film.addEventListener('play',etiket);film.addEventListener('pause',etiket);etiket();
+  dur.addEventListener('click',()=>{if(film.paused){elle=false;indir();film.play().catch(()=>{});}else{elle=true;film.pause();}});
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!elle){indir();film.play().catch(()=>{});}}else film.pause();},{rootMargin:'240px 0px'}).observe(film);
+  // marka seçimi: filtre düğmeleri + #marka=<b> derin bağlantı
   (()=>{
-    const BR={borsah:{h:'BORŞAH BORU ürünleri.',p:'Paslanmaz çelik boru: dikişli, tavlı, kangal ve oval profiller.'},
-              isisah:{h:'ISIŞAH ENDÜSTRİYEL ürünleri.',p:'Sanayi tipi rezistanstan endüstriyel fırına, kanal tipi ve mobil ısıtıcılara.'},
-              salmex:{h:'SALMEX ürünleri.',p:'Yoğuşmalı kombi ve kazanlar için sarmal eşanjör boruları ve eşanjör aileleri.'}};
-    const DEF={h:'Üretim yelpazesi.',p:'Gerçek ürün gruplarımızdan bir seçki: hammadde borusundan bitmiş ısıtma sistemine.'};
-    const cards=[...document.querySelectorAll('#urunler .card')];
-    const H=document.getElementById('urH'),Pp=document.getElementById('urP');
-    function apply(b,scroll){
-      b=BR[b]?b:'';
-      document.documentElement.dataset.marka=b;
-      document.querySelectorAll('.brandcard').forEach(c=>c.classList.toggle('sel',c.dataset.b===b));
-      document.querySelectorAll('.bfilter button').forEach(x=>x.setAttribute('aria-selected',String((x.dataset.b||'')===b)));
-      cards.forEach(c=>c.classList.toggle('off',!!b&&c.dataset.b!==b));
-      const t=b?BR[b]:DEF; H.textContent=t.h; Pp.textContent=t.p;
-      if(b) history.replaceState(null,'','#marka='+b); else if(location.hash.startsWith('#marka=')) history.replaceState(null,'',location.pathname);
-      if(scroll) document.getElementById('urunler').scrollIntoView({behavior:'smooth',block:'start'});
+    const BR={borsah:{h:'BORŞAH BORU ürünleri',p:'Paslanmaz çelik boru: dikişli, tavlı, kangal ve oval profiller.'},
+              isisah:{h:'ISIŞAH ENDÜSTRİYEL ürünleri',p:'Sanayi tipi rezistanstan endüstriyel fırına, kanal tipi ve mobil ısıtıcılara.'},
+              salmex:{h:'SALMEX ürünleri',p:'Yoğuşmalı kombi ve kazanlar için sarmal eşanjör boruları ve eşanjör aileleri.'}};
+    const H=document.getElementById('urH'),P=document.getElementById('urP'),DEF={h:H.textContent,p:P.textContent};
+    const kart=[...document.querySelectorAll('#urunler .card')],dgm=[...document.querySelectorAll('.bfilter button')];
+    function sec(b,git){
+      b=BR[b]?b:'';const t=b?BR[b]:DEF;
+      dgm.forEach(x=>x.setAttribute('aria-selected',String((x.dataset.b||'')===b)));
+      kart.forEach(c=>c.classList.toggle('off',!!b&&c.dataset.b!==b));
+      H.textContent=t.h;P.textContent=t.p;
+      if(b)history.replaceState(null,'','#marka='+b);else if(location.hash.startsWith('#marka='))history.replaceState(null,'',location.pathname);
+      if(git)document.getElementById('urunler').scrollIntoView({behavior:az?'auto':'smooth',block:'start'});
     }
-    document.querySelectorAll('.brandcard .bhint').forEach(btn=>{
-      btn.addEventListener('click',()=>apply(btn.dataset.b,true));
-    });
-    document.querySelectorAll('.bfilter button').forEach(x=>x.addEventListener('click',()=>apply(x.dataset.b||'',false)));
-    document.querySelectorAll('.hero .hlogos button[data-b]').forEach(x=>x.addEventListener('click',()=>apply(x.dataset.b,true)));
-    const rd=()=>{ const m=location.hash.match(/^#marka=([a-z]+)$/); return m?m[1]:null; };
-    if(rd()) apply(rd(),false);
-    addEventListener('hashchange',()=>{ const b=rd(); if(b) apply(b,true); });
+    dgm.forEach(x=>x.addEventListener('click',()=>sec(x.dataset.b||'',false)));
+    const oku=()=>{const m=location.hash.match(/^#marka=([a-z]+)$/);return m?m[1]:null;};
+    if(oku())sec(oku(),true);
+    addEventListener('hashchange',()=>{const b=oku();if(b)sec(b,true);});
   })();
 </script>
+<script type="module" src="assets/js/celik.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 # Çalıştır: python3 tools/build-category-pages.py  (repo kökünden veya tools/ içinden)
 import json, pathlib, re, subprocess
 from urllib.parse import quote
-from pagegen import ROOT, page, ORG
+from pagegen import ROOT, page, ORG, cumle, etiketler, raf_dizi
 
 def img_size(rel_path):
     """Görselin GERÇEK piksel boyutu (macOS 'sips' ile, yeni bağımlılık eklemeden).
@@ -39,14 +39,20 @@ ISISAH = _by_brand('isisah')
 SALMEX = _by_brand('salmex')
 BORSAH = _by_brand('borsah')
 
-def cards(src, keys):
-    out = ['<div class="katgrid reveal">']
-    for k in keys:
-        h, p, chips = src[k]
-        chipstr = ''.join(f'<span>{c}</span>' for c in chips)
-        out.append(f'<article class="katcard"><h3>{h}</h3><p>{p}</p><div class="chips">{chipstr}</div></article>')
-    out.append('</div>')
-    return '\n'.join(out)
+def sade(t):
+    return t.replace('iklimlendirme çözümleri.', 'iklimlendirme sistemleri.').replace('iklimlendirme çözümleri', 'iklimlendirme')
+
+def cards(src, keys, vis_img=''):
+    """Ürünler çelik rafta; ada tıklayınca showroom o ürünü açar. Girişteki ürün hemen altta yinelenmesin diye
+    ilk sıranın sonuna alınır. Tek ürünlü sayfada (BOYKUR) görsel zaten girişte: düz satır kalır."""
+    if len(keys) == 1:
+        h, p, chips = src[keys[0]]
+        return f'<div class="katgrid"><article class="katcard"><h3>{cumle(h)}</h3><p>{p}</p><div class="chips">{etiketler(chips)}</div></article></div>'
+    keys = list(keys)
+    if f'/{keys[0]}.webp' in vis_img:
+        n = 3 if len(keys) in (3, 9) else 2
+        keys = keys[1:n] + keys[:1] + keys[n:]
+    return raf_dizi([(k, sade(cumle(src[k][0])), sade(src[k][1]), src[k][2], f'urunler.html#urun={k}', '') for k in keys])
 
 def breadcrumb_ld(name, url):
     return ('{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
@@ -62,26 +68,9 @@ def collection_ld(name, url, desc, items, brandname):
             '"isPartOf":{"@type":"WebSite","name":"ISIŞAH GROUP","url":"https://isisah.com.tr/"},'
             '"mainEntity":{"@type":"ItemList","itemListElement":['+li+']}}')
 
-KATGRID_CSS = '''
-  .katgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
-  .katcard{border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:24px;background:linear-gradient(165deg,rgba(16,16,24,.9),rgba(4,4,8,.95))}
-  .katcard h3{font-size:1.08rem;margin:0}
-  .katcard p{color:var(--steel);font-size:.92rem;margin-top:10px;line-height:1.55}
-  .katcard .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .katcard .chips span{font-family:var(--tech);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:40px;padding:5px 10px}
-  .hubgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:10px}
-  .hubcard{display:flex;flex-direction:column;gap:8px;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:22px;background:linear-gradient(165deg,rgba(16,16,24,.9),rgba(4,4,8,.95));transition:border-color 200ms}
-  .hubcard:hover{border-color:var(--vio1)}
-  .hubcard b{font-size:1rem}
-  .hubcard span{color:var(--muted);font-size:.86rem}
-  @media(max-width:900px){.katgrid{grid-template-columns:1fr 1fr}.hubgrid{grid-template-columns:1fr}}
-  @media(max-width:640px){.katgrid{grid-template-columns:1fr}}
-  .pgcta-mail{margin-top:14px;color:var(--steel);font-size:.92rem}
-  .pgcta-mail a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-'''
 
 def cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
-             secim_kriterleri=None, teklif_bilgileri=None, extra_body='', after_intro=''):
+             secim_kriterleri=None, teklif_bilgileri=None, extra_body='', after_intro='', vis_img=''):
     # after_intro: giriş/CTA bölümünden hemen sonra gelen özel blok (ör. SALMEX patlatma).
     # secim_kriterleri / teklif_bilgileri: veri yok (CC-3) — hiçbir çağrı bunları şu an geçmiyor.
     # Şirketten gerçek "nasıl seçilir" kriterleri / teklif için istenen bilgi listesi gelmeden
@@ -92,8 +81,8 @@ def cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
     if secim_kriterleri:
         lis = ''.join(f'<li>{x}</li>' for x in secim_kriterleri)
         extra += f'''
-<section class="pad" style="padding-top:0">
-  <div class="wrap prose" style="max-width:820px">
+<section class="pad">
+  <div class="wrap prose">
     <h2>Nasıl seçilir?</h2>
     <ul>{lis}</ul>
   </div>
@@ -101,37 +90,36 @@ def cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
     if teklif_bilgileri:
         lis = ''.join(f'<li>{x}</li>' for x in teklif_bilgileri)
         extra += f'''
-<section class="pad" style="padding-top:0">
-  <div class="wrap prose" style="max-width:820px">
+<section class="pad">
+  <div class="wrap prose">
     <h2>Teklif için gerekli bilgiler</h2>
     <ul>{lis}</ul>
   </div>
 </section>'''
     return f'''
-<style>{KATGRID_CSS}</style>
-<section class="pad" style="padding-top:30px">
-  <div class="wrap prose" style="max-width:900px">
+<section class="pad">
+  <div class="wrap prose">
     <p>{intro_p}</p>
     <div class="pgcta">
-      <a class="btn" href="teklif.html?konu={slug_noext}">Teklif İste <span>→</span></a>
-      <a class="btn ghost" href="urunler.html#hol={holkey}">3B Showroom'da incele</a>
+      <a class="btn" href="teklif.html?konu={slug_noext}">Teklif iste</a>
+      <a class="btn ghost" href="urunler.html#hol={holkey}">3B showroom'da incele</a>
       <a class="btn ghost" href="tel:+902242610527">Ara</a>
     </div>
     <p class="pgcta-mail">veya e-posta ile yazın: <a href="mailto:info@isisah.com.tr?subject={mail_subject}">info@isisah.com.tr</a></p>
   </div>
 </section>
 {after_intro}
-<section class="pad" style="padding-top:0">
+<section class="pad">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Ürün gamı.</h2><p>{len(keys)} ürün · tam teknik detay ve 3B görünüm için showroom'a geçin.</p></div>
-    {cards(src, keys)}
+    <div class="sec-head"><h2>Ürün gamı</h2><p>{len(keys)} ürün. Teknik detay ve 3B görünüm showroom'da.</p></div>
+    {cards(src, keys, vis_img)}
   </div>
 </section>
 {extra}{extra_body}
-<section class="pad" style="padding-top:0">
+<section class="pad">
   <div class="wrap">
-    <div class="pgcta reveal">
-      <a class="btn ghost sc" href="{brandhub}">{brandhubname} markasının tamamı <span>→</span></a>
+    <div class="pgcta">
+      <a class="btn ghost sc" href="{brandhub}">{brandhubname} markasının tamamı</a>
       <a class="btn ghost" href="hakkimizda.html">Hakkımızda</a>
       <a class="btn ghost" href="index.html#iletisim">İletişim</a>
     </div>
@@ -148,10 +136,10 @@ def build_cat(slug, holkey, title, desc, kick, h1, lead, intro_p, src, keys, bra
     h1_plain = h1.replace('<br>',' ')
     ld = '[' + collection_ld(h1_plain, url, desc, items, brandhubname) + ',' + breadcrumb_ld(h1_plain, url) + ']'
     body = cat_body(h1, slug_noext, holkey, brandhub, brandhubname, intro_p, src, keys,
-                     secim_kriterleri, teklif_bilgileri, extra_body, after_intro)
+                     secim_kriterleri, teklif_bilgileri, extra_body, after_intro, vis_img)
     w, h = img_size(vis_img)  # gerçek piksel boyutu (sips) — okunamazsa eski 1200x800 varsayılanına düş
     dims = f'width="{w}" height="{h}"' if w and h else 'width="1200" height="800"'
-    vis = f'<img src="{vis_img}" alt="{vis_alt}" loading="eager" {dims}><span class="tag">{brandhubname}</span>'
+    vis = f'<img src="{vis_img}" alt="{vis_alt}" loading="eager" {dims}>'
     og_src = og_image or vis_img
     ow, oh = img_size(og_src)
     og_w, og_h = (ow, oh) if ow and oh else (1200, 630)
@@ -159,35 +147,39 @@ def build_cat(slug, holkey, title, desc, kick, h1, lead, intro_p, src, keys, bra
                                  og_image=og_src, og_w=og_w, og_h=og_h, head_extra=head_extra), encoding='utf-8')
     return len(title), len(desc)
 
+# Marka sayfasındaki sektör kartlarının görselleri
+HUB = {'sanayi-tipi-rezistans.html': 'rezistans', 'endustriyel-mutfak-isiticilari.html': 'izgara', 'beyaz-esya-isiticilari.html': 'beyaz',
+       'agir-sanayi-isiticilari.html': 'firin', 'endustriyel-isitma-klima-santrali.html': 'kanal', 'demiryolu-isiticilari.html': 'tren',
+       'savunma-sanayi-isitma-sistemleri.html': 'gemi', 'boya-kurutma-firini.html': 'boykur'}
+
 def build_hub(slug, title, desc, kick, h1, lead, intro_p, spokes, doorkey, logo, vis_img, vis_alt):
     url = f'https://isisah.com.tr/{slug}'
     slug_noext = slug[:-5] if slug.endswith('.html') else slug
     mail_subject = quote(f'Teklif Talebi · {h1}')
-    cardsHtml = ''.join(f'<a class="hubcard reveal" href="{s[0]}"><b>{s[1]}</b><span>{s[2]}</span></a>' for s in spokes)
+    cardsHtml = raf_dizi([(HUB[s[0]], cumle(s[1]), s[2] + '.', None, s[0], '') for s in spokes])
     body = f'''
-<style>{KATGRID_CSS}</style>
-<section class="pad" style="padding-top:30px">
-  <div class="wrap prose" style="max-width:900px">
+<section class="pad">
+  <div class="wrap prose">
     <p>{intro_p}</p>
     <div class="pgcta">
-      <a class="btn" href="teklif.html?konu={slug_noext}">Teklif İste <span>→</span></a>
-      <a class="btn ghost sc" href="urunler.html#marka={doorkey}">3B Showroom'da marka kapısını aç</a>
+      <a class="btn" href="teklif.html?konu={slug_noext}">Teklif iste</a>
+      <a class="btn ghost sc" href="urunler.html#marka={doorkey}">3B showroom'da marka kapısını aç</a>
       <a class="btn ghost" href="tel:+902242610527">Ara</a>
     </div>
     <p class="pgcta-mail">veya e-posta ile yazın: <a href="mailto:info@isisah.com.tr?subject={mail_subject}">info@isisah.com.tr</a></p>
   </div>
 </section>
-<section class="pad" style="padding-top:0">
+<section class="pad">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Ürün gamları.</h2><p>Kategoriye göre incele, showroom'da 3B gör.</p></div>
-    <div class="hubgrid">{cardsHtml}</div>
+    <div class="sec-head"><h2>Ürün gamları</h2><p>Kategoriye göre incele, showroom'da 3B gör.</p></div>
+    {cardsHtml}
   </div>
 </section>
-<section class="pad" style="padding-top:0">
+<section class="pad">
   <div class="wrap">
-    <div class="pgcta reveal">
+    <div class="pgcta">
       <a class="btn ghost" href="hakkimizda.html">Hakkımızda</a>
-      <a class="btn ghost" href="vizyon-misyon.html">Vizyon &amp; Misyon</a>
+      <a class="btn ghost" href="vizyon-misyon.html">Vizyon ve misyon</a>
       <a class="btn ghost" href="index.html#iletisim">İletişim</a>
     </div>
   </div>
@@ -197,10 +189,10 @@ def build_hub(slug, title, desc, kick, h1, lead, intro_p, spokes, doorkey, logo,
           '"isPartOf":{"@type":"WebSite","name":"ISIŞAH GROUP","url":"https://isisah.com.tr/"}}') + ',' + breadcrumb_ld(h1, url) + ']'
     w, h = img_size(vis_img)  # gerçek piksel boyutu (sips) — okunamazsa eski 1200x800 varsayılanına düş
     dims = f'width="{w}" height="{h}"' if w and h else 'width="1200" height="800"'
-    vis = f'<img src="{vis_img}" alt="{vis_alt}" loading="eager" {dims}><span class="tag">{h1}</span>'
+    vis = f'<img src="{vis_img}" alt="{vis_alt}" loading="eager" {dims}>'
     og_w, og_h = (w, h) if w and h else (1200, 630)
     (ROOT/slug).write_text(page(slug, title, desc, kick, h1, lead, body, ld, vis,
-                                 og_image=vis_img, og_w=og_w, og_h=og_h), encoding='utf-8')
+                                 og_image='assets/img/fabrika-genel.webp', og_w=1400, og_h=788), encoding='utf-8')
     return len(title), len(desc)
 
 # G4: index.html'in eski #demiryolu bölümünden VERBATİM taşınan zaman çizelgesi + test/malzeme kutuları
@@ -208,10 +200,10 @@ def build_hub(slug, title, desc, kick, h1, lead, intro_p, spokes, doorkey, logo,
 # "Referanslar" listesi (railrefs) buraya taşınMADI — H tarafından zaten #kurumsal'a "Referanslarımızdan"
 # olarak taşındı; burada tekrarlanırsa aynı liste iki yerde mükerrer olur.
 DEMIRYOLU_EXTRA = '''
-<section class="pad" style="padding-top:0">
+<section class="pad">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Proje geçmişi.</h2><p>1986'dan bugüne demiryolu projelerimiz.</p></div>
-    <div class="railtime reveal">
+    <div class="sec-head"><h2>Proje geçmişi</h2><p>1986'dan bugüne demiryolu projelerimiz.</p></div>
+    <div class="railtime">
       <div class="row"><span class="yr">1986</span><span class="tx"><b>TÜVASAŞ TIJ Projesi:</b> yolcu vagonları pencere altı ısıtma üniteleri.</span></div>
       <div class="row"><span class="yr">1995</span><span class="tx"><b>TÜVASAŞ TVS 2000:</b> vagon altı (şasi) ısıtıcılar.</span></div>
       <div class="row"><span class="yr">2009-10</span><span class="tx"><b>TÜLOMSAŞ Projesi:</b> lokomotif rezistans üniteleri.</span></div>
@@ -229,12 +221,12 @@ DEMIRYOLU_EXTRA = '''
       <div class="row"><span class="yr">2023-26</span><span class="tx"><b>TÜRASAŞ EMU 225:</b> yolcu, vestibül ve makinist ısıtıcıları.</span></div>
       <div class="row"><span class="yr">2025-26</span><span class="tx"><b>İstanbul Metro:</b> klima ve koltuk altı ısıtıcıları.</span></div>
       <div class="row"><span class="yr">2026</span><span class="tx"><b>Samsun Projesi:</b> tramvay koltuk düzenine özel elektrikli ısıtıcılar.</span></div>
-      <div class="row"><span class="yr">·</span><span class="tx"><b>Havalimanı Treni Projesi:</b> raylı araç ısıtıcı üniteleri.</span></div>
+      <div class="row"><span class="yr"></span><span class="tx"><b>Havalimanı Treni Projesi:</b> raylı araç ısıtıcı üniteleri.</span></div>
     </div>
 
     <div class="railcols">
-      <div class="railbox reveal">
-        <h3>Standart Testler</h3>
+      <div class="railbox">
+        <h3>Standart testler</h3>
         <ul>
           <li>Güç testi ve izolasyon direnci testi</li>
           <li>Yüksek gerilimde kaçak akım (dielektrik) testi</li>
@@ -243,8 +235,8 @@ DEMIRYOLU_EXTRA = '''
           <li>Yüzey/ısıtıcı sıcaklık ve IP seviye testleri; fan gürültü seviyesi (desibel) ölçümü</li>
         </ul>
       </div>
-      <div class="railbox reveal" data-d="2">
-        <h3>Malzeme Seçimi</h3>
+      <div class="railbox">
+        <h3>Malzeme seçimi</h3>
         <ul>
           <li>Korozyona dayanıklı AISI 304 / AISI 316 sac parçalar</li>
           <li>Isıya dayanıklı cam elyaf izoleli, alev geciktirici 3GKW / 4GKW kablolar</li>
@@ -270,7 +262,7 @@ sizes.append(build_cat('sanayi-tipi-rezistans.html', 'isisah_rezistans',
     'Sanayi Tipi Rezistans Üreticisi · Flanşlı, Daldırma | ISIŞAH',
     '1982\'den beri Bursa DOSAB\'da sanayi tipi rezistans: flanşlı, daldırma, boru tipi, özel tip flanş ve proses rezistansları. ISO 9001:2015, yerli üretim.',
     'ISIŞAH ENDÜSTRİYEL · Ürün Gamı', 'Sanayi Tipi Rezistans',
-    'Endüstriyel mutfaktan proses hatlarına: flanşlı, daldırma ve boru tipi rezistanslar · DOSAB Bursa\'da tasarım ve üretim.',
+    'Endüstriyel mutfaktan proses hatlarına: flanşlı, daldırma ve boru tipi rezistanslar. DOSAB Bursa\'da tasarım ve üretim.',
     'ISIŞAH, 1982\'den beri Bursa DOSAB\'da sanayi tipi rezistans üretir. Flanşlı, daldırma ve boru tipi ısıtıcı elemanlar; endüstriyel mutfak, fırın ve proses hatları için tasarlanır. Tüm gam ISO 9001:2015 kalite yönetim sistemi altında, yerli üretimle çıkar.',
     ISISAH, ['rezistans','izgara','fritoz','bulasik','makarna','defrost','firinrez','ocak','proses'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
@@ -342,7 +334,7 @@ sizes.append(build_cat('boya-kurutma-firini.html', 'isisah_otomotiv',
     'BOYKUR: Tofaş Ar-Ge işbirliğiyle geliştirilen, bilgisayar kontrollü, mobil infrared oto boya kurutma makinesi. Oto servis ve karoser atölyeleri için.',
     'ISIŞAH · OTOMOTİV', 'Boya Kurutma Fırını · BOYKUR',
     'Tofaş Ar-Ge işbirliğiyle geliştirilen infrared oto boya kurutma.',
-    'BOYKUR, Türkiye\'de ilk yerli imalat patentli infrared teknolojili oto boya kurutma ünitesidir · Tofaş Ar-Ge işbirliğiyle geliştirilmiştir. Bilgisayar kontrollü, mobil gövdeli sistem oto servis ve karoser atölyeleri için tasarlanmıştır.',
+    'BOYKUR, Türkiye\'de ilk yerli imalat patentli infrared teknolojili oto boya kurutma ünitesidir. Tofaş Ar-Ge işbirliğiyle geliştirilmiştir. Bilgisayar kontrollü, mobil gövdeli sistem oto servis ve karoser atölyeleri için tasarlanmıştır.',
     ISISAH, ['boykur'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
     'assets/products/boykur.webp','BOYKUR infrared boya kurutma · ISIŞAH'))
@@ -377,7 +369,7 @@ sizes.append(build_hub('isisah-endustriyel.html',
     '1982\'den beri Bursa DOSAB\'da endüstriyel rezistans: mutfak, beyaz eşya, HVAC, ağır sanayi, demiryolu, savunma ve otomotiv için 8 ürün gamı.',
     'ISIŞAH GROUP · Marka', 'ISIŞAH ENDÜSTRİYEL',
     '8 ürün gamı, tek marka: mutfaktan savunma sanayine ısıtma elemanları.',
-    'ISIŞAH ENDÜSTRİYEL, 1982\'den beri Bursa DOSAB\'da sanayi tipi rezistans ve ısıtma sistemleri üretir. Ürün gamı endüstriyel mutfak, beyaz eşya, ağır sanayi, iklimlendirme (HVAC), demiryolu, savunma sanayi ve otomotiv sektörlerine uzanır · sekiz farklı uygulama alanında, tek marka altında.',
+    'ISIŞAH ENDÜSTRİYEL, 1982\'den beri Bursa DOSAB\'da sanayi tipi rezistans ve ısıtma sistemleri üretir. Ürün gamı endüstriyel mutfak, beyaz eşya, ağır sanayi, iklimlendirme (HVAC), demiryolu, savunma sanayi ve otomotiv sektörlerine uzanır; sekiz farklı uygulama alanında, tek marka altında.',
     [('sanayi-tipi-rezistans.html','Sanayi Tipi Rezistans','Flanşlı, daldırma, boru tipi ve proses rezistansları'),
      ('endustriyel-mutfak-isiticilari.html','Endüstriyel Mutfak','Izgara, fritöz, bulaşık ve haşlama rezistansları'),
      ('beyaz-esya-isiticilari.html','Beyaz Eşya & Ev Aletleri','Kurutma, defrost, ocak, fırın ve disk ısıtıcıları'),
@@ -385,9 +377,9 @@ sizes.append(build_hub('isisah-endustriyel.html',
      ('endustriyel-isitma-klima-santrali.html','İklimlendirme (HVAC)','Kanal tipi, fan-coil ve klima santrali ısıtıcıları'),
      ('demiryolu-isiticilari.html','Raylı Sistemler','Araç, makas ve personel ısıtıcıları'),
      ('savunma-sanayi-isitma-sistemleri.html','Savunma Sanayi','Askeri gemi ısıtma ve iklimlendirme'),
-     ('boya-kurutma-firini.html','Otomotiv · BOYKUR','İnfrared oto boya kurutma, Tofaş Ar-Ge')],
+     ('boya-kurutma-firini.html','Otomotiv (BOYKUR)','İnfrared oto boya kurutma, Tofaş Ar-Ge')],
     'isisah','assets/catalog/logo-isisah.webp',
-    'assets/img/bina-gece-3marka.webp','ISIŞAH GROUP merkez binası · DOSAB Bursa'))
+    'assets/products/fritoz.webp','ISIŞAH ENDÜSTRİYEL boru tipi rezistans'))
 
 for t, d in sizes:
     print(f'title={t}kr desc={d}kr' + ('  !! title uzun' if t>62 else '') + ('  !! desc uzun' if d>158 else ''))
