@@ -1,0 +1,42 @@
+# Arama motoru ve yapay zekâ görünürlüğü (elle çalıştırılır):
+# 1) sitemap'teki sayfalar canlıda 200 mü, 2) sunucu yapay zekâ tarayıcılarının adını engelliyor mu,
+# 3) bildir=true ise IndexNow ile Bing ve ortaklarına bütün adresleri bildirir (anahtar dosyası kökte).
+name: Arama bildirimi ve bot denemesi
+
+on:
+  workflow_dispatch:
+    inputs:
+      bildir:
+        description: "IndexNow'a gönder"
+        type: boolean
+        default: false
+
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BILDIR: ${{ inputs.bildir }}
+      ANAHTAR: 6b30d41ffff37bfca81d8779063c57d2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sayfalar canlı mı
+        run: |
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' > /tmp/u
+          while read -r u; do printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' -m 15 "$u")" "$u"; sleep 1; done < /tmp/u
+          printf '%s anahtar dosyası\n' "$(curl -s -o /dev/null -w '%{http_code}' -m 15 "https://isisah.com.tr/$ANAHTAR.txt")"
+      - name: Yapay zekâ tarayıcıları
+        run: |
+          for a in "Mozilla/5.0" "GPTBot/1.2" "OAI-SearchBot/1.0" "ChatGPT-User/1.0" "ClaudeBot/1.0" "Claude-SearchBot/1.0" "PerplexityBot/1.0" "Google-Extended" "bingbot/2.0" "Googlebot/2.1"; do
+            printf '%s  %s\n' "$(curl -s -o /dev/null -w '%{http_code}' -m 15 -A "Mozilla/5.0 (compatible; $a)" https://isisah.com.tr/rezistans-cesitleri.html)" "$a"; sleep 2
+          done
+      - name: IndexNow
+        if: inputs.bildir
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          k=os.environ['ANAHTAR']; u=open('/tmp/u').read().split()
+          r=urllib.request.Request('https://api.indexnow.org/indexnow',json.dumps({'host':'isisah.com.tr','key':k,'keyLocation':f'https://isisah.com.tr/{k}.txt','urlList':u}).encode(),{'Content-Type':'application/json; charset=utf-8'})
+          try: print('IndexNow',urllib.request.urlopen(r,timeout=30).status,len(u),'adres')
+          except urllib.error.HTTPError as e: print('IndexNow HATA',e.code,e.read()[:300]); raise SystemExit(1)
+          PY
