@@ -139,7 +139,7 @@ if [ "${DRY_RUN:-0}" = "1" ]; then
   done
   for y in $YONLENEN; do mv "/tmp/yon_$y.html" "$OUT/showroom/$y.html"; done
   cp 404.html "$OUT/showroom/404.html"
-  for extra in sitemap.xml robots.txt llms.txt favicon.ico 404.html; do
+  for extra in sitemap.xml robots.txt llms.txt favicon.ico 404.html 6b30d41ffff37bfca81d8779063c57d2.txt; do
     [ -f "$extra" ] && cp "$extra" "$OUT/root/$extra"
   done
   rm -f /tmp/sr_urunler.html /tmp/sr_fabrika.html
@@ -166,7 +166,7 @@ done
 rm -f /tmp/root_pages.txt
 curl -sS "${CURL_FTP[@]}" -T sitemap.xml "ftp://$FTP_HOST/httpdocs/sitemap.xml"
 curl -sS "${CURL_FTP[@]}" -T robots.txt "ftp://$FTP_HOST/httpdocs/robots.txt"
-for f in llms.txt favicon.ico 404.html; do curl -sS "${CURL_FTP[@]}" -T $f "ftp://$FTP_HOST/httpdocs/$f"; done
+for f in llms.txt favicon.ico 404.html 6b30d41ffff37bfca81d8779063c57d2.txt; do curl -sS "${CURL_FTP[@]}" -T $f "ftp://$FTP_HOST/httpdocs/$f"; done
 echo "kok sayfalar guncellendi: https://isisah.com.tr/ + /hakkimizda.html + /vizyon-misyon.html"
 
 # yayın sonrası otomatik duman testi (SMOKE=0 → atla; CI ayrı adımda koşar ve sonucu iş durumuna yansıtır)
