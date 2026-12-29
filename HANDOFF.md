@@ -196,3 +196,9 @@ El yazısı 2 sayfa (IMG_9890/9891.HEIC, Downloads) → 17 madde uygulandı: her
 - **Önbellek sürümü:** sunucu önbellek süresi bildirmiyor. `inter.css` ya da `patlatma-foto.js` değişince sayfalardaki `?v=20261224` değerini de artır (şablon: `index.html` ve `tools/partials/salmex-patlatma.html`).
 - **/showroom/ altındaki eski kopyalar:** `isisah.com.tr/showroom/` ve 13 sayfanın Eylül 2026'dan kalan ham kopyası eski tasarımı gösteriyordu. `tools/deploy-ftp.sh` artık (`YONLENEN` listesi) her birinin yerine kökteki yeni sayfaya yönlendiren küçük bir sayfa koyuyor.
 - **Duman testi** yeni bölüm adlarına göre yazıldı; bağlantı koparsa iki kez yeniden dener. Playwright'ın tarayıcısı inmemişse bilgisayardaki Chrome'u kullanır.
+
+## 29 Ara 2026 — Menüde "English" ve eski /english/ adresleri
+- **İstek (Mehmetcan):** eski İngilizce adresler düzeltilsin, menüye "English" bağlantısı eklensin.
+- **Menü:** `index.html` ve `fabrika.html` menüsünde "English" İngilizce ana sayfaya gider. Demiryolu sayfasında `railway-heaters.html`'e gider (`tools/pagegen.py`, `sub`). İngilizce sayfalarda aynı yer "Türkçe" olur (`tools/build-en-pages.py`, `to_en`). Showroom (`urunler.html`) başlığına konmadı.
+- **/english/ 403'ü:** klasör 3 Ekim'den beri izin 000, Apache klasöre giremediği için `server/htaccess`'teki yönlendirme çalışmıyordu. `eski-english-klasoru.yml` iş akışı klasörün yalnız adını `english-kilitli` yapar; kilit ve dosyalar aynen kalır. Geri alma: aynı iş akışı, `islem=geri` (ve `server/lock-state.json`'daki yol). Aynı sorun `/turkish`, `/endustriyel` (403) ile `/tr`, `/market` (401, Plesk şifresi) için sürüyor, onlara dokunulmadı.
+- **Linux'ta sayfa üretimi:** üreticiler görsel ölçüsünü macOS `sips` ile okuyor; Linux'ta yoksa `og:image` ölçüleri sessizce 1200x630 olur. Aynı çıktıyı veren bir `sips` yerine geçici betik kullan.

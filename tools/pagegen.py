@@ -13,6 +13,9 @@ def sub(html, cur):
     html = html.replace('href="#top"', 'href="index.html"')
     html = re.sub(r'href="#([a-z-]+)"', r'href="index.html#\1"', html)
     html = html.replace(f'href="{cur}"', f'href="{cur}" aria-current="page"')
+    # menüdeki "English": İngilizce karşılığı olan sayfa ona, ötekiler İngilizce ana sayfaya gider
+    if cur == 'demiryolu-isiticilari.html':
+        html = html.replace('<a href="electric-heater-manufacturer-turkey.html" lang="en"', '<a href="railway-heaters.html" lang="en"')
     return html
 
 EXTRA_CSS = '''

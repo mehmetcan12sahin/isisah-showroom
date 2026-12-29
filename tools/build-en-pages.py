@@ -67,6 +67,11 @@ def to_en(html):
     # İngilizce sayfalarda menüdeki demiryolu bağlantısı İngilizce karşılığına gider
     html = html.replace('<a href="demiryolu-isiticilari.html">Railway heaters</a>',
                         '<a href="railway-heaters.html">Railway heaters</a>')
+    # menüdeki dil bağlantısı ters yöne döner: demiryolu kendi Türkçe karşılığına, ötekiler ana sayfaya
+    tr_sayfa = 'demiryolu-isiticilari.html' if f'<link rel="canonical" href="{R_URL}"' in html else 'index.html'
+    html, n = re.subn(r'<a href="[^"]+"(?: aria-current="page")? lang="en" hreflang="en">English</a>',
+                      f'<a href="{tr_sayfa}" lang="tr" hreflang="tr">Türkçe</a>', html)
+    assert n == 1, 'menüde "English" bağlantısı bulunamadı (index.html)'
     # sayaç biçimi Türkçe yerelde kalmasın
     html = html.replace("toLocaleString('tr-TR')", "toLocaleString('en-US')")
     return html.replace('<!doctype html>\n', '<!doctype html>\n' + V1_NOTE, 1)

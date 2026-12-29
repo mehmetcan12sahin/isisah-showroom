@@ -1,0 +1,62 @@
+# Eski /english/ adresleri 403 veriyordu: httpdocs/english klasörü 3 Ekim 2026'dan beri kilitli (izin 000),
+# Apache klasöre giremeyince server/htaccess'teki /english yönlendirmesine sıra gelmiyor.
+# Çözüm: klasörün yalnız ADI değişir. Kilit (000) ve içindeki dosyalar aynen kalır, hiçbir şey silinmez.
+# islem=bak   : yalnız klasörün adını ve iznini yazar (hiçbir şey değişmez).
+# islem=tasi  : english -> english-kilitli
+# islem=geri  : english-kilitli -> english
+name: Eski english klasörü (FTP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: "bak = yalnız göster, tasi = adını değiştir, geri = eski adına döndür"
+        type: choice
+        options: [bak, tasi, geri]
+        default: bak
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: false
+
+jobs:
+  klasor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HOST: clpl2.birhost.net
+      ISLEM: ${{ inputs.islem }}
+    steps:
+      - name: FTP kimliği
+        env:
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          umask 077
+          printf 'machine %s\nlogin %s\npassword %s\n' "$HOST" "$FTP_USER" "$FTP_PASS" > "$RUNNER_TEMP/netrc"
+
+      - name: Göster ve gerekiyorsa adını değiştir
+        run: |
+          set -euo pipefail
+          ftp() { curl -sS -m 30 --netrc-file "$RUNNER_TEMP/netrc" --ssl-reqd "$@"; }
+          liste() { ftp "ftp://$HOST/httpdocs/" | tr -d '\r' | grep -E ' english(-kilitli)?$' || true; }
+          echo "önce:"; liste
+          case "$ISLEM" in
+            bak) exit 0 ;;
+            tasi) ESKI=english; YENI=english-kilitli ;;
+            geri) ESKI=english-kilitli; YENI=english ;;
+          esac
+          liste | grep -qE " $ESKI\$" || { echo "!! $ESKI yok, dokunulmadı"; exit 1; }
+          if liste | grep -qE " $YENI\$"; then echo "!! $YENI zaten var, dokunulmadı"; exit 1; fi
+          ftp -o /dev/null -Q "RNFR /httpdocs/$ESKI" -Q "RNTO /httpdocs/$YENI" "ftp://$HOST/"
+          echo "sonra:"; liste
+
+      - name: Canlı kontrol (yavaş)
+        run: |
+          for p in / /english /english/ /english/aboutus/ /english/products/ /english/contact/ /english-kilitli/ /en/ /electric-heater-manufacturer-turkey.html; do
+            curl -s -o /dev/null -w "%{http_code} %{redirect_url}  $p\n" -m 15 "https://isisah.com.tr$p" || true; sleep 1
+          done
+
+      - name: Kimliği sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/netrc"
