@@ -200,6 +200,16 @@ El yazısı 2 sayfa (IMG_9890/9891.HEIC, Downloads) → 17 madde uygulandı: her
 ## 30 Ara 2026 — Menüde "English" ve eski /english/ adresleri
 - **İstek (Mehmetcan):** eski İngilizce adresler düzeltilsin, menüye "English" bağlantısı eklensin.
 - **Menü:** `index.html` ve `fabrika.html` menüsünde "English" İngilizce ana sayfaya gider. Demiryolu sayfasında `railway-heaters.html`'e gider (`tools/pagegen.py`, `sub`). İngilizce sayfalarda aynı yer "Türkçe" olur (`tools/build-en-pages.py`, `to_en`). Showroom (`urunler.html`) başlığına konmadı.
-- **/english/ 403'ü:** klasör 3 Ekim'den beri izin 000, Apache klasöre giremediği için `server/htaccess`'teki yönlendirme çalışmıyordu. `eski-english-klasoru.yml` iş akışı klasörün yalnız adını `english-kilitli` yapar; kilit ve dosyalar aynen kalır. Geri alma: aynı iş akışı, `islem=geri` (ve `server/lock-state.json`'daki yol). Aynı sorun `/turkish`, `/endustriyel` (403) ile `/tr`, `/market` (401, Plesk şifresi) için sürüyor, onlara dokunulmadı.
+- **/english/ 403'ü:** klasör 3 Ekim'den beri izin 000, Apache klasöre giremediği için `server/htaccess`'teki yönlendirme çalışmıyordu. `eski-english-klasoru.yml` iş akışı klasörün yalnız adını `english-kilitli` yapar; kilit ve dosyalar aynen kalır. Geri alma: aynı iş akışı, `islem=geri` (ve `server/lock-state.json`'daki yol). Aynı işlem sonradan `/turkish`, `/endustriyel`, `/tr`, `/market` için de yapıldı (alt bölüme bak).
 - **Linux'ta sayfa üretimi:** üreticiler görsel ölçüsünü macOS `sips` ile okuyor; Linux'ta yoksa `og:image` ölçüleri sessizce 1200x630 olur. Aynı çıktıyı veren bir `sips` yerine geçici betik kullan.
 - **Yayın (30 Ara 01:20):** klasör adı değişti, `/english/` ve altındaki adresler 301 ile İngilizce ana sayfaya gidiyor. Site yayınlandı, duman testi temiz (yalnız bilinen www uyarısı).
+
+## 30 Ara 2026: SEO ve yapay zekâ araması (ürün sayfaları)
+- **İstek (Mehmetcan):** "Senin tarafında yapabileceğin her şeyi yap. SEO ve GEO için."
+- **8 yeni sayfa:** defrost, flanşlı/daldırma, çubuk, kanal tipi, fabrika ısıtıcısı (kW hesabı), ray/makas, rezistans çeşitleri ve İngilizce `industrial-heating-elements.html`. Üretici: `tools/build-product-pages.py`, ortak parçalar `tools/katalog.py`.
+- **Teknik değerlerin tek kaynağı:** `assets/data/katalog-olculer.json` (basılı 2016 kataloğundan). Katalogda ve sitede olmayan değer yazılmaz. Fan-coil ve kombi eşanjörü sayfaları güç ve ölçü bilgisi olmadığı için açılmadı.
+- **Üretim sırası:** `build-category-pages`, `build-pages`, `build-en-pages`, `build-product-pages`, `build-teklif`, sonra `update-sitemap`.
+- **`arama-bildir.yml`:** site haritasındaki adresleri ve yapay zekâ botlarını dener, `bildir=true` ile IndexNow'a gönderir.
+- **Bot durumu (30 Ara):** GPTBot, ChatGPT-User, ClaudeBot 502 (Birhost engeli, destek metni `docs/seo-plan-2026-11-28.md`). OAI-SearchBot, Claude-SearchBot, PerplexityBot, Google-Extended, bingbot 200.
+- **Eski adresler:** `/turkish` ve `/endustriyel` 301 çalışıyor. `/tr` ve `/market` Plesk şifresi yüzünden hâlâ 401; Plesk'te "Parola korumalı dizinler"den kaldırılınca yönlendirme çalışır. `eski-english-klasoru.yml` artık bu klasörleri de alır (`klasor` girdisi).
+- **Google:** site haritası yeniden gönderildi, 8 sayfa için dizine ekleme istendi.
