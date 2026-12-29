@@ -16,6 +16,8 @@ def sub(html, cur):
     # menüdeki "English": İngilizce karşılığı olan sayfa ona, ötekiler İngilizce ana sayfaya gider
     if cur == 'demiryolu-isiticilari.html':
         html = html.replace('<a href="electric-heater-manufacturer-turkey.html" lang="en"', '<a href="railway-heaters.html" lang="en"')
+    if cur == 'rezistans-cesitleri.html':
+        html = html.replace('<a href="electric-heater-manufacturer-turkey.html" lang="en"', '<a href="industrial-heating-elements.html" lang="en"')
     return html
 
 EXTRA_CSS = '''

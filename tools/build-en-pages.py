@@ -37,6 +37,11 @@ NAV_EN = [
     ('Boya kurutma fırını', 'Paint drying unit'),
     ('SALMEX ısı eşanjörü', 'SALMEX heat exchangers'),
     ('Paslanmaz çelik boru', 'Stainless steel tube'),
+    ('Rezistans çeşitleri', 'Heating element types'),
+    ('Flanşlı ve daldırma rezistans', 'Flanged and immersion heaters'),
+    ('Defrost rezistansı', 'Defrost heaters'),
+    ('Kanal tipi ısıtıcı', 'Duct heaters'),
+    ('Fabrika ısıtıcısı', 'Portable factory heaters'),
     ('Hakkımızda', 'About us'),
     ('Ara', 'Call'),
     ('Ürünler', 'Products'), ('Sektörler', 'Sectors'),
@@ -67,8 +72,11 @@ def to_en(html):
     # İngilizce sayfalarda menüdeki demiryolu bağlantısı İngilizce karşılığına gider
     html = html.replace('<a href="demiryolu-isiticilari.html">Railway heaters</a>',
                         '<a href="railway-heaters.html">Railway heaters</a>')
+    html = html.replace('<a href="rezistans-cesitleri.html">Heating element types</a>', '<a href="industrial-heating-elements.html">Heating element types</a>')
     # menüdeki dil bağlantısı ters yöne döner: demiryolu kendi Türkçe karşılığına, ötekiler ana sayfaya
     tr_sayfa = 'demiryolu-isiticilari.html' if f'<link rel="canonical" href="{R_URL}"' in html else 'index.html'
+    if '<link rel="canonical" href="https://isisah.com.tr/industrial-heating-elements.html"' in html:
+        tr_sayfa = 'rezistans-cesitleri.html'
     html, n = re.subn(r'<a href="[^"]+"(?: aria-current="page")? lang="en" hreflang="en">English</a>',
                       f'<a href="{tr_sayfa}" lang="tr" hreflang="tr">Türkçe</a>', html)
     assert n == 1, 'menüde "English" bağlantısı bulunamadı (index.html)'
@@ -243,7 +251,7 @@ M_BRANDS = [
 ]
 
 M_FAMILIES = [
-    ('Industrial heating elements', 'Flanged, immersion, tubular and process heaters, including custom flange heaters.', 'sanayi-tipi-rezistans.html'),
+    ('Industrial heating elements', 'Flanged, immersion, tubular and process heaters, including custom flange heaters.', 'industrial-heating-elements.html'),
     ('Commercial kitchen', 'Heaters for convection ovens, fryers, dishwashers and pasta cookers.', 'endustriyel-mutfak-isiticilari.html'),
     ('Home appliances', 'Dryer, defrost, spiral hob, disc and oven heaters; dryer heaters for Arçelik and Vestel.', 'beyaz-esya-isiticilari.html'),
     ('Heavy industry', 'Heat treatment ovens with control panels, portable fan heaters (Uğur Böceği series), flanged process heater units.', 'agir-sanayi-isiticilari.html'),
@@ -252,6 +260,8 @@ M_FAMILIES = [
     ('Defence', 'Blast heaters, baseboard convector heaters and NBC-compatible AHU integration for naval platforms.', 'savunma-sanayi-isitma-sistemleri.html'),
     ('Automotive', 'BOYKUR: infrared, computer-controlled mobile car paint drying unit, developed with Tofaş R&amp;D.', 'boya-kurutma-firini.html'),
 ]
+
+EN_SAYFA = ('railway-heaters.html', 'industrial-heating-elements.html')
 
 M_REFS = ('TÜVASAŞ · TÜLOMSAŞ · TÜRASAŞ · Durmazlar · Bozankaya · MERAK · Safkar · Yazkar · Elite KL · Eltesan · '
           'CSR MNG · Air Trade Centre · Heinen &amp; Hopman · Hispacold · Alfa Laval · Bronswerk · Erdemir · Eti Maden · '
@@ -274,8 +284,8 @@ M_CERTS = ['TS EN ISO 9001:2015 quality management system (ISO 9001 certified si
 def manufacturer():
     subj = 'Quote%20request%20from%20isisah.com.tr'
     brands = raf_dizi([(i, h, p, c, None, '') for i, (h, p, c) in zip(B_IMG, M_BRANDS)], 'en')
-    fams = raf_dizi([(i, h, p, None, None, f'<p><a href="{u}"' + ('' if u.startswith('railway') else ' hreflang="tr"') +
-                      f'>{"Details" if u.startswith("railway") else "Details (in Turkish)"}</a></p>')
+    fams = raf_dizi([(i, h, p, None, None, f'<p><a href="{u}"' + ('' if u in EN_SAYFA else ' hreflang="tr"') +
+                      f'>{"Details" if u in EN_SAYFA else "Details (in Turkish)"}</a></p>')
                      for i, (h, p, u) in zip(F_IMG, M_FAMILIES)], 'en')
     miles = '\n'.join(f'      <div class="row"><span class="yr">{y}</span><span class="tx">{t}</span></div>' for y, t in M_MILESTONES)
     body = f'''
@@ -354,7 +364,7 @@ def manufacturer():
                 'Electric heater manufacturer in Turkey',
                 'Industrial heating elements, heat exchangers and stainless steel tube from one group, made in Bursa since 1982.',
                 body, ld, vis, og_image='assets/img/fabrika-genel.webp', og_w=w, og_h=h,
-                head_extra='\n<link rel="alternate" hreflang="en" href="' + M_URL + '" />', dil='en')
+                head_extra='\n<link rel="alternate" hreflang="tr" href="https://isisah.com.tr/" />\n<link rel="alternate" hreflang="en" href="' + M_URL + '" />\n<link rel="alternate" hreflang="x-default" href="https://isisah.com.tr/" />', dil='en')
     (ROOT / M_SLUG).write_text(to_en(html), encoding='utf-8')
     return M_SLUG, len(M_TITLE), len(M_DESC)
 

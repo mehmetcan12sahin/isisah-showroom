@@ -28,6 +28,9 @@ RewriteRule ^ https://isisah.com.tr%{REQUEST_URI} [R=301,L,NE]
 <IfModule mod_alias.c>
 RedirectMatch 404 (?i)^/(wp-admin|wp-includes|wp-content|wp-json|yedek|wordpress-backups|cgi-bin)(/|$)
 RedirectMatch 301 (?i)^/english(/.*)?$ https://isisah.com.tr/electric-heater-manufacturer-turkey.html
+RedirectMatch 301 (?i)^/turkish(/.*)?$ https://isisah.com.tr/
+RedirectMatch 301 (?i)^/endustriyel(/.*)?$ https://isisah.com.tr/isisah-endustriyel.html
+RedirectMatch 301 (?i)^/market(/.*)?$ https://isisah.com.tr/showroom/urunler.html
 </IfModule>
 # END lockdown
 
@@ -46,11 +49,12 @@ RedirectMatch 301 (?i)^/isisah/(iletisim|musterihizmetleri|oneri)\.php$ https://
 RedirectMatch 301 (?i)^/(urunler|urunler-2|kullanim-alanlari)/?$ https://isisah.com.tr/showroom/urunler.html
 RedirectMatch 301 (?i)^/tr/(urunler\.html|katalog(/.*)?|market(/.*)?)$ https://isisah.com.tr/showroom/urunler.html
 RedirectMatch 301 (?i)^/isisah/urunlerimiz\.php$ https://isisah.com.tr/showroom/urunler.html
-RedirectMatch 301 (?i)^/tup-rezistanslar/?$ https://isisah.com.tr/sanayi-tipi-rezistans.html
+RedirectMatch 301 (?i)^/tup-rezistanslar/?$ https://isisah.com.tr/cubuk-rezistans.html
 RedirectMatch 301 (?i)^/borular/?$ https://isisah.com.tr/paslanmaz-celik-boru-ureticisi.html
-RedirectMatch 301 (?i)^/kanal-tip-elektrikli-isitma-uniteleri/?$ https://isisah.com.tr/endustriyel-isitma-klima-santrali.html
+RedirectMatch 301 (?i)^/kanal-tip-elektrikli-isitma-uniteleri/?$ https://isisah.com.tr/kanal-tipi-elektrikli-isitici.html
 RedirectMatch 301 (?i)^/oto-boya-kurutma-sistemleri/?$ https://isisah.com.tr/boya-kurutma-firini.html
-RedirectMatch 301 (?i)^/(mobil-elektrikli-isitma-uniteleri|muhendislik-projeleri)/?$ https://isisah.com.tr/isisah-endustriyel.html
+RedirectMatch 301 (?i)^/mobil-elektrikli-isitma-uniteleri/?$ https://isisah.com.tr/elektrikli-fabrika-isitici.html
+RedirectMatch 301 (?i)^/muhendislik-projeleri/?$ https://isisah.com.tr/isisah-endustriyel.html
 RedirectMatch 301 (?i)^/isisah/(barbeku|camasir|firin|fritoz|ocak|radyator|sofben|tost|utu)\.php$ https://isisah.com.tr/beyaz-esya-isiticilari.html
 RedirectMatch 301 (?i)^/en(/.*)?$ https://isisah.com.tr/electric-heater-manufacturer-turkey.html
 RedirectMatch 301 (?i)^/(tr(/.*)?|isisah(/.*)?|referanslar/?|merhaba-dunya/?|category/.*|20[0-9][0-9]/.*|ie\.html|lightbox/.*)$ https://isisah.com.tr/

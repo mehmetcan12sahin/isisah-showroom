@@ -8,6 +8,7 @@
 import json, pathlib, re, subprocess
 from urllib.parse import quote
 from pagegen import ROOT, page, ORG, cumle, etiketler, raf_dizi
+from katalog import OLCU, STIL, tablo, raf, sss, sss_ld, bolum, basli
 
 def img_size(rel_path):
     """Görselin GERÇEK piksel boyutu (macOS 'sips' ile, yeni bağımlılık eklemeden).
@@ -175,6 +176,7 @@ def build_hub(slug, title, desc, kick, h1, lead, intro_p, spokes, doorkey, logo,
     {cardsHtml}
   </div>
 </section>
+{E_HUB}
 <section class="pad">
   <div class="wrap">
     <div class="pgcta">
@@ -255,6 +257,81 @@ HREFLANG_RAYLI = ('\n<link rel="alternate" hreflang="tr" href="https://isisah.co
                   '\n<link rel="alternate" hreflang="en" href="https://isisah.com.tr/railway-heaters.html" />'
                   '\n<link rel="alternate" hreflang="x-default" href="https://isisah.com.tr/demiryolu-isiticilari.html" />')
 
+# ---------------- katalog ölçüleri ve soru-cevap (kaynak: basılı katalog, assets/data/katalog-olculer.json) ----------------
+def ekle(bolumler, sorular=None):
+    """extra_body + head_extra: ölçü tabloları, soru-cevap ve FAQPage kimliği."""
+    ic = '\n'.join(bolumler) + ('\n' + sss(sorular) if sorular else '')
+    ic = ic.replace('<section class="pad"><div', '<section class="pad">' + STIL + '<div', 1)
+    ld = ('\n<script type="application/ld+json">' + json.dumps(sss_ld(sorular), ensure_ascii=False).replace('</', '<\\/') + '</script>') if sorular else ''
+    return {'extra_body': ic, 'head_extra': ld}
+
+
+def olcu_sayfalari(baslik, p, kartlar):
+    return basli(baslik, p, raf(kartlar, 4 if len(kartlar) == 4 else 3))
+
+
+K_DEF = ('defrost', 'Defrost rezistansı', 'Düz, tek çıkışlı, çift ve U tipi. 220-2000 W.', 'defrost-rezistansi.html', 'Kablolu defrost rezistansları')
+K_FLA = ('ucgen-flans', 'Flanşlı ve daldırma', '1"-2" kafalı ve üçgen flanşlı, 10 kW\'a kadar.', 'flansli-daldirma-rezistans.html', 'Üçgen flanşlı daldırma rezistansı')
+K_CUB = ('cubuk', 'Çubuk rezistans', '169 standart ölçü, 6 metreye kadar.', 'cubuk-rezistans.html', 'Farklı uçlu çubuk rezistanslar')
+K_CES = ('rezistans', 'Rezistans çeşitleri', 'Hangi iş için hangi rezistans?', 'rezistans-cesitleri.html', 'Farklı tip sanayi rezistansları')
+K_KAN = ('kanatli-u', 'Kanatlı rezistans', 'Kanal ve hava ısıtma için, ölçü tablolu.', 'kanal-tipi-elektrikli-isitici.html', 'U bükümlü kanatlı rezistans')
+K_FAB = ('mobil', 'Fabrika ısıtıcısı', '3-30 kW, kW hesaplayıcı ve model tabloları.', 'elektrikli-fabrika-isitici.html', 'Taşınabilir fanlı fabrika ısıtıcıları')
+K_MAK = ('makas', 'Ray ve makas ısıtıcısı', '1000 W / 230 V, makasın donmasını önler.', 'ray-makas-isiticisi.html', 'Ray üzerine takılmış makas ısıtıcısı')
+
+E_SANAYI = ekle([olcu_sayfalari('Ölçü tabloları', 'Çap, boy ve güç değerleri bu sayfalarda.', [K_FLA, K_CUB, K_DEF, K_CES])],
+    [('Sanayi tipi rezistans nedir?', 'Makine, tank, fırın ve kanal gibi endüstriyel donanımı ısıtan elektrikli ısıtıcı elemandır. Ev tipi rezistanstan farkı, gücünün, ölçüsünün ve bağlantısının makineye göre belirlenmesidir.'),
+     ('Özel ölçü rezistans yaptırabilir miyim?', 'Evet. Özel tip flanş rezistansları uygulamaya göre tasarlanır. Isıtılacak ortamı, gücü, gerilimi ve ölçüyü ya da çizimi yazmanız yeterlidir.'),
+     ('Elimdeki rezistansın aynısını üretir misiniz?', 'Fotoğrafını, dış çapını, boyunu, gücünü ve gerilimini gönderin; üretip üretemeyeceğimizi teklifle birlikte bildiririz.'),
+     ('Rezistanslar nerede üretiliyor?', 'Bursa DOSAB\'daki fabrikamızda, ISO 9001:2015 kalite yönetim sistemi altında üretilir. Üretim 1982\'de başladı.')])
+
+E_MUTFAK = ekle([basli('Biçimler', 'Cihazın tankına ya da fırın hacmine göre.', raf([
+        ('mutfak-plaka', 'Izgara biçimli, kafalı', 'Üç elemanlı, 3x3333 W, 230 V.', None, 'Izgara biçimli fritöz rezistansı'),
+        ('mutfak-l', 'L biçimli daldırma', 'Tanka üstten giren daldırma eleman.', None, 'L biçimli daldırma mutfak rezistansı'),
+        ('mutfak-halka', 'Halka', 'Konveksiyonel fırın fanının çevresine; Ø192 ve Ø205 mm.', None, 'Konveksiyonel fırın halka rezistansı'),
+        ('mutfak-spiral', 'Spiral ocak', '2100 W, 240 V, Ø180 mm.', None, 'Spiral ocak rezistansı')], 4)),
+    basli('Ölçü tablosu', '35 mutfak rezistansı ve bulaşık makinesi ısıtıcısı.',
+        tablo('Endüstriyel mutfak rezistansları', ['Kod', 'Boru', 'Güç (W)', 'Gerilim (V)', 'A (mm)', 'B (mm)', 'C (mm)'], OLCU['end']) +
+        '<p class="tablo-not">A ve B, rezistansın en ve boy ölçüleridir; C yalnız üç elemanlı modellerde vardır. Bulaşık makinesi rezistansı KAF.020: 2040 W, 230 V, Ø40 mm, 145 mm.</p>'),
+    olcu_sayfalari('Diğer ölçü tabloları', 'Tank ve hazne ısıtması için.', [K_FLA, K_CUB, K_CES])],
+    [('Fritöz rezistansı nasıl seçilir?', 'Tankın iç ölçüsüne sığan en ve boy, yağın içinde kalacak yükseklik, güç ve gerilim belirlenir. Rezistansın ısıtan kısmı çalışırken yağın içinde kalmalıdır.'),
+     ('Konveksiyonel fırın rezistansı kaç watt olur?', 'Katalogdaki halka tipi modeller Ø192 ve Ø205 mm çapta, 1100 ile 2100 W arasındadır.'),
+     ('Yassı rezistansın avantajı nedir?', 'Aynı güçte sıvıya değen yüzeyi daha büyüktür. Böylece yüzey sıcaklığı düşer; fritözde yağın yanması azalır.'),
+     ('Mutfak rezistansı için hangi bilgiler gerekir?', 'Cihazın markası ve modeli, rezistansın en ve boyu, boru çapı, güç, gerilim ve bağlantı tipi. Eski parçanın fotoğrafı işi hızlandırır.')])
+
+E_HUB = ekle([olcu_sayfalari('Ölçü tabloları', 'En çok sorulan ürünlerin çap, boy ve güç değerleri.', [K_FLA, K_CUB, K_DEF, K_FAB])])['extra_body']
+E_BEYAZ = ekle([olcu_sayfalari('Ölçü tabloları', 'Çap, boy ve güç değerleri.', [K_DEF, K_CUB, K_CES])])
+E_AGIR = ekle([olcu_sayfalari('Ayrıntılı sayfalar', 'Model tabloları ve kW hesabı.', [K_FAB, K_FLA, K_CES])])
+E_HVAC = ekle([olcu_sayfalari('Ölçüler ve kW hesabı', 'Debiye ve hacme göre güç seçimi.', [K_KAN, K_FAB, K_CES])],
+    [('Klima santrali ısıtıcısının gücü nasıl hesaplanır?', 'Güç (W) = 0,34 x hava debisi (m³/h) x sıcaklık artışı (°C). 5000 m³/h havayı 10 °C ısıtmak 17 kW ister.'),
+     ('Fan-coil için elektrikli ısıtıcı üretiyor musunuz?', 'Evet. Fan-coil üniteleri ve ortam ısıtması için dik finli paslanmaz ısıtıcılar üretiyoruz. Ölçü ve güç, ünitenin içine göre belirlenir.'),
+     ('Teklif için ne göndermeliyim?', 'Kanal ya da santral kesiti, hava debisi, giriş ve istenen çıkış sıcaklığı, gerilim ve kademe sayısı yeterlidir.')])
+E_RAY = ekle([DEMIRYOLU_EXTRA.strip(), olcu_sayfalari('İlgili ürünler', 'Demiryolu için de kullanılan elemanlar.', [K_MAK, K_KAN, K_CUB])],
+    [('ISIŞAH demiryoluna ne zamandan beri üretim yapıyor?', '1986\'dan beri. İlk proje, TÜVASAŞ yolcu vagonlarının pencere altı ısıtma üniteleridir.'),
+     ('Hangi raylı araç ısıtıcılarını üretiyorsunuz?', 'Klima ısıtıcıları, yolcu ve koltuk altı ısıtıcıları, makinist ve personel kabini ısıtıcıları, vagon altı ısıtıcılar, ray ve makas ısıtıcıları.'),
+     ('Ürünler hangi testlerden geçiyor?', 'Güç, izolasyon direnci, yüksek gerilimde kaçak akım, şok ve vibrasyon, çekme, topraklama direnci, sıcaklık, IP seviyesi ve fan gürültü testlerinden geçer.')])
+E_BOYKUR = ekle([basli('İki model', 'Kısa dalga infrared, mobil gövde.', tablo('BOYKUR modelleri', ['Özellik', 'BK-103', 'BK-206'], [
+        ['Güç', '3 kW', '6 kW'], ['Gerilim', '230 V', '380 V'], ['Isıtma kaseti', '1', '2'], ['Program', '40', '40'], ['Mesafe ve sıcaklık sensörü', 'İsteğe bağlı', 'İsteğe bağlı']])),
+    bolum('<h2>Nasıl çalışır?</h2><p>Kısa dalga infrared ışın boyanın içine girer ve boyayı içten dışa doğru kurutur. İçeride kalan su ve buhar dışarı çıkar, yüzey kalitesi korunur. Isıtma kısa sürdüğü için boyalı yüzeyin toz tutma riski de azalır.</p><p>Lamba reflektörleri altın kaplıdır; ışın yüzeye eşit dağılır. Kasetlerin içindeki fan lambaları soğutur. Kollar ayarlanır, kaset kurutulacak yüzeye yaklaştırılır. Sensörlü modelde istenen mesafenin dışına çıkılınca sesli ve ışıklı uyarı verir.</p><h2>Nerede kullanılır?</h2><ul><li>Otomobil üretimi ve otomotiv yan sanayi</li><li>Oto servis istasyonları ve boya atölyeleri</li><li>Tekne imalatı</li><li>Mobilya imalatında astar boya ve vernik kurutma</li></ul>', 'prose')],
+    [('Infrared boya kurutma nedir?', 'Boyayı sıcak hava yerine kızılötesi ışınla kurutma yöntemidir. Isı doğrudan boyanın içinde oluşur, bu yüzden kuruma içten dışa doğru ilerler.'),
+     ('BOYKUR hangi elektrikle çalışır?', 'BK-103 modeli 3 kW gücünde ve 230 V, BK-206 modeli 6 kW gücünde ve 380 V\'tur.'),
+     ('BOYKUR ile lokal boya kurutulabilir mi?', 'Evet. Mobil gövdesi ve ayarlanabilir kolu sayesinde kaset yalnız boyanan bölgeye getirilir.'),
+     ('Özel boya kurutma sistemi yapıyor musunuz?', 'Evet, boya kurutma alanında projeye özel mühendislik tasarımı yapıyoruz.')])
+E_BORU = ekle([basli('Toleranslar', 'Dikişli paslanmaz boru.',
+        tablo('Dış çap toleransı', ['Dış çap', 'Tolerans'], [['Ø10 mm\'ye kadar', '±0,07 mm'], ['Ø10,1-16 mm', '±0,08 mm'], ['Ø16,1-25 mm', '±0,10 mm'], ['Et kalınlığı', '±%10']]) +
+        tablo('Boy toleransı', ['Boy', 'Tolerans'], [['300-3000 mm', '±1,0 mm'], ['3000-4300 mm', '±1,5 mm'], ['4300-6000 mm', '±5,0 mm'], ['6000-10.000 mm', '±10,0 mm']]) +
+        '<p class="tablo-not">Ø25 mm üstü çapların toleransı teklifte bildirilir.</p>'),
+    basli('Malzeme', 'Kullanım yerine göre paslanmaz alaşım.', tablo('Paslanmaz alaşımlar', ['Kalite', 'EN', 'Kullanım'], [
+        ['AISI 304', '1.4301', 'Gıda ve genel endüstri'], ['AISI 304L', '1.4307', 'Çamaşır makinesi rezistansı'], ['AISI 321', '1.4541', 'Çamaşır makinesi ve pişirici rezistansı'],
+        ['AISI 316L', '1.4404', 'Korozif ve ıslak ortam, gıda'], ['AISI 316Ti', '1.4571', 'Korozif ortam, titanyum katkılı'], ['AISI 309', '1.4828', 'Fırın ve rezistans imalatı'],
+        ['AISI 310S', '1.4845', 'Yüksek sıcaklık: fırın, buhar kazanı'], ['AISI 430', '1.4016', 'Ev gereçleri; nikelsizdir, mıknatıs tutar'], ['Incoloy 800', '1.4876', 'Yüksek sıcaklık ve mekanik dayanım']])),
+    basli('Oval boru kesitleri', 'Yassı rezistans imalatı için.', tablo('Oval kesitler', ['Kesit (mm)', 'Et kalınlığı'], [['5,5 x 12', '0,50 mm'], ['6,5 x 16', '0,50 mm'], ['6,5 x 24', '0,50 mm'], ['8,5 x 10,8', '0,50 mm'], ['10 x 14,2', '0,50 mm'], ['11 x 18,8', '0,70 mm']])),
+    bolum('<h2>Kangal ve paketleme</h2><ul><li>Kangal boyu, başka bir istek yoksa 100-400 metredir.</li><li>Tavlı borunun sertliği 160 ±15 HV\'dir.</li><li>Ø12 mm\'ye kadar kangal paketi 800 x 800 x 1000 mm, daha büyük çaplarda 1200 x 1200 x 1000 mm\'dir.</li><li>Borunun üzerinde malzeme kalitesi, çap, et kalınlığı ve üretim tarihi yazar.</li></ul>'
+        '<h2>Kalite kontrol</h2><p>Hat üzerinde sürekli eddy akımı kontrolü yapılır. Laboratuvarda patlatma, düzleştirme, sertlik, mikroskop ve XRF malzeme analizi uygulanır.</p>', 'prose')],
+    [('Paslanmaz boru hangi çaplarda üretiliyor?', 'Ø6 ile Ø42 mm arası çapta, 0,35 ile 2 mm arası et kalınlığında dikişli paslanmaz boru üretiyoruz.'),
+     ('Kangal paslanmaz boru kaç metre olur?', 'Standart kangal boyu 100 ile 400 metre arasındadır. Farklı boy sipariş sırasında belirlenir.'),
+     ('Dikişli boru nasıl üretiliyor?', 'Paslanmaz şerit soğuk şekillendirmeyle yuvarlatılır ve koruyucu gaz altında TIG kaynağıyla birleştirilir. Tavlama da koruyucu gaz altında yapılır.'),
+     ('Rezistans imalatı için hangi paslanmaz seçilir?', 'Genel kullanımda AISI 304 ve 321, korozif sıvılarda 316L, yüksek sıcaklıkta 309, 310S ve Incoloy 800 tercih edilir. Son seçim ısıtılacak ortama göre yapılır.')])
+
 sizes = []
 
 # ---------------- 8 ISIŞAH alt-kategori sayfası ----------------
@@ -266,7 +343,8 @@ sizes.append(build_cat('sanayi-tipi-rezistans.html', 'isisah_rezistans',
     'ISIŞAH, 1982\'den beri Bursa DOSAB\'da sanayi tipi rezistans üretir. Flanşlı, daldırma ve boru tipi ısıtıcı elemanlar; endüstriyel mutfak, fırın ve proses hatları için tasarlanır. Tüm gam ISO 9001:2015 kalite yönetim sistemi altında, yerli üretimle çıkar.',
     ISISAH, ['rezistans','izgara','fritoz','bulasik','makarna','defrost','firinrez','ocak','proses'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/rezistans.webp','Sanayi tipi flanş rezistansı · ISIŞAH'))
+    'assets/products/rezistans.webp','Sanayi tipi flanş rezistansı · ISIŞAH',
+    **E_SANAYI))
 
 sizes.append(build_cat('endustriyel-mutfak-isiticilari.html', 'isisah_mutfak',
     'Endüstriyel Mutfak Rezistansı · Fritöz, Bulaşık | ISIŞAH',
@@ -276,7 +354,8 @@ sizes.append(build_cat('endustriyel-mutfak-isiticilari.html', 'isisah_mutfak',
     'Endüstriyel mutfak ekipmanı üreticileri için konveksiyonel fırın, fritöz, bulaşık makinesi ve makarna haşlama ünitelerinin ısıtıcı elemanlarını üretiyoruz. Daldırma ve boyler tipi rezistanslar.',
     ISISAH, ['izgara','fritoz','bulasik','makarna'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/izgara.webp','Konveksiyonel fırın rezistansı · ISIŞAH'))
+    'assets/products/izgara.webp','Konveksiyonel fırın rezistansı · ISIŞAH',
+    **E_MUTFAK))
 
 sizes.append(build_cat('beyaz-esya-isiticilari.html', 'isisah_beyaz',
     'Beyaz Eşya Rezistansı · Kurutma, Ocak, Defrost | ISIŞAH',
@@ -286,7 +365,8 @@ sizes.append(build_cat('beyaz-esya-isiticilari.html', 'isisah_beyaz',
     'Kurutma makinesi, elektrikli ocak, ev tipi fırın ve küçük ev aletleri için ısıtıcı elemanlar. Arçelik ve Vestel kurutma makineleri dahil, spiral, disk ve turbo rezistans formlarında üretim.',
     ISISAH, ['beyaz','defrost','ocak','disk','firinrez'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/beyaz.webp','Kurutma makinesi ısıtıcısı · ISIŞAH'))
+    'assets/products/beyaz.webp','Kurutma makinesi ısıtıcısı · ISIŞAH',
+    **E_BEYAZ))
 
 sizes.append(build_cat('agir-sanayi-isiticilari.html', 'isisah_agir',
     'Fabrika ve Ağır Sanayi Isıtıcıları · Fırın, Proses | ISIŞAH',
@@ -296,7 +376,8 @@ sizes.append(build_cat('agir-sanayi-isiticilari.html', 'isisah_agir',
     'Kontrol panelli sanayi tipi ısıl işlem fırınları, taşınabilir fanlı ısıtıcılar (Uğur Böceği serisi) ve flanşlı proses ısıtıcı üniteleri.',
     ISISAH, ['rezistans','firin','mobil','proses'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/firin.webp','Endüstriyel fırın · ISIŞAH'))
+    'assets/products/firin.webp','Endüstriyel fırın · ISIŞAH',
+    **E_AGIR))
 
 sizes.append(build_cat('endustriyel-isitma-klima-santrali.html', 'isisah_hvac',
     'Kanal Tipi Hava Isıtıcı · Klima Santrali, Fan-Coil | ISIŞAH',
@@ -306,7 +387,8 @@ sizes.append(build_cat('endustriyel-isitma-klima-santrali.html', 'isisah_hvac',
     'Havalandırma ve iklimlendirme sistemleri için kanatlı rezistanslı kanal ısıtıcıları, fan-coil ünitesi ısıtıcıları ve klima santrali (AHU) ısıtıcı grupları. Dikdörtgen, yuvarlak ve silindirik gövde seçenekleri.',
     ISISAH, ['kanal','fincoil','panel','duct'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/kanal.webp','Kanal tipi ısıtıcı · ISIŞAH'))
+    'assets/products/kanal.webp','Kanal tipi ısıtıcı · ISIŞAH',
+    **E_HVAC))
 
 sizes.append(build_cat('demiryolu-isiticilari.html', 'isisah_rayli',
     'Demiryolu Isıtıcıları · Tren, Tramvay, Ray Makas | ISIŞAH',
@@ -317,7 +399,7 @@ sizes.append(build_cat('demiryolu-isiticilari.html', 'isisah_rayli',
     ISISAH, ['tren','railcar','makas','personel'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
     'assets/products/tren.webp','Demiryolu iklimlendirme çözümü · ISIŞAH',
-    extra_body=DEMIRYOLU_EXTRA, head_extra=HREFLANG_RAYLI))
+    extra_body=E_RAY['extra_body'], head_extra=HREFLANG_RAYLI + E_RAY['head_extra']))
 
 sizes.append(build_cat('savunma-sanayi-isitma-sistemleri.html', 'isisah_savunma',
     'Savunma Sanayi Isıtma · Gemi Blast Heater | ISIŞAH',
@@ -337,7 +419,8 @@ sizes.append(build_cat('boya-kurutma-firini.html', 'isisah_otomotiv',
     'BOYKUR, Türkiye\'de ilk yerli imalat patentli infrared teknolojili oto boya kurutma ünitesidir. Tofaş Ar-Ge işbirliğiyle geliştirilmiştir. Bilgisayar kontrollü, mobil gövdeli sistem oto servis ve karoser atölyeleri için tasarlanmıştır.',
     ISISAH, ['boykur'],
     'isisah-endustriyel.html','ISIŞAH ENDÜSTRİYEL',
-    'assets/products/boykur.webp','BOYKUR infrared boya kurutma · ISIŞAH'))
+    'assets/products/boykur.webp','BOYKUR infrared boya kurutma · ISIŞAH',
+    **E_BOYKUR))
 
 # ---------------- SALMEX (marka = kategori, tek gam) ----------------
 sizes.append(build_cat('salmex-isi-esanjoru.html', 'salmex',
@@ -361,7 +444,8 @@ sizes.append(build_cat('paslanmaz-celik-boru-ureticisi.html', 'borsah',
     'BORŞAH BORU, Ø6-42 mm çap aralığında dikişli paslanmaz çelik boru üretir: standart borular 70-300 bar test basıncında 9 kalite kontrol adımından geçer; tavlı ve kangal borular 100-400 m kangal halinde, 100 bar test ile tedarik edilir. Oval kesitli profiller rezistans imalatı ve mobilya sektörü için üretilir.',
     BORSAH, ['boru','oval','kangal'],
     'index.html#markalar','BORŞAH BORU',
-    'assets/products/boru.webp','Paslanmaz çelik boru · BORŞAH'))
+    'assets/products/boru.webp','Paslanmaz çelik boru · BORŞAH',
+    **E_BORU))
 
 # ---------------- ISIŞAH ENDÜSTRİYEL marka hub'ı (8 alt-kategoriyi bağlar) ----------------
 sizes.append(build_hub('isisah-endustriyel.html',

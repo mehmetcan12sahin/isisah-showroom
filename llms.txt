@@ -42,6 +42,18 @@
 - [Teklif Formu](https://isisah.com.tr/teklif.html): ürün (?urun=) veya kategori/marka (?konu=) bağlamına göre önceden doldurulmuş teklif talebi formu
 - [Site haritası](https://isisah.com.tr/sitemap.xml)
 
+## Ürün ölçüleri (basılı katalogdan)
+- [Rezistans çeşitleri](https://isisah.com.tr/rezistans-cesitleri.html): hangi iş için hangi rezistans, güç aralıkları, watt ve direnç hesabı
+- [Flanşlı ve daldırma rezistans](https://isisah.com.tr/flansli-daldirma-rezistans.html): 1", 1 1/4", 1 1/2", 2" kafalı ve üçgen flanşlı, 275-10.000 W, 220 V ve 380 V; su için kW hesabı
+- [Çubuk rezistans](https://isisah.com.tr/cubuk-rezistans.html): Ø6,25, Ø8,2 ve Ø11,2 mm, 400-6000 mm, 300-6000 W, 220 V, M4 bağlantı; 169 ölçü
+- [Defrost rezistansı](https://isisah.com.tr/defrost-rezistansi.html): Ø6,25-11,2 mm, 400-4000 mm, 220-2000 W, 220 V, 600 mm kablo; düz, tek çıkışlı, çift çubuklu ve U tipi
+- [Kanal tipi elektrikli ısıtıcı](https://isisah.com.tr/kanal-tipi-elektrikli-isitici.html): dikdörtgen, yuvarlak, klima santrali ve fan-coil; kanatlı rezistans ölçüleri; güç (W) = 0,34 x debi (m³/h) x sıcaklık artışı (°C)
+- [Elektrikli fabrika ısıtıcısı](https://isisah.com.tr/elektrikli-fabrika-isitici.html): A, U ve PRO serisi, 3-30 kW, IP44, özel tasarımda 250 kW'a kadar; kW hesaplayıcı
+- [Ray ve makas ısıtıcısı](https://isisah.com.tr/ray-makas-isiticisi.html): 1000 W / 230 V
+- [Endüstriyel mutfak rezistansları](https://isisah.com.tr/endustriyel-mutfak-isiticilari.html): 35 modelin güç, gerilim ve ölçü tablosu
+- [BOYKUR boya kurutma](https://isisah.com.tr/boya-kurutma-firini.html): BK-103 (3 kW, 230 V) ve BK-206 (6 kW, 380 V)
+- [Paslanmaz çelik boru](https://isisah.com.tr/paslanmaz-celik-boru-ureticisi.html): çap ve boy toleransları, AISI kaliteleri, oval kesitler
+
 ## Demiryolu referansları (seçme)
 - 1986 TÜVASAŞ TIJ (pencere altı ısıtma) · 1995 TÜVASAŞ TVS 2000 şasi ısıtıcıları · 2009-10 TÜLOMSAŞ lokomotif rezistans üniteleri · 2014 Ankara Metro koltuk ısıtıcıları (750/1300 W · 380 V) ve fren borusu · 2015-16 Tramvay Klima Isıtıcısı · TÜVASAŞ DMU · İstanbul Ulaşım Modernizasyon · YZK 850 İBB (yüksek hızlı tren yolcu ısıtıcıları, yüksek gerilim dayanımı) · 2016-17 E-14000 / İstanbul Ulaşım tren klima ısıtıcıları (M1 hattı) · 2018 Samsun ray ve makas ısıtıcıları · 2018-21 İzmir Tramvay · 2019-23 MERAK Brüksel (ihracat) · 2021-26 Bükreş tramvayları · 2022-26 Kayseri (Bozankaya) · 2023-26 TÜRASAŞ EMU 225 · 2025-26 İstanbul Metro
 
@@ -58,3 +70,4 @@
 ## English pages
 - [Electric heater manufacturer in Turkey](https://isisah.com.tr/electric-heater-manufacturer-turkey.html): company overview, three brands, product families, rail and defence references, export projects, certificates
 - [Railway heaters](https://isisah.com.tr/railway-heaters.html): English version of the railway heaters page (project history since 1986, tests, materials)
+- [Industrial heating elements](https://isisah.com.tr/industrial-heating-elements.html): immersion, tubular, finned and defrost elements with dimension tables and sizing formulas

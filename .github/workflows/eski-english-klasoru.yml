@@ -1,10 +1,11 @@
 # Eski /english/ adresleri 403 veriyordu: httpdocs/english klasörü 3 Ekim 2026'dan beri kilitli (izin 000),
 # Apache klasöre giremeyince server/htaccess'teki /english yönlendirmesine sıra gelmiyor.
 # Çözüm: klasörün yalnız ADI değişir. Kilit (000) ve içindeki dosyalar aynen kalır, hiçbir şey silinmez.
-# islem=bak   : yalnız klasörün adını ve iznini yazar (hiçbir şey değişmez).
-# islem=tasi  : english -> english-kilitli
-# islem=geri  : english-kilitli -> english
-name: Eski english klasörü (FTP)
+# 30 Aralık 2026: aynı yol eski Türkçe adresler için de açıldı (turkish, endustriyel, tr, market).
+# islem=bak   : yalnız klasörlerin adını ve iznini yazar (hiçbir şey değişmez).
+# islem=tasi  : <klasor> -> <klasor>-kilitli. Yalnız izni 000 olan klasöre dokunur.
+# islem=geri  : <klasor>-kilitli -> <klasor>
+name: Eski kilitli klasörler (FTP)
 
 on:
   workflow_dispatch:
@@ -14,6 +15,11 @@ on:
         type: choice
         options: [bak, tasi, geri]
         default: bak
+      klasor:
+        description: "hangi klasör (eski-turkce = turkish, endustriyel, tr ve market birlikte)"
+        type: choice
+        options: [english, turkish, endustriyel, tr, market, eski-turkce]
+        default: eski-turkce
 
 concurrency:
   group: ftp-deploy
@@ -26,6 +32,7 @@ jobs:
     env:
       HOST: clpl2.birhost.net
       ISLEM: ${{ inputs.islem }}
+      KLASOR: ${{ inputs.klasor }}
     steps:
       - name: FTP kimliği
         env:
@@ -39,21 +46,24 @@ jobs:
         run: |
           set -euo pipefail
           ftp() { curl -sS -m 30 --netrc-file "$RUNNER_TEMP/netrc" --ssl-reqd "$@"; }
-          liste() { ftp "ftp://$HOST/httpdocs/" | tr -d '\r' | grep -E ' english(-kilitli)?$' || true; }
+          liste() { ftp "ftp://$HOST/httpdocs/" | tr -d '\r' | grep -E ' (english|turkish|endustriyel|tr|market)(-kilitli)?$' || true; }
           echo "önce:"; liste
-          case "$ISLEM" in
-            bak) exit 0 ;;
-            tasi) ESKI=english; YENI=english-kilitli ;;
-            geri) ESKI=english-kilitli; YENI=english ;;
-          esac
-          liste | grep -qE " $ESKI\$" || { echo "!! $ESKI yok, dokunulmadı"; exit 1; }
-          if liste | grep -qE " $YENI\$"; then echo "!! $YENI zaten var, dokunulmadı"; exit 1; fi
-          ftp -o /dev/null -Q "RNFR /httpdocs/$ESKI" -Q "RNTO /httpdocs/$YENI" "ftp://$HOST/"
+          if [ "$ISLEM" = bak ]; then exit 0; fi
+          case "$KLASOR" in eski-turkce) K="turkish endustriyel tr market" ;; *) K="$KLASOR" ;; esac
+          for a in $K; do
+            if [ "$ISLEM" = tasi ]; then ESKI=$a; YENI=$a-kilitli; else ESKI=$a-kilitli; YENI=$a; fi
+            satir=$(liste | grep -E " $ESKI\$" || true)
+            if [ -z "$satir" ]; then echo "!! $ESKI yok, dokunulmadı"; continue; fi
+            if ! printf '%s' "$satir" | grep -q '^d---------'; then echo "!! $ESKI kilitli değil (izni 000 değil), dokunulmadı"; continue; fi
+            if liste | grep -qE " $YENI\$"; then echo "!! $YENI zaten var, dokunulmadı"; continue; fi
+            ftp -o /dev/null -Q "RNFR /httpdocs/$ESKI" -Q "RNTO /httpdocs/$YENI" "ftp://$HOST/"
+            echo "ok $ESKI -> $YENI"; sleep 1
+          done
           echo "sonra:"; liste
 
       - name: Canlı kontrol (yavaş)
         run: |
-          for p in / /english /english/ /english/aboutus/ /english/products/ /english/contact/ /english-kilitli/ /en/ /electric-heater-manufacturer-turkey.html; do
+          for p in / /english/ /turkish /turkish/ /turkish/hakkimizda/ /endustriyel /endustriyel/ /endustriyel/index.php /tr /tr/ /tr/urunler.html /tr/hakkimizda.html /market /market/ /turkish-kilitli/ /endustriyel-kilitli/ /tr-kilitli/ /market-kilitli/ /english-kilitli/; do
             curl -s -o /dev/null -w "%{http_code} %{redirect_url}  $p\n" -m 15 "https://isisah.com.tr$p" || true; sleep 1
           done
 

@@ -54,6 +54,13 @@ KATEGORI_SAYFA_ADI = {
     'salmex-isi-esanjoru': 'Isı Eşanjörü Üreticisi SALMEX',
     'paslanmaz-celik-boru-ureticisi': 'Paslanmaz Çelik Boru Üreticisi BORŞAH',
     'isisah-endustriyel': 'ISIŞAH ENDÜSTRİYEL',
+    'defrost-rezistansi': 'Defrost Rezistansı',
+    'flansli-daldirma-rezistans': 'Flanşlı ve Daldırma Rezistans',
+    'cubuk-rezistans': 'Çubuk Rezistans',
+    'kanal-tipi-elektrikli-isitici': 'Kanal Tipi Elektrikli Isıtıcı',
+    'elektrikli-fabrika-isitici': 'Elektrikli Fabrika Isıtıcısı',
+    'ray-makas-isiticisi': 'Ray ve Makas Isıtıcısı',
+    'rezistans-cesitleri': 'Rezistans',
 }
 KONU_MAP.update(KATEGORI_SAYFA_ADI)
 KONU_MAP['fabrika-turu'] = 'Fabrika Turu'
